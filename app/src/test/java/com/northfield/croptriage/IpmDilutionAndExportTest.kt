@@ -1,6 +1,7 @@
 package com.northfield.croptriage
 
 import com.northfield.croptriage.domain.engine.CropCatalog
+import com.northfield.croptriage.domain.engine.DilutionRequest
 import com.northfield.croptriage.domain.engine.IpmDilutionEngine
 import com.northfield.croptriage.domain.export.ExportSanitizer
 import com.northfield.croptriage.domain.model.CloudBackupPayload
@@ -19,24 +20,28 @@ class IpmDilutionAndExportTest {
         val now = 1_700_000_000_000L
 
         val daytimeCalc = IpmDilutionEngine.calculate(
-            input = spinosad,
-            tankVolume = 2.0,
-            isMetric = false,
-            isActiveRate = true,
-            appliedAtMillis = now,
-            plannedSprayHour24 = 12,
+            DilutionRequest(
+                input = spinosad,
+                tankVolume = 2.0,
+                isMetric = false,
+                isActiveRate = true,
+                appliedAtMillis = now,
+                plannedSprayHour24 = 12,
+            ),
         )
         assertTrue(daytimeCalc.pollinatorWarning)
         assertEquals(3, daytimeCalc.phiDays)
         assertTrue(daytimeCalc.dosePrimaryDisplay.contains("tbsp"))
 
         val duskMetricCalc = IpmDilutionEngine.calculate(
-            input = spinosad,
-            tankVolume = 5.0,
-            isMetric = true,
-            isActiveRate = false,
-            appliedAtMillis = now,
-            plannedSprayHour24 = 20,
+            DilutionRequest(
+                input = spinosad,
+                tankVolume = 5.0,
+                isMetric = true,
+                isActiveRate = false,
+                appliedAtMillis = now,
+                plannedSprayHour24 = 20,
+            ),
         )
         assertFalse(duskMetricCalc.pollinatorWarning)
         assertEquals("13.0 mL", duskMetricCalc.doseMetricDisplay)
@@ -45,10 +50,10 @@ class IpmDilutionAndExportTest {
     @Test
     fun clampsInvalidTankVolumesAndComputesPhiDays() {
         val neem = CropCatalog.findInput("neem_70")
-        val nanCalc = IpmDilutionEngine.calculate(neem, Double.NaN, false, false, 1000L, 19)
+        val nanCalc = IpmDilutionEngine.calculate(DilutionRequest(neem, Double.NaN, false, false, 1000L, 19))
         assertEquals(1.0, nanCalc.tankVolume, 0.001)
 
-        val negCalc = IpmDilutionEngine.calculate(neem, -4.0, false, false, 1000L, 19)
+        val negCalc = IpmDilutionEngine.calculate(DilutionRequest(neem, -4.0, false, false, 1000L, 19))
         assertEquals(0.1, negCalc.tankVolume, 0.001)
 
         assertEquals(0, IpmDilutionEngine.remainingPhiDays(1000L, 2000L))

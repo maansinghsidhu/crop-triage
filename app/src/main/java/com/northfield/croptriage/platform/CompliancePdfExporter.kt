@@ -64,7 +64,8 @@ object CompliancePdfExporter {
                 logs.take(maxRows).forEach { log ->
                     val applied = dateFormat.format(Date(log.appliedAtMillis))
                     val safe = dateFormat.format(Date(log.safeHarvestMillis))
-                    val line = "$applied | ${log.bedName} (${log.cropName}) | ${log.inputName} (${log.doseSummary}) | PHI ${log.phiDays}d ($safe)"
+                    val line = "$applied | ${log.bedName} (${log.cropName}) | " +
+                        "${log.inputName} (${log.doseSummary}) | PHI ${log.phiDays}d ($safe)"
                     canvas.drawText(line.take(88), 40f, y, bodyPaint)
                     y += 18f
                 }

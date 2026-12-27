@@ -410,7 +410,11 @@ private fun AiReportCard(report: AiLesionReport) {
         )
         Text(text = report.reasoning, style = MaterialTheme.typography.bodyMedium)
         Text(text = report.omriTreatment, style = MaterialTheme.typography.bodyMedium)
-        Text(text = report.phiWarning, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+        Text(
+            text = report.phiWarning,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.primary,
+        )
     }
 }
 

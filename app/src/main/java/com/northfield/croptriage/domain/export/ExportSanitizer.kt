@@ -20,18 +20,14 @@ object ExportSanitizer {
         prettyPrint = true
     }
 
+    private fun startsWithFormulaPrefix(raw: String): Boolean {
+        val firstRaw = raw.firstOrNull()
+        val firstTrimmed = raw.trimStart().firstOrNull()
+        return firstRaw in dangerousFormulaPrefixes || firstTrimmed in dangerousFormulaPrefixes
+    }
+
     fun sanitizeCsvCell(raw: String): String {
-        val trimmed = raw.trimStart()
-        val firstRaw: Char? = raw.firstOrNull()
-        val firstTrimmed: Char? = trimmed.firstOrNull()
-        val safeValue = if (
-            (firstRaw != null && firstRaw in dangerousFormulaPrefixes) ||
-            (firstTrimmed != null && firstTrimmed in dangerousFormulaPrefixes)
-        ) {
-            "'$raw"
-        } else {
-            raw
-        }
+        val safeValue = if (startsWithFormulaPrefix(raw)) "'$raw" else raw
         val escaped = safeValue.replace("\"", "\"\"")
         return "\"$escaped\""
     }
@@ -76,7 +72,10 @@ object ExportSanitizer {
         if (logs.isEmpty()) {
             return "CropTriage Garden Ledger: No treatments logged yet (${beds.size} active bed(s))."
         }
-        val lines = mutableListOf("CropTriage Organic IPM & PHI Schedule", "=====================================")
+        val lines = mutableListOf(
+            "CropTriage Organic IPM & PHI Schedule",
+            "=====================================",
+        )
         logs.forEach { log ->
             val safeDate = dateFormat.format(Date(log.safeHarvestMillis))
             lines.add(
@@ -87,7 +86,8 @@ object ExportSanitizer {
         return lines.joinToString("\n")
     }
 
-    fun encodeBackupJson(payload: CloudBackupPayload): String = json.encodeToString(CloudBackupPayload.serializer(), payload)
+    fun encodeBackupJson(payload: CloudBackupPayload): String =
+        json.encodeToString(CloudBackupPayload.serializer(), payload)
 
     fun decodeBackupJsonValidated(rawJson: String): Result<CloudBackupPayload> {
         if (rawJson.toByteArray(Charsets.UTF_8).size > MAX_IMPORT_BYTES) {

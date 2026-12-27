@@ -92,9 +92,6 @@ interface CropTriageDao {
     suspend fun deleteTreatment(logId: String)
 
     @Query("SELECT * FROM diagnosis_logs ORDER BY createdAtMillis DESC")
-    fun observeDiagnoses(): Flow<List<DiagnosisLogEntity>>
-
-    @Query("SELECT * FROM diagnosis_logs ORDER BY createdAtMillis DESC")
     suspend fun getDiagnosesOnce(): List<DiagnosisLogEntity>
 
     @Upsert

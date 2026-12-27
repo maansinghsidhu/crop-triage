@@ -24,6 +24,14 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
+data class PhiReminderRequest(
+    val logId: String,
+    val cropName: String,
+    val bedName: String,
+    val phiDays: Int,
+    val safeHarvestMillis: Long,
+)
+
 object PhiNotificationHelper {
     const val CHANNEL_ID = "phi_harvest_alerts"
     private const val NOTIFICATION_ID_BASE = 4500
@@ -92,31 +100,24 @@ object PhiNotificationHelper {
         return true
     }
 
-    fun scheduleHarvestClearanceReminder(
-        context: Context,
-        logId: String,
-        cropName: String,
-        bedName: String,
-        phiDays: Int,
-        safeHarvestMillis: Long,
-    ) {
-        if (phiDays <= 0) return
-        val delayMillis = (safeHarvestMillis - System.currentTimeMillis()).coerceAtLeast(60_000L)
+    fun scheduleHarvestClearanceReminder(context: Context, request: PhiReminderRequest) {
+        if (request.phiDays <= 0) return
+        val delayMillis = (request.safeHarvestMillis - System.currentTimeMillis()).coerceAtLeast(60_000L)
         val input = workDataOf(
-            "cropName" to cropName,
-            "bedName" to bedName,
-            "phiDays" to phiDays,
-            "safeHarvestMillis" to safeHarvestMillis,
+            "cropName" to request.cropName,
+            "bedName" to request.bedName,
+            "phiDays" to request.phiDays,
+            "safeHarvestMillis" to request.safeHarvestMillis,
         )
-        val request = OneTimeWorkRequestBuilder<PhiClearanceWorker>()
+        val workRequest = OneTimeWorkRequestBuilder<PhiClearanceWorker>()
             .setInitialDelay(delayMillis, TimeUnit.MILLISECONDS)
             .setInputData(input)
             .build()
         runCatching {
             WorkManager.getInstance(context).enqueueUniqueWork(
-                "phi_clearance_$logId",
+                "phi_clearance_${request.logId}",
                 ExistingWorkPolicy.REPLACE,
-                request,
+                workRequest,
             )
         }
     }

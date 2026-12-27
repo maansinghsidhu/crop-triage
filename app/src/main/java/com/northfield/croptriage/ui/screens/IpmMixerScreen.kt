@@ -95,15 +95,21 @@ private fun InputSelectorRow(selectedInputId: String, onAction: (TriageAction) -
 
 @Composable
 private fun OrganicInputChip(input: OrganicInput, selected: Boolean, onClick: () -> Unit) {
+    val bg = if (selected) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceContainer
+    }
+    val border = if (selected) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.outline.copy(0.45f)
+    }
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+        color = bg,
         modifier = Modifier
-            .border(
-                1.dp,
-                if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(0.45f),
-                RoundedCornerShape(14.dp),
-            )
+            .border(1.dp, border, RoundedCornerShape(14.dp))
             .clip(RoundedCornerShape(14.dp))
             .clickable(onClick = onClick)
             .testTag("input_chip_${input.id}"),
@@ -180,16 +186,6 @@ private fun DilutionResultCard(state: TriageUiState, onAction: (TriageAction) ->
     val calc = state.dilution
     val dateFormat = remember { SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()) }
     val safeDateText = dateFormat.format(Date(calc.safeHarvestEpochMillis))
-    val beeBg = if (calc.pollinatorWarning) {
-        MaterialTheme.colorScheme.secondaryContainer
-    } else {
-        MaterialTheme.colorScheme.primaryContainer
-    }
-    val beeFg = if (calc.pollinatorWarning) {
-        MaterialTheme.colorScheme.onSecondaryContainer
-    } else {
-        MaterialTheme.colorScheme.onPrimaryContainer
-    }
 
     Column(
         modifier = Modifier
@@ -215,45 +211,8 @@ private fun DilutionResultCard(state: TriageUiState, onAction: (TriageAction) ->
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Schedule, contentDescription = null)
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = if (calc.phiDays == 0) {
-                        stringResource(R.string.ipm_phi_zero)
-                    } else {
-                        stringResource(R.string.ipm_phi_days, calc.phiDays)
-                    },
-                    style = MaterialTheme.typography.labelLarge,
-                )
-            }
-            Text(
-                text = stringResource(R.string.ipm_safe_harvest_date, safeDateText),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.secondary,
-            )
-        }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(beeBg)
-                .padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Icons.Rounded.BugReport, contentDescription = null, tint = beeFg)
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = if (calc.pollinatorWarning) {
-                    stringResource(R.string.ipm_pollinator_warning)
-                } else {
-                    stringResource(R.string.ipm_pollinator_safe)
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = beeFg,
-            )
-        }
+        PhiHarvestRow(phiDays = calc.phiDays, safeDateText = safeDateText)
+        PollinatorWindowBanner(pollinatorWarning = calc.pollinatorWarning)
         Text(
             text = "${stringResource(R.string.ipm_surfactant_note)}: ${calc.mixInstructions}",
             style = MaterialTheme.typography.bodySmall,
@@ -270,5 +229,62 @@ private fun DilutionResultCard(state: TriageUiState, onAction: (TriageAction) ->
             Spacer(modifier = Modifier.width(8.dp))
             Text(stringResource(R.string.btn_save_ipm_log))
         }
+    }
+}
+
+@Composable
+private fun PhiHarvestRow(phiDays: Int, safeDateText: String) {
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.Schedule, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = if (phiDays == 0) {
+                    stringResource(R.string.ipm_phi_zero)
+                } else {
+                    stringResource(R.string.ipm_phi_days, phiDays)
+                },
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
+        Text(
+            text = stringResource(R.string.ipm_safe_harvest_date, safeDateText),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.secondary,
+        )
+    }
+}
+
+@Composable
+private fun PollinatorWindowBanner(pollinatorWarning: Boolean) {
+    val beeBg = if (pollinatorWarning) {
+        MaterialTheme.colorScheme.secondaryContainer
+    } else {
+        MaterialTheme.colorScheme.primaryContainer
+    }
+    val beeFg = if (pollinatorWarning) {
+        MaterialTheme.colorScheme.onSecondaryContainer
+    } else {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(beeBg)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Rounded.BugReport, contentDescription = null, tint = beeFg)
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = if (pollinatorWarning) {
+                stringResource(R.string.ipm_pollinator_warning)
+            } else {
+                stringResource(R.string.ipm_pollinator_safe)
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = beeFg,
+        )
     }
 }

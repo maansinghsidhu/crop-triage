@@ -70,6 +70,47 @@ data class BillingUiState(
     }
 }
 
+private suspend fun queryProductGroupAsync(
+    client: BillingClient,
+    ids: List<String>,
+    productType: String,
+): List<ProductDetails> = suspendCancellableCoroutine { cont ->
+    val products = ids.map { id ->
+        QueryProductDetailsParams.Product.newBuilder()
+            .setProductId(id)
+            .setProductType(productType)
+            .build()
+    }
+    val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
+    client.queryProductDetailsAsync(params) { result, queryResult ->
+        if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+            cont.resume(queryResult.productDetailsList)
+        } else {
+            cont.resume(emptyList())
+        }
+    }
+}
+
+private suspend fun queryPurchasesGroupAsync(
+    client: BillingClient,
+    productType: String,
+): List<Purchase> = suspendCancellableCoroutine { cont ->
+    val params = QueryPurchasesParams.newBuilder().setProductType(productType).build()
+    client.queryPurchasesAsync(params) { result, list ->
+        if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+            cont.resume(list)
+        } else {
+            cont.resume(emptyList())
+        }
+    }
+}
+
+private suspend fun acknowledgePurchaseAsync(client: BillingClient, purchaseToken: String) =
+    suspendCancellableCoroutine { cont ->
+        val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchaseToken).build()
+        client.acknowledgePurchase(params) { cont.resume(Unit) }
+    }
+
 class PlayBillingManager(
     context: Context,
     private val preferencesRepository: UserPreferencesRepository,
@@ -80,9 +121,7 @@ class PlayBillingManager(
     val billingState: StateFlow<BillingUiState> = stateFlow.asStateFlow()
 
     private val billingClient: BillingClient? = runCatching {
-        val pendingParams = PendingPurchasesParams.newBuilder()
-            .enableOneTimeProducts()
-            .build()
+        val pendingParams = PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()
         BillingClient.newBuilder(context.applicationContext)
             .setListener(this)
             .enablePendingPurchases(pendingParams)
@@ -93,7 +132,7 @@ class PlayBillingManager(
     fun startConnectionAndSync() {
         val client = billingClient ?: return
         if (client.isReady) {
-            scope.launch { refreshAll() }
+            scope.launch { refreshAll(client) }
             return
         }
         client.startConnection(
@@ -105,7 +144,7 @@ class PlayBillingManager(
                         statusNote = if (connected) "" else result.debugMessage,
                     )
                     if (connected) {
-                        scope.launch { refreshAll() }
+                        scope.launch { refreshAll(client) }
                     }
                 }
 
@@ -122,7 +161,7 @@ class PlayBillingManager(
             startConnectionAndSync()
             return
         }
-        scope.launch { refreshPurchases() }
+        scope.launch { refreshPurchases(client) }
     }
 
     fun restorePurchases() {
@@ -136,7 +175,7 @@ class PlayBillingManager(
         }
         scope.launch {
             stateFlow.value = stateFlow.value.copy(isBusy = true)
-            refreshPurchases()
+            refreshPurchases(client)
             stateFlow.value = stateFlow.value.copy(isBusy = false)
         }
     }
@@ -168,9 +207,10 @@ class PlayBillingManager(
     }
 
     override fun onPurchasesUpdated(result: BillingResult, purchases: MutableList<Purchase>?) {
+        val client = billingClient
         when (result.responseCode) {
-            BillingClient.BillingResponseCode.OK -> {
-                scope.launch { processPurchases(purchases.orEmpty()) }
+            BillingClient.BillingResponseCode.OK -> if (client != null) {
+                scope.launch { processPurchases(client, purchases.orEmpty()) }
             }
             BillingClient.BillingResponseCode.USER_CANCELED -> {
                 stateFlow.value = stateFlow.value.copy(statusNote = "Purchase canceled.")
@@ -181,90 +221,36 @@ class PlayBillingManager(
         }
     }
 
-    private suspend fun refreshAll() {
-        queryCatalog()
-        refreshPurchases()
+    private suspend fun refreshAll(client: BillingClient) {
+        queryCatalog(client)
+        refreshPurchases(client)
     }
 
-    private suspend fun queryCatalog() {
-        val subs = queryProductGroup(BillingProducts.subscriptionIds, BillingClient.ProductType.SUBS)
-        val inApp = queryProductGroup(BillingProducts.inAppIds, BillingClient.ProductType.INAPP)
+    private suspend fun queryCatalog(client: BillingClient) {
+        val subs = queryProductGroupAsync(client, BillingProducts.subscriptionIds, BillingClient.ProductType.SUBS)
+        val inApp = queryProductGroupAsync(client, BillingProducts.inAppIds, BillingClient.ProductType.INAPP)
         val merged = stateFlow.value.products.toMutableMap()
         subs.forEach { details ->
-            val price = details.subscriptionOfferDetails
-                ?.firstOrNull()
-                ?.pricingPhases
-                ?.pricingPhaseList
-                ?.firstOrNull()
-                ?.formattedPrice
+            val price = details.subscriptionOfferDetails?.firstOrNull()
+                ?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice
                 ?: merged[details.productId]?.formattedPrice.orEmpty()
-            merged[details.productId] = BillingProductInfo(
-                productId = details.productId,
-                formattedPrice = price,
-                isSubscription = true,
-                productDetails = details,
-            )
+            merged[details.productId] = BillingProductInfo(details.productId, price, true, details)
         }
         inApp.forEach { details ->
             val price = details.oneTimePurchaseOfferDetails?.formattedPrice
                 ?: merged[details.productId]?.formattedPrice.orEmpty()
-            merged[details.productId] = BillingProductInfo(
-                productId = details.productId,
-                formattedPrice = price,
-                isSubscription = false,
-                productDetails = details,
-            )
+            merged[details.productId] = BillingProductInfo(details.productId, price, false, details)
         }
         stateFlow.value = stateFlow.value.copy(products = merged)
     }
 
-    private suspend fun queryProductGroup(
-        ids: List<String>,
-        productType: String,
-    ): List<ProductDetails> = suspendCancellableCoroutine { cont ->
-        val client = billingClient ?: run {
-            cont.resume(emptyList())
-            return@suspendCancellableCoroutine
-        }
-        val products = ids.map { id ->
-            QueryProductDetailsParams.Product.newBuilder()
-                .setProductId(id)
-                .setProductType(productType)
-                .build()
-        }
-        val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
-        client.queryProductDetailsAsync(params) { result, queryResult ->
-            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                cont.resume(queryResult.productDetailsList)
-            } else {
-                cont.resume(emptyList())
-            }
-        }
+    private suspend fun refreshPurchases(client: BillingClient) {
+        val subs = queryPurchasesGroupAsync(client, BillingClient.ProductType.SUBS)
+        val inApp = queryPurchasesGroupAsync(client, BillingClient.ProductType.INAPP)
+        processPurchases(client, subs + inApp)
     }
 
-    private suspend fun refreshPurchases() {
-        val subs = queryPurchasesGroup(BillingClient.ProductType.SUBS)
-        val inApp = queryPurchasesGroup(BillingClient.ProductType.INAPP)
-        processPurchases(subs + inApp)
-    }
-
-    private suspend fun queryPurchasesGroup(productType: String): List<Purchase> =
-        suspendCancellableCoroutine { cont ->
-            val client = billingClient ?: run {
-                cont.resume(emptyList())
-                return@suspendCancellableCoroutine
-            }
-            val params = QueryPurchasesParams.newBuilder().setProductType(productType).build()
-            client.queryPurchasesAsync(params) { result, list ->
-                if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                    cont.resume(list)
-                } else {
-                    cont.resume(emptyList())
-                }
-            }
-        }
-
-    private suspend fun processPurchases(purchases: List<Purchase>) {
+    private suspend fun processPurchases(client: BillingClient, purchases: List<Purchase>) {
         var activePro = false
         var pending = false
         var activePlan = ""
@@ -282,37 +268,19 @@ class PlayBillingManager(
                     activePro = true
                     activePlan = purchase.products.firstOrNull().orEmpty()
                     if (!purchase.isAcknowledged) {
-                        acknowledgePurchase(purchase.purchaseToken)
+                        acknowledgePurchaseAsync(client, purchase.purchaseToken)
                     }
                 }
-                Purchase.PurchaseState.PENDING -> {
-                    pending = true
-                }
+                Purchase.PurchaseState.PENDING -> pending = true
                 else -> Unit
             }
         }
 
-        preferencesRepository.setPlayEntitlement(
-            isActive = activePro,
-            planId = activePlan,
-            pending = pending,
-        )
+        preferencesRepository.setPlayEntitlement(activePro, activePlan, pending)
         stateFlow.value = stateFlow.value.copy(
             isPlayProActive = activePro,
             isPendingPurchase = pending,
             activePlanId = activePlan,
         )
     }
-
-    private suspend fun acknowledgePurchase(purchaseToken: String) =
-        suspendCancellableCoroutine { cont ->
-            val client = billingClient ?: run {
-                cont.resume(Unit)
-                return@suspendCancellableCoroutine
-            }
-            val params = AcknowledgePurchaseParams.newBuilder()
-                .setPurchaseToken(purchaseToken)
-                .build()
-            client.acknowledgePurchase(params) { cont.resume(Unit) }
-        }
 }

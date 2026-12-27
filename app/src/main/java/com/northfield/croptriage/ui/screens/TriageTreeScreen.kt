@@ -232,7 +232,11 @@ private fun CropSelectorSection(
 private fun CropChip(crop: CropSpecies, selected: Boolean, onClick: () -> Unit) {
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+        color = if (selected) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        },
         modifier = Modifier
             .border(
                 1.dp,

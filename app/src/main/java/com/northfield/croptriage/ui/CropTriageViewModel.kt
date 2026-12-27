@@ -13,22 +13,19 @@ import com.northfield.croptriage.data.local.GardenBedEntity
 import com.northfield.croptriage.data.local.TreatmentLogEntity
 import com.northfield.croptriage.data.preferences.UserPreferences
 import com.northfield.croptriage.domain.engine.CropCatalog
+import com.northfield.croptriage.domain.engine.DilutionRequest
 import com.northfield.croptriage.domain.engine.IpmDilutionEngine
 import com.northfield.croptriage.domain.engine.SymptomTriageEngine
 import com.northfield.croptriage.domain.export.ExportSanitizer
 import com.northfield.croptriage.domain.model.AiLesionReport
 import com.northfield.croptriage.domain.model.CanopyZone
-import com.northfield.croptriage.domain.model.CloudBackupPayload
-import com.northfield.croptriage.domain.model.DiagnosisSnapshot
 import com.northfield.croptriage.domain.model.DilutionCalculation
 import com.northfield.croptriage.domain.model.FieldClue
-import com.northfield.croptriage.domain.model.GardenBedSnapshot
 import com.northfield.croptriage.domain.model.SymptomPattern
-import com.northfield.croptriage.domain.model.TreatmentLogSnapshot
 import com.northfield.croptriage.domain.model.TriageEvaluation
-import com.northfield.croptriage.platform.CompliancePdfExporter
 import com.northfield.croptriage.platform.HarvestSafeWidget
 import com.northfield.croptriage.platform.PhiNotificationHelper
+import com.northfield.croptriage.platform.PhiReminderRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -102,12 +99,14 @@ data class TriageUiState(
     val isActiveRate: Boolean = true,
     val plannedSprayHour: Int = 19,
     val dilution: DilutionCalculation = IpmDilutionEngine.calculate(
-        input = CropCatalog.findInput("epsom_mgso4"),
-        tankVolume = 2.0,
-        isMetric = false,
-        isActiveRate = true,
-        appliedAtMillis = System.currentTimeMillis(),
-        plannedSprayHour24 = 19,
+        DilutionRequest(
+            input = CropCatalog.findInput("epsom_mgso4"),
+            tankVolume = 2.0,
+            isMetric = false,
+            isActiveRate = true,
+            appliedAtMillis = System.currentTimeMillis(),
+            plannedSprayHour24 = 19,
+        ),
     ),
     val macroTorchOn: Boolean = false,
     val macroZoomRatio: Float = 1.8f,
@@ -136,7 +135,7 @@ class CropTriageViewModel @JvmOverloads constructor(
     private val billingManager = app.billingManager
     private val aiService = app.aiService
     private val cloudRepo = app.cloudSyncRepository
-
+    private val delegate = TriageExportAndCloudDelegate(app, dao, cloudRepo)
     private val localFlow = MutableStateFlow(TriageUiState())
 
     val uiState: StateFlow<TriageUiState> = combine(
@@ -149,12 +148,14 @@ class CropTriageViewModel @JvmOverloads constructor(
         val volume = local.tankVolumeText.toDoubleOrNull() ?: 1.0
         val input = CropCatalog.findInput(local.selectedInputId)
         val dilution = IpmDilutionEngine.calculate(
-            input = input,
-            tankVolume = volume,
-            isMetric = prefs.isMetricUnits,
-            isActiveRate = local.isActiveRate,
-            appliedAtMillis = System.currentTimeMillis(),
-            plannedSprayHour24 = local.plannedSprayHour,
+            DilutionRequest(
+                input = input,
+                tankVolume = volume,
+                isMetric = prefs.isMetricUnits,
+                isActiveRate = local.isActiveRate,
+                appliedAtMillis = System.currentTimeMillis(),
+                plannedSprayHour24 = local.plannedSprayHour,
+            ),
         )
         local.copy(
             preferences = prefs,
@@ -163,26 +164,80 @@ class CropTriageViewModel @JvmOverloads constructor(
             treatments = treatments,
             dilution = dilution,
         )
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = localFlow.value,
-    )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), localFlow.value)
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
-            seedDefaultBedIfEmpty()
+            if (dao.getBedsOnce().isEmpty()) {
+                val defaultBed = GardenBedEntity(
+                    id = "bed_default_main",
+                    name = "Kitchen Bed A",
+                    cropId = "tomato_roma",
+                    cropName = "Roma Tomato",
+                    createdAtMillis = System.currentTimeMillis(),
+                )
+                dao.upsertBed(defaultBed)
+                prefsRepo.setActiveBedId(defaultBed.id)
+            }
             localFlow.value = localFlow.value.copy(
                 cloudStatus = cloudRepo.currentStatus(),
                 diagnoses = dao.getDiagnosesOnce(),
             )
         }
-        if (autoConnectBilling) {
-            billingManager.startConnectionAndSync()
-        }
+        if (autoConnectBilling) billingManager.startConnectionAndSync()
     }
 
     fun dispatch(action: TriageAction) {
+        when (action) {
+            is TriageAction.Navigate,
+            is TriageAction.FilterCrops,
+            is TriageAction.SelectCrop,
+            is TriageAction.SelectZone,
+            is TriageAction.SelectPattern,
+            is TriageAction.ToggleClue,
+            TriageAction.ResetTree,
+            TriageAction.OpenIpmForDiagnosis,
+            -> handleTriageNavigation(action)
+
+            is TriageAction.SelectInput,
+            is TriageAction.UpdateTankVolume,
+            is TriageAction.SetActiveRate,
+            is TriageAction.SetSprayHour,
+            TriageAction.LogTreatment,
+            is TriageAction.AddBed,
+            is TriageAction.SelectBed,
+            is TriageAction.DeleteTreatment,
+            -> handleIpmAndBeds(action)
+
+            is TriageAction.ToggleTorch,
+            is TriageAction.UpdateZoom,
+            is TriageAction.UpdateAiNotes,
+            is TriageAction.RunAiTriage,
+            TriageAction.GenerateCompliancePdf,
+            TriageAction.ClearPdfRef,
+            is TriageAction.ImportJson,
+            -> handleMacroAndExports(action)
+
+            else -> handleBillingAndPrefs(action)
+        }
+    }
+
+    fun refreshBillingOnResume() = billingManager.refreshOnResume()
+
+    fun buildCsvExport(): String = ExportSanitizer.buildTreatmentCsv(
+        delegate.bedSnapshots(uiState.value),
+        delegate.treatmentSnapshots(uiState.value),
+    )
+
+    fun buildPlainTextExport(): String =
+        ExportSanitizer.buildPlainTextSchedule(
+            delegate.bedSnapshots(uiState.value),
+            delegate.treatmentSnapshots(uiState.value),
+        )
+
+    fun buildBackupJson(): String = ExportSanitizer.encodeBackupJson(delegate.buildBackupPayload(uiState.value))
+
+    private fun handleTriageNavigation(action: TriageAction) {
         when (action) {
             is TriageAction.Navigate -> localFlow.value = localFlow.value.copy(destination = action.destination)
             is TriageAction.FilterCrops -> localFlow.value = localFlow.value.copy(cropQuery = action.query)
@@ -208,6 +263,12 @@ class CropTriageViewModel @JvmOverloads constructor(
                     destination = TriageDestination.IPM_MIXER,
                 )
             }
+            else -> Unit
+        }
+    }
+
+    private fun handleIpmAndBeds(action: TriageAction) {
+        when (action) {
             is TriageAction.SelectInput -> localFlow.value = localFlow.value.copy(selectedInputId = action.inputId)
             is TriageAction.UpdateTankVolume -> localFlow.value = localFlow.value.copy(tankVolumeText = action.raw)
             is TriageAction.SetActiveRate -> localFlow.value = localFlow.value.copy(isActiveRate = action.active)
@@ -216,55 +277,91 @@ class CropTriageViewModel @JvmOverloads constructor(
             TriageAction.LogTreatment -> logCurrentTreatment()
             is TriageAction.AddBed -> addGardenBed(action.name, action.cropName)
             is TriageAction.SelectBed -> viewModelScope.launch { prefsRepo.setActiveBedId(action.bedId) }
-            is TriageAction.DeleteTreatment -> deleteTreatment(action.logId)
+            is TriageAction.DeleteTreatment -> viewModelScope.launch(Dispatchers.IO) {
+                dao.deleteTreatment(action.logId)
+                HarvestSafeWidget.refreshAll(app)
+                localFlow.value = localFlow.value.copy(snackbarMessage = "Treatment removed")
+            }
+            else -> Unit
+        }
+    }
+
+    private fun handleMacroAndExports(action: TriageAction) {
+        when (action) {
             TriageAction.ToggleTorch ->
                 localFlow.value = localFlow.value.copy(macroTorchOn = !localFlow.value.macroTorchOn)
             is TriageAction.UpdateZoom ->
                 localFlow.value = localFlow.value.copy(macroZoomRatio = action.zoom.coerceIn(1f, 4f))
             is TriageAction.UpdateAiNotes -> localFlow.value = localFlow.value.copy(aiNotes = action.notes)
             is TriageAction.RunAiTriage -> runAiPhotoTriage(action.bitmap, action.overrideNotes)
-            TriageAction.GenerateCompliancePdf -> generateCompliancePdf()
+            TriageAction.GenerateCompliancePdf -> viewModelScope.launch {
+                val current = uiState.value
+                if (!current.preferences.isProEffective) {
+                    localFlow.value = localFlow.value.copy(showPaywall = true)
+                } else {
+                    delegate.generatePdf(current)
+                        .onSuccess {
+                            localFlow.value = localFlow.value.copy(
+                                exportedPdfFile = it,
+                                snackbarMessage = "Compliance PDF ready: ${it.name}",
+                            )
+                        }
+                        .onFailure { localFlow.value = localFlow.value.copy(snackbarMessage = it.message) }
+                }
+            }
             TriageAction.ClearPdfRef -> localFlow.value = localFlow.value.copy(exportedPdfFile = null)
-            is TriageAction.ImportJson -> importBackupJson(action.rawJson)
+            is TriageAction.ImportJson -> viewModelScope.launch {
+                delegate.importJson(action.rawJson)
+                    .onSuccess { localFlow.value = localFlow.value.copy(snackbarMessage = it) }
+                    .onFailure { localFlow.value = localFlow.value.copy(snackbarMessage = it.message) }
+            }
+            else -> Unit
+        }
+    }
+
+    private fun handleBillingAndPrefs(action: TriageAction) {
+        when (action) {
             is TriageAction.SetMetricUnits -> viewModelScope.launch { prefsRepo.setMetricUnits(action.enabled) }
             is TriageAction.SetDynamicColor -> viewModelScope.launch { prefsRepo.setDynamicColor(action.enabled) }
             is TriageAction.SetProPreview -> viewModelScope.launch { prefsRepo.setProPreviewEnabled(action.enabled) }
             is TriageAction.ShowPaywall -> localFlow.value = localFlow.value.copy(showPaywall = action.visible)
             is TriageAction.PurchasePro -> billingManager.launchPurchase(action.activity, action.productId)
             TriageAction.RestorePurchases -> billingManager.restorePurchases()
-            is TriageAction.SignInGoogle -> signInWithGoogle(action.activity)
-            TriageAction.SignOut -> signOut()
-            TriageAction.SyncCloud -> syncToCloud()
-            TriageAction.TestPhiAlert -> triggerTestPhiNotification()
+            is TriageAction.SignInGoogle -> viewModelScope.launch {
+                delegate.signIn(action.activity)
+                    .onSuccess {
+                        localFlow.value = localFlow.value.copy(
+                            cloudStatus = it,
+                            snackbarMessage = "Signed in as ${it.email}",
+                        )
+                    }
+                    .onFailure { localFlow.value = localFlow.value.copy(snackbarMessage = it.message) }
+            }
+            TriageAction.SignOut -> viewModelScope.launch {
+                localFlow.value = localFlow.value.copy(
+                    cloudStatus = delegate.signOut(),
+                    snackbarMessage = "Signed out of cloud sync",
+                )
+            }
+            TriageAction.SyncCloud -> viewModelScope.launch {
+                val current = uiState.value
+                if (!current.preferences.isProEffective) {
+                    localFlow.value = localFlow.value.copy(showPaywall = true)
+                } else {
+                    delegate.syncBackup(current)
+                        .onSuccess { msg ->
+                            localFlow.value = localFlow.value.copy(
+                                cloudStatus = current.cloudStatus.copy(lastSyncSummary = msg),
+                                snackbarMessage = msg,
+                            )
+                        }
+                        .onFailure { localFlow.value = localFlow.value.copy(snackbarMessage = it.message) }
+                }
+            }
+            TriageAction.TestPhiAlert ->
+                localFlow.value = localFlow.value.copy(snackbarMessage = delegate.postTestPhiAlert(uiState.value))
             TriageAction.DismissSnackbar -> localFlow.value = localFlow.value.copy(snackbarMessage = null)
-        }
-    }
-
-    fun refreshBillingOnResume() = billingManager.refreshOnResume()
-
-    fun buildCsvExport(): String {
-        val current = uiState.value
-        return ExportSanitizer.buildTreatmentCsv(current.bedSnapshots(), current.treatmentSnapshots())
-    }
-
-    fun buildPlainTextExport(): String {
-        val current = uiState.value
-        return ExportSanitizer.buildPlainTextSchedule(current.bedSnapshots(), current.treatmentSnapshots())
-    }
-
-    fun buildBackupJson(): String = ExportSanitizer.encodeBackupJson(uiState.value.toCloudBackupPayload())
-
-    private suspend fun seedDefaultBedIfEmpty() {
-        if (dao.getBedsOnce().isEmpty()) {
-            val defaultBed = GardenBedEntity(
-                id = "bed_default_main",
-                name = "Kitchen Bed A",
-                cropId = "tomato_roma",
-                cropName = "Roma Tomato",
-                createdAtMillis = System.currentTimeMillis(),
-            )
-            dao.upsertBed(defaultBed)
-            prefsRepo.setActiveBedId(defaultBed.id)
+            else -> Unit
         }
     }
 
@@ -338,12 +435,14 @@ class CropTriageViewModel @JvmOverloads constructor(
                 ),
             )
             PhiNotificationHelper.scheduleHarvestClearanceReminder(
-                context = app,
-                logId = logId,
-                cropName = current.evaluation.crop.name,
-                bedName = bedName,
-                phiDays = calc.phiDays,
-                safeHarvestMillis = calc.safeHarvestEpochMillis,
+                app,
+                PhiReminderRequest(
+                    logId,
+                    current.evaluation.crop.name,
+                    bedName,
+                    calc.phiDays,
+                    calc.safeHarvestEpochMillis,
+                ),
             )
             HarvestSafeWidget.refreshAll(app)
             localFlow.value = localFlow.value.copy(
@@ -364,24 +463,10 @@ class CropTriageViewModel @JvmOverloads constructor(
         val newId = "bed_${UUID.randomUUID()}"
         viewModelScope.launch(Dispatchers.IO) {
             dao.upsertBed(
-                GardenBedEntity(
-                    id = newId,
-                    name = cleanName,
-                    cropId = current.selectedCropId,
-                    cropName = cleanCrop,
-                    createdAtMillis = System.currentTimeMillis(),
-                ),
+                GardenBedEntity(newId, cleanName, current.selectedCropId, cleanCrop, System.currentTimeMillis()),
             )
             prefsRepo.setActiveBedId(newId)
             localFlow.value = localFlow.value.copy(snackbarMessage = "Added $cleanName")
-        }
-    }
-
-    private fun deleteTreatment(logId: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            dao.deleteTreatment(logId)
-            HarvestSafeWidget.refreshAll(app)
-            localFlow.value = localFlow.value.copy(snackbarMessage = "Treatment removed")
         }
     }
 
@@ -394,165 +479,8 @@ class CropTriageViewModel @JvmOverloads constructor(
         val noteToUse = overrideNotes ?: current.aiNotes
         localFlow.value = localFlow.value.copy(aiAnalyzing = true, aiNotes = noteToUse)
         viewModelScope.launch {
-            val report = aiService.analyzeLeafLesion(
-                cropName = current.evaluation.crop.name,
-                userNotes = noteToUse,
-                bitmap = bitmap,
-            )
+            val report = aiService.analyzeLeafLesion(current.evaluation.crop.name, noteToUse, bitmap)
             localFlow.value = localFlow.value.copy(aiAnalyzing = false, aiReport = report)
         }
     }
-
-    private fun generateCompliancePdf() {
-        val current = uiState.value
-        if (!current.preferences.isProEffective) {
-            localFlow.value = localFlow.value.copy(showPaywall = true)
-            return
-        }
-        viewModelScope.launch {
-            CompliancePdfExporter.exportCompliancePdf(
-                context = app,
-                beds = current.bedSnapshots(),
-                logs = current.treatmentSnapshots(),
-            ).onSuccess { file ->
-                localFlow.value = localFlow.value.copy(
-                    exportedPdfFile = file,
-                    snackbarMessage = "Compliance PDF ready: ${file.name}",
-                )
-            }.onFailure { err ->
-                localFlow.value = localFlow.value.copy(snackbarMessage = err.message ?: "PDF export failed")
-            }
-        }
-    }
-
-    private fun importBackupJson(rawJson: String) {
-        ExportSanitizer.decodeBackupJsonValidated(rawJson).onSuccess { payload ->
-            viewModelScope.launch(Dispatchers.IO) {
-                payload.beds.forEach {
-                    dao.upsertBed(GardenBedEntity(it.id, it.name, "tomato_roma", it.cropName, it.createdAtMillis))
-                }
-                payload.treatments.forEach {
-                    dao.upsertTreatment(
-                        TreatmentLogEntity(
-                            it.id,
-                            it.bedId,
-                            it.bedName,
-                            it.cropName,
-                            it.conditionName,
-                            "IMPORTED",
-                            "custom",
-                            it.inputName,
-                            it.doseSummary,
-                            it.phiDays,
-                            it.appliedAtMillis,
-                            it.safeHarvestMillis,
-                        ),
-                    )
-                }
-                localFlow.value = localFlow.value.copy(
-                    snackbarMessage = "Restored ${payload.beds.size} beds & ${payload.treatments.size} logs",
-                )
-            }
-        }.onFailure { err ->
-            localFlow.value = localFlow.value.copy(snackbarMessage = err.message ?: "Invalid backup JSON")
-        }
-    }
-
-    private fun signInWithGoogle(activity: Activity) {
-        viewModelScope.launch {
-            cloudRepo.signInWithGoogle(activity).onSuccess { status ->
-                localFlow.value = localFlow.value.copy(
-                    cloudStatus = status,
-                    snackbarMessage = "Signed in as ${status.email}",
-                )
-            }.onFailure { err ->
-                localFlow.value = localFlow.value.copy(
-                    snackbarMessage = err.message ?: "Google Sign-In unavailable",
-                )
-            }
-        }
-    }
-
-    private fun signOut() {
-        viewModelScope.launch {
-            val status = cloudRepo.signOut()
-            localFlow.value = localFlow.value.copy(
-                cloudStatus = status,
-                snackbarMessage = "Signed out of cloud sync",
-            )
-        }
-    }
-
-    private fun syncToCloud() {
-        val current = uiState.value
-        if (!current.preferences.isProEffective) {
-            localFlow.value = localFlow.value.copy(showPaywall = true)
-            return
-        }
-        viewModelScope.launch {
-            cloudRepo.pushBackup(current.toCloudBackupPayload()).onSuccess { summary ->
-                localFlow.value = localFlow.value.copy(
-                    cloudStatus = current.cloudStatus.copy(lastSyncSummary = summary),
-                    snackbarMessage = summary,
-                )
-            }.onFailure { err ->
-                localFlow.value = localFlow.value.copy(snackbarMessage = err.message ?: "Cloud sync failed")
-            }
-        }
-    }
-
-    private fun triggerTestPhiNotification() {
-        val current = uiState.value
-        val posted = PhiNotificationHelper.postPhiAlert(
-            context = app,
-            cropName = current.evaluation.crop.name,
-            bedName = current.beds.firstOrNull()?.name ?: "Kitchen Bed A",
-            phiDays = current.dilution.phiDays,
-            safeHarvestMillis = current.dilution.safeHarvestEpochMillis,
-        )
-        localFlow.value = localFlow.value.copy(
-            snackbarMessage = if (posted) {
-                "PHI harvest clearance alert sent"
-            } else {
-                "Enable Notifications permission to preview PHI alerts"
-            },
-        )
-    }
-
-    private fun TriageUiState.bedSnapshots(): List<GardenBedSnapshot> =
-        beds.map { GardenBedSnapshot(it.id, it.name, it.cropName, it.createdAtMillis) }
-
-    private fun TriageUiState.treatmentSnapshots(): List<TreatmentLogSnapshot> =
-        treatments.map {
-            TreatmentLogSnapshot(
-                it.id,
-                it.bedId,
-                it.bedName,
-                it.cropName,
-                it.conditionName,
-                it.inputName,
-                it.doseSummary,
-                it.phiDays,
-                it.appliedAtMillis,
-                it.safeHarvestMillis,
-            )
-        }
-
-    private fun TriageUiState.toCloudBackupPayload(): CloudBackupPayload = CloudBackupPayload(
-        exportedAtMillis = System.currentTimeMillis(),
-        beds = bedSnapshots(),
-        treatments = treatmentSnapshots(),
-        diagnoses = diagnoses.map {
-            DiagnosisSnapshot(
-                it.id,
-                it.cropId,
-                it.cropName,
-                it.conditionId,
-                it.conditionName,
-                it.category,
-                it.confidencePercent,
-                it.createdAtMillis,
-            )
-        },
-    )
 }

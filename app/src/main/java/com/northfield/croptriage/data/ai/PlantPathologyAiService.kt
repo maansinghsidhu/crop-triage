@@ -51,16 +51,14 @@ class PlantPathologyAiService(private val context: Context) {
                 generationConfig = config,
             )
             val promptText = buildString {
-                append("You are an organic edible-crop pathologist. Analyze this $cropName leaf/stem/fruit image. ")
-                append("Distinguish early/late blight, powdery mildew, and blossom-end rot from mobile vs immobile ")
-                append("nutrient lockouts. User notes: ${userNotes.ifBlank { "None provided" }}. ")
+                append("You are an organic edible-crop pathologist. Analyze this $cropName image. ")
+                append("Distinguish early/late blight, powdery mildew, and blossom-end rot from ")
+                append("mobile vs immobile nutrient lockouts. Notes: ${userNotes.ifBlank { "None" }}. ")
                 append("Recommend only OMRI-listed organic IPM treatments and state exact PHI days.")
             }
             val response = model.generateContent(
                 content {
-                    if (bitmap != null) {
-                        image(bitmap)
-                    }
+                    if (bitmap != null) image(bitmap)
                     text(promptText)
                 },
             )
@@ -80,20 +78,20 @@ class PlantPathologyAiService(private val context: Context) {
                 conditionName = "Powdery Mildew (Podosphaera / Erysiphe)",
                 category = "Fungal Pathogen",
                 confidencePercent = 88,
-                reasoning = "Superficial white talcum mycelium on $cropName foliage without sunken water-soaked halos.",
-                omriTreatment = "Mix 1.5 tbsp Potassium Bicarbonate + 1/2 tsp castile soap per gallon; coat leaf undersides.",
+                reasoning = "White talcum mycelium on $cropName foliage without sunken water-soaked halos.",
+                omriTreatment = "Mix 1.5 tbsp Potassium Bicarbonate + 1/2 tsp castile soap per gallon.",
                 phiDays = 0,
-                phiWarning = "0-day PHI: Safe to harvest after wash. Apply in calm evening air to avoid leaf scorch.",
+                phiWarning = "0-day PHI: Safe to harvest after wash. Apply in calm evening air.",
                 isOfflineFallback = true,
             )
             "blossom" in lower || "rot" in lower || "tip" in lower -> AiLesionReport(
                 conditionName = "Calcium Lockout / Blossom-End Rot",
                 category = "Immobile Nutrient",
                 confidencePercent = 91,
-                reasoning = "Sunken leathery dark tissue at distal end of $cropName fruit indicates erratic Ca transport, not fungus.",
-                omriTreatment = "Stabilize drip irrigation moisture and apply foliar Chelated Calcium + Kelp (2 tsp/gal).",
+                reasoning = "Sunken leathery tissue at distal end of $cropName fruit shows erratic Ca flow.",
+                omriTreatment = "Stabilize drip irrigation and apply foliar Chelated Calcium + Kelp (2 tsp/gal).",
                 phiDays = 0,
-                phiWarning = "0-day PHI: No fungicide required. Do not spray copper for physiological blossom-end rot.",
+                phiWarning = "0-day PHI: No fungicide required. Do not spray copper for blossom-end rot.",
                 isOfflineFallback = true,
             )
             "mite" in lower || "web" in lower || "aphid" in lower -> AiLesionReport(
@@ -101,7 +99,7 @@ class PlantPathologyAiService(private val context: Context) {
                 category = "Sap Pest",
                 confidencePercent = 86,
                 reasoning = "Fine pale leaf stippling and underside colonies detected on $cropName.",
-                omriTreatment = "Apply Potassium Salts Insecticidal Soap (4 tsp/gal) directly to leaf undersides.",
+                omriTreatment = "Apply Potassium Salts Insecticidal Soap (4 tsp/gal) to leaf undersides.",
                 phiDays = 0,
                 phiWarning = "0-day PHI: Spray strictly at dusk (19:00+) to protect foraging honeybees.",
                 isOfflineFallback = true,
@@ -110,10 +108,10 @@ class PlantPathologyAiService(private val context: Context) {
                 conditionName = "Early Blight (Alternaria solani)",
                 category = "Fungal Pathogen",
                 confidencePercent = 89,
-                reasoning = "Concentric dark brown target rings with chlorotic halos on lower $cropName canopy; distinct from Mg lockout.",
-                omriTreatment = "Prune lowest soil-splashed leaves, mulch bed base, and spray Liquid Copper Soap (2 tsp/gal).",
+                reasoning = "Concentric dark brown target rings on lower $cropName canopy; distinct from Mg.",
+                omriTreatment = "Prune lowest leaves, mulch bed base, and mist Liquid Copper Soap (2 tsp/gal).",
                 phiDays = 1,
-                phiWarning = "1-day PHI: Wait 24 hours after copper octanoate application before harvesting $cropName.",
+                phiWarning = "1-day PHI: Wait 24 hours after copper application before harvesting $cropName.",
                 isOfflineFallback = true,
             )
         }

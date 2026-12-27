@@ -41,6 +41,21 @@ import com.northfield.croptriage.R
 import com.northfield.croptriage.domain.model.CanopyZone
 import com.northfield.croptriage.domain.model.SymptomPattern
 
+private data class LeafClusterParams(
+    val anchor: Offset,
+    val width: Float,
+    val height: Float,
+    val baseColor: Color,
+    val veinColor: Color,
+)
+
+private data class UndersideInsetParams(
+    val topLeft: Offset,
+    val size: Size,
+    val frameColor: Color,
+    val leafColor: Color,
+)
+
 @Composable
 fun LeafAtlasCanvasCard(
     selectedZone: CanopyZone,
@@ -49,6 +64,42 @@ fun LeafAtlasCanvasCard(
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalHapticFeedback.current
+    val cardBg = MaterialTheme.colorScheme.surfaceContainer
+    val outlineColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(cardBg)
+            .border(1.dp, outlineColor, RoundedCornerShape(20.dp))
+            .padding(14.dp),
+    ) {
+        LeafAtlasViewport(
+            selectedZone = selectedZone,
+            selectedPattern = selectedPattern,
+            onZoneTapped = { zone ->
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onSelectZone(zone)
+            },
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        ZoneSelectorRow(
+            selectedZone = selectedZone,
+            onSelect = { zone ->
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onSelectZone(zone)
+            },
+        )
+    }
+}
+
+@Composable
+private fun LeafAtlasViewport(
+    selectedZone: CanopyZone,
+    selectedPattern: SymptomPattern,
+    onZoneTapped: (CanopyZone) -> Unit,
+) {
     val upperAlpha by animateFloatAsState(
         targetValue = if (selectedZone == CanopyZone.NEW_UPPER) 1f else 0.36f,
         animationSpec = spring(),
@@ -69,131 +120,116 @@ fun LeafAtlasCanvasCard(
     val secondaryColor = MaterialTheme.colorScheme.secondary
     val tertiaryColor = MaterialTheme.colorScheme.tertiary
     val inkColor = MaterialTheme.colorScheme.onSurface
-    val cardBg = MaterialTheme.colorScheme.surfaceContainer
 
-    Column(
-        modifier = modifier
+    Box(
+        modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(cardBg)
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f), RoundedCornerShape(20.dp))
-            .padding(14.dp),
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(210.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(MaterialTheme.colorScheme.surface)
-                .testTag("canvas_leaf_atlas")
-                .pointerInput(Unit) {
-                    detectTapGestures { offset ->
-                        val relY = offset.y / size.height.toFloat()
-                        val relX = offset.x / size.width.toFloat()
-                        val tappedZone = when {
-                            relX > 0.66f -> CanopyZone.STEM_FRUIT_UNDERSIDE
-                            relY < 0.42f -> CanopyZone.NEW_UPPER
-                            else -> CanopyZone.OLD_LOWER
-                        }
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onSelectZone(tappedZone)
+            .height(210.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .testTag("canvas_leaf_atlas")
+            .pointerInput(Unit) {
+                detectTapGestures { offset ->
+                    val relY = offset.y / size.height.toFloat()
+                    val relX = offset.x / size.width.toFloat()
+                    val tapped = when {
+                        relX > 0.66f -> CanopyZone.STEM_FRUIT_UNDERSIDE
+                        relY < 0.42f -> CanopyZone.NEW_UPPER
+                        else -> CanopyZone.OLD_LOWER
                     }
-                },
-        ) {
-            Canvas(modifier = Modifier.matchParentSize()) {
-                val w = size.width
-                val h = size.height
-                val stemX = w * 0.36f
+                    onZoneTapped(tapped)
+                }
+            },
+    ) {
+        Canvas(modifier = Modifier.matchParentSize()) {
+            val w = size.width
+            val h = size.height
+            val stemX = w * 0.36f
 
-                drawRuleLines(w, h, inkColor.copy(alpha = 0.08f))
-                drawSoilHorizon(w, h, secondaryColor.copy(alpha = 0.35f))
+            drawRuleLines(w, h, inkColor.copy(alpha = 0.08f))
+            drawSoilHorizon(w, h, secondaryColor.copy(alpha = 0.35f))
+            drawLine(
+                color = primaryColor.copy(alpha = 0.78f),
+                start = Offset(stemX, h * 0.86f),
+                end = Offset(stemX, h * 0.16f),
+                strokeWidth = 7f,
+                cap = StrokeCap.Round,
+            )
 
-                // Main botanical stem
-                drawLine(
-                    color = primaryColor.copy(alpha = 0.78f),
-                    start = Offset(stemX, h * 0.86f),
-                    end = Offset(stemX, h * 0.16f),
-                    strokeWidth = 7f,
-                    cap = StrokeCap.Round,
-                )
-
-                // New / Upper canopy leaves (Immobile nutrients Ca, Fe, B)
-                drawLeafCluster(
+            drawLeafCluster(
+                params = LeafClusterParams(
                     anchor = Offset(stemX, h * 0.28f),
-                    leafWidth = w * 0.17f,
-                    leafHeight = h * 0.11f,
+                    width = w * 0.17f,
+                    height = h * 0.11f,
                     baseColor = primaryColor.copy(alpha = upperAlpha),
                     veinColor = inkColor.copy(alpha = upperAlpha * 0.65f),
-                    accentColor = secondaryColor,
-                    isHighlighted = selectedZone == CanopyZone.NEW_UPPER,
-                    pattern = selectedPattern,
-                )
+                ),
+                accentColor = secondaryColor,
+                isHighlighted = selectedZone == CanopyZone.NEW_UPPER,
+                pattern = selectedPattern,
+            )
 
-                // Old / Lower canopy leaves (Mobile nutrients N, P, K, Mg)
-                drawLeafCluster(
+            drawLeafCluster(
+                params = LeafClusterParams(
                     anchor = Offset(stemX, h * 0.65f),
-                    leafWidth = w * 0.24f,
-                    leafHeight = h * 0.14f,
+                    width = w * 0.24f,
+                    height = h * 0.14f,
                     baseColor = primaryColor.copy(alpha = lowerAlpha),
                     veinColor = inkColor.copy(alpha = lowerAlpha * 0.65f),
-                    accentColor = secondaryColor,
-                    isHighlighted = selectedZone == CanopyZone.OLD_LOWER,
-                    pattern = selectedPattern,
-                )
+                ),
+                accentColor = secondaryColor,
+                isHighlighted = selectedZone == CanopyZone.OLD_LOWER,
+                pattern = selectedPattern,
+            )
 
-                // Underside / Fruit & Stem Diagnostic Inset (right panel)
-                drawUndersideInset(
+            drawUndersideInset(
+                params = UndersideInsetParams(
                     topLeft = Offset(w * 0.65f, h * 0.14f),
-                    insetSize = Size(w * 0.30f, h * 0.70f),
+                    size = Size(w * 0.30f, h * 0.70f),
                     frameColor = tertiaryColor.copy(alpha = stemAlpha),
                     leafColor = primaryColor.copy(alpha = stemAlpha),
-                    accentColor = secondaryColor,
-                    isHighlighted = selectedZone == CanopyZone.STEM_FRUIT_UNDERSIDE,
-                    pattern = selectedPattern,
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            ZoneSelectorPill(
-                label = stringResource(R.string.triage_zone_new),
-                selected = selectedZone == CanopyZone.NEW_UPPER,
-                onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onSelectZone(CanopyZone.NEW_UPPER)
-                },
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("zone_new_upper"),
-            )
-            ZoneSelectorPill(
-                label = stringResource(R.string.triage_zone_old),
-                selected = selectedZone == CanopyZone.OLD_LOWER,
-                onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onSelectZone(CanopyZone.OLD_LOWER)
-                },
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("zone_old_lower"),
-            )
-            ZoneSelectorPill(
-                label = stringResource(R.string.triage_zone_underside),
-                selected = selectedZone == CanopyZone.STEM_FRUIT_UNDERSIDE,
-                onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onSelectZone(CanopyZone.STEM_FRUIT_UNDERSIDE)
-                },
-                modifier = Modifier
-                    .weight(1f)
-                    .testTag("zone_underside"),
+                ),
+                accentColor = secondaryColor,
+                isHighlighted = selectedZone == CanopyZone.STEM_FRUIT_UNDERSIDE,
+                pattern = selectedPattern,
             )
         }
+    }
+}
+
+@Composable
+private fun ZoneSelectorRow(
+    selectedZone: CanopyZone,
+    onSelect: (CanopyZone) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        ZoneSelectorPill(
+            label = stringResource(R.string.triage_zone_new),
+            selected = selectedZone == CanopyZone.NEW_UPPER,
+            onClick = { onSelect(CanopyZone.NEW_UPPER) },
+            modifier = Modifier
+                .weight(1f)
+                .testTag("zone_new_upper"),
+        )
+        ZoneSelectorPill(
+            label = stringResource(R.string.triage_zone_old),
+            selected = selectedZone == CanopyZone.OLD_LOWER,
+            onClick = { onSelect(CanopyZone.OLD_LOWER) },
+            modifier = Modifier
+                .weight(1f)
+                .testTag("zone_old_lower"),
+        )
+        ZoneSelectorPill(
+            label = stringResource(R.string.triage_zone_underside),
+            selected = selectedZone == CanopyZone.STEM_FRUIT_UNDERSIDE,
+            onClick = { onSelect(CanopyZone.STEM_FRUIT_UNDERSIDE) },
+            modifier = Modifier
+                .weight(1f)
+                .testTag("zone_underside"),
+        )
     }
 }
 
@@ -206,16 +242,17 @@ private fun ZoneSelectorPill(
 ) {
     val bg = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface
     val fg = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+    val borderColor = if (selected) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.outline.copy(0.5f)
+    }
     Box(
         modifier = modifier
             .height(48.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(bg)
-            .border(
-                width = 1.dp,
-                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(0.5f),
-                shape = RoundedCornerShape(12.dp),
-            )
+            .border(width = 1.dp, color = borderColor, shape = RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
@@ -243,60 +280,21 @@ private fun DrawScope.drawSoilHorizon(w: Float, h: Float, soilColor: Color) {
 }
 
 private fun DrawScope.drawLeafCluster(
-    anchor: Offset,
-    leafWidth: Float,
-    leafHeight: Float,
-    baseColor: Color,
-    veinColor: Color,
+    params: LeafClusterParams,
     accentColor: Color,
     isHighlighted: Boolean,
     pattern: SymptomPattern,
 ) {
-    val leftPath = Path().apply {
-        moveTo(anchor.x, anchor.y)
-        cubicTo(
-            anchor.x - leafWidth * 0.45f,
-            anchor.y - leafHeight,
-            anchor.x - leafWidth * 1.1f,
-            anchor.y - leafHeight * 0.5f,
-            anchor.x - leafWidth,
-            anchor.y + leafHeight * 0.15f,
-        )
-        cubicTo(
-            anchor.x - leafWidth * 0.6f,
-            anchor.y + leafHeight * 0.55f,
-            anchor.x - leafWidth * 0.2f,
-            anchor.y + leafHeight * 0.2f,
-            anchor.x,
-            anchor.y,
-        )
-    }
-    val rightPath = Path().apply {
-        moveTo(anchor.x, anchor.y)
-        cubicTo(
-            anchor.x + leafWidth * 0.45f,
-            anchor.y - leafHeight,
-            anchor.x + leafWidth * 1.1f,
-            anchor.y - leafHeight * 0.5f,
-            anchor.x + leafWidth,
-            anchor.y + leafHeight * 0.15f,
-        )
-        cubicTo(
-            anchor.x + leafWidth * 0.6f,
-            anchor.y + leafHeight * 0.55f,
-            anchor.x + leafWidth * 0.2f,
-            anchor.y + leafHeight * 0.2f,
-            anchor.x,
-            anchor.y,
-        )
-    }
+    val anchor = params.anchor
+    val leafWidth = params.width
+    val leafHeight = params.height
+    val leftPath = buildLeafPath(anchor, -leafWidth, leafHeight)
+    val rightPath = buildLeafPath(anchor, leafWidth, leafHeight)
 
-    val fillTint = if (isHighlighted && pattern == SymptomPattern.UNIFORM_YELLOW) {
-        Color(0xFFD6B94C).copy(alpha = 0.85f)
-    } else if (isHighlighted && pattern == SymptomPattern.PURPLE_VEINS) {
-        Color(0xFF7D4E7B).copy(alpha = 0.72f)
-    } else {
-        baseColor
+    val fillTint = when {
+        isHighlighted && pattern == SymptomPattern.UNIFORM_YELLOW -> Color(0xFFD6B94C).copy(alpha = 0.85f)
+        isHighlighted && pattern == SymptomPattern.PURPLE_VEINS -> Color(0xFF7D4E7B).copy(alpha = 0.72f)
+        else -> params.baseColor
     }
 
     drawPath(leftPath, fillTint)
@@ -309,16 +307,36 @@ private fun DrawScope.drawLeafCluster(
     }
 
     drawLine(
-        veinColor,
+        params.veinColor,
         anchor,
         Offset(anchor.x - leafWidth * 0.78f, anchor.y - leafHeight * 0.08f),
         strokeWidth = 2.4f,
     )
     drawLine(
-        veinColor,
+        params.veinColor,
         anchor,
         Offset(anchor.x + leafWidth * 0.78f, anchor.y - leafHeight * 0.08f),
         strokeWidth = 2.4f,
+    )
+}
+
+private fun buildLeafPath(anchor: Offset, signedWidth: Float, leafHeight: Float): Path = Path().apply {
+    moveTo(anchor.x, anchor.y)
+    cubicTo(
+        anchor.x + signedWidth * 0.45f,
+        anchor.y - leafHeight,
+        anchor.x + signedWidth * 1.1f,
+        anchor.y - leafHeight * 0.5f,
+        anchor.x + signedWidth,
+        anchor.y + leafHeight * 0.15f,
+    )
+    cubicTo(
+        anchor.x + signedWidth * 0.6f,
+        anchor.y + leafHeight * 0.55f,
+        anchor.x + signedWidth * 0.2f,
+        anchor.y + leafHeight * 0.2f,
+        anchor.x,
+        anchor.y,
     )
 }
 
@@ -355,29 +373,29 @@ private fun DrawScope.drawSymptomOverlay(
 }
 
 private fun DrawScope.drawUndersideInset(
-    topLeft: Offset,
-    insetSize: Size,
-    frameColor: Color,
-    leafColor: Color,
+    params: UndersideInsetParams,
     accentColor: Color,
     isHighlighted: Boolean,
     pattern: SymptomPattern,
 ) {
     drawRoundRect(
-        color = frameColor.copy(alpha = if (isHighlighted) 0.18f else 0.08f),
-        topLeft = topLeft,
-        size = insetSize,
+        color = params.frameColor.copy(alpha = if (isHighlighted) 0.18f else 0.08f),
+        topLeft = params.topLeft,
+        size = params.size,
     )
     drawRoundRect(
-        color = if (isHighlighted) accentColor else frameColor,
-        topLeft = topLeft,
-        size = insetSize,
+        color = if (isHighlighted) accentColor else params.frameColor,
+        topLeft = params.topLeft,
+        size = params.size,
         style = Stroke(width = if (isHighlighted) 3.5f else 1.8f),
     )
 
-    val center = Offset(topLeft.x + insetSize.width * 0.5f, topLeft.y + insetSize.height * 0.52f)
-    val r = insetSize.width * 0.32f
-    drawCircle(leafColor, radius = r, center = center)
+    val center = Offset(
+        params.topLeft.x + params.size.width * 0.5f,
+        params.topLeft.y + params.size.height * 0.52f,
+    )
+    val r = params.size.width * 0.32f
+    drawCircle(params.leafColor, radius = r, center = center)
     if (isHighlighted && (pattern == SymptomPattern.BLOSSOM_ROT || pattern == SymptomPattern.UNDERSIDE_STIPPLE)) {
         drawCircle(accentColor, radius = r * 0.42f, center = Offset(center.x, center.y + r * 0.35f))
     }
