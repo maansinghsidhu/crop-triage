@@ -19,7 +19,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,8 +26,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CameraAlt
@@ -96,52 +96,46 @@ fun MacroScannerScreen(
         }
     }
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item {
-            Column {
-                Text(text = stringResource(R.string.macro_title), style = MaterialTheme.typography.headlineMedium)
-                Text(
-                    text = stringResource(R.string.macro_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        item {
-            MacroReticleCard(
-                hasCameraPermission = hasCameraPermission,
-                torchOn = state.macroTorchOn,
-                zoomRatio = state.macroZoomRatio,
-                onRequestCamera = { cameraLauncher.launch(Manifest.permission.CAMERA) },
-                onToggleTorch = { onAction(TriageAction.ToggleTorch) },
-                onZoomChange = { onAction(TriageAction.UpdateZoom(it)) },
+        Column {
+            Text(text = stringResource(R.string.macro_title), style = MaterialTheme.typography.headlineMedium)
+            Text(
+                text = stringResource(R.string.macro_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        item {
-            AiTriageControls(
-                state = state,
-                onAction = onAction,
-                onCaptureAnalyze = { onAction(TriageAction.RunAiTriage(capturedBitmap)) },
-                onPickPhoto = { pickerLauncher.launch("image/*") },
-            )
-        }
+        MacroReticleCard(
+            hasCameraPermission = hasCameraPermission,
+            torchOn = state.macroTorchOn,
+            zoomRatio = state.macroZoomRatio,
+            onRequestCamera = { cameraLauncher.launch(Manifest.permission.CAMERA) },
+            onToggleTorch = { onAction(TriageAction.ToggleTorch) },
+            onZoomChange = { onAction(TriageAction.UpdateZoom(it)) },
+        )
+        AiTriageControls(
+            state = state,
+            onAction = onAction,
+            onCaptureAnalyze = { onAction(TriageAction.RunAiTriage(capturedBitmap)) },
+            onPickPhoto = { pickerLauncher.launch("image/*") },
+        )
         if (!state.preferences.isProEffective) {
-            item { ProAiLockedBanner(onUnlock = { onAction(TriageAction.ShowPaywall(true)) }) }
+            ProAiLockedBanner(onUnlock = { onAction(TriageAction.ShowPaywall(true)) })
         }
         if (state.aiAnalyzing) {
-            item {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                    CircularProgressIndicator()
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Text(stringResource(R.string.macro_analyzing))
-                }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                CircularProgressIndicator()
+                Spacer(modifier = Modifier.width(12.dp))
+                Text(stringResource(R.string.macro_analyzing))
             }
         }
-        state.aiReport?.let { report -> item { AiReportCard(report = report) } }
+        state.aiReport?.let { report -> AiReportCard(report = report) }
     }
 }
 

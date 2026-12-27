@@ -70,7 +70,9 @@ fun BedLogScreen(
     var deleteCandidate by remember { mutableStateOf<TreatmentLogEntity?>(null) }
 
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .testTag("lazy_beds"),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

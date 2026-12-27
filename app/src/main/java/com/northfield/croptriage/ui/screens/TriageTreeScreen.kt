@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,10 +14,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -73,26 +73,26 @@ fun TriageTreeScreen(
         }
     }
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { TriageHeaderSection(onReset = { onAction(TriageAction.ResetTree) }) }
-        item {
-            CropSelectorSection(
-                query = state.cropQuery,
-                selectedCropId = state.selectedCropId,
-                crops = filteredCrops,
-                onQueryChange = { onAction(TriageAction.FilterCrops(it)) },
-                onSelectCrop = { onAction(TriageAction.SelectCrop(it)) },
-            )
-        }
-        item { AtlasSection(state = state, onAction = onAction) }
-        item { PatternSelectorSection(selected = state.selectedPattern, onAction = onAction) }
-        item { ClueSelectorSection(selected = state.selectedClues, onAction = onAction) }
-        item { DiagnosisResultCard(state = state, onAction = onAction) }
-        item { Spacer(modifier = Modifier.height(24.dp)) }
+        TriageHeaderSection(onReset = { onAction(TriageAction.ResetTree) })
+        CropSelectorSection(
+            query = state.cropQuery,
+            selectedCropId = state.selectedCropId,
+            crops = filteredCrops,
+            onQueryChange = { onAction(TriageAction.FilterCrops(it)) },
+            onSelectCrop = { onAction(TriageAction.SelectCrop(it)) },
+        )
+        AtlasSection(state = state, onAction = onAction)
+        PatternSelectorSection(selected = state.selectedPattern, onAction = onAction)
+        ClueSelectorSection(selected = state.selectedClues, onAction = onAction)
+        DiagnosisResultCard(state = state, onAction = onAction)
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
 

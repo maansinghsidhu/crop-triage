@@ -7,15 +7,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -47,54 +47,48 @@ fun SettingsScreen(
     val context = LocalContext.current
     val activity = context as? Activity
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium) }
-        item {
-            SettingsToggleRow(
-                title = stringResource(R.string.settings_units_label),
-                subtitle = if (state.preferences.isMetricUnits) {
-                    stringResource(R.string.settings_units_metric)
-                } else {
-                    stringResource(R.string.settings_units_us)
-                },
-                checked = state.preferences.isMetricUnits,
-                onCheckedChange = { onAction(TriageAction.SetMetricUnits(it)) },
-                testTag = "switch_metric_units",
-            )
-        }
-        item {
-            SettingsToggleRow(
-                title = stringResource(R.string.settings_dynamic_color),
-                subtitle = stringResource(R.string.settings_dynamic_color_sub),
-                checked = state.preferences.useDynamicColor,
-                onCheckedChange = { onAction(TriageAction.SetDynamicColor(it)) },
-                testTag = "switch_dynamic_color",
-            )
-        }
-        item {
-            SettingsToggleRow(
-                title = stringResource(R.string.settings_pro_preview_title),
-                subtitle = stringResource(R.string.settings_pro_preview_sub),
-                checked = state.preferences.proPreviewEnabled,
-                onCheckedChange = { onAction(TriageAction.SetProPreview(it)) },
-                testTag = "switch_pro_preview",
-            )
-        }
-        item { CloudSyncCard(state = state, activity = activity, onAction = onAction) }
-        item { BackupButtonsRow(onExportJsonBackup = onExportJsonBackup, onImportJsonBackup = onImportJsonBackup) }
-        item {
-            SettingsFooterActions(
-                onTestPhi = { onAction(TriageAction.TestPhiAlert) },
-                onOpenPaywall = { onAction(TriageAction.ShowPaywall(true)) },
-                onOpenPrivacy = {
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) }
-                },
-            )
-        }
+        Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium)
+        SettingsToggleRow(
+            title = stringResource(R.string.settings_units_label),
+            subtitle = if (state.preferences.isMetricUnits) {
+                stringResource(R.string.settings_units_metric)
+            } else {
+                stringResource(R.string.settings_units_us)
+            },
+            checked = state.preferences.isMetricUnits,
+            onCheckedChange = { onAction(TriageAction.SetMetricUnits(it)) },
+            testTag = "switch_metric_units",
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.settings_dynamic_color),
+            subtitle = stringResource(R.string.settings_dynamic_color_sub),
+            checked = state.preferences.useDynamicColor,
+            onCheckedChange = { onAction(TriageAction.SetDynamicColor(it)) },
+            testTag = "switch_dynamic_color",
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.settings_pro_preview_title),
+            subtitle = stringResource(R.string.settings_pro_preview_sub),
+            checked = state.preferences.proPreviewEnabled,
+            onCheckedChange = { onAction(TriageAction.SetProPreview(it)) },
+            testTag = "switch_pro_preview",
+        )
+        CloudSyncCard(state = state, activity = activity, onAction = onAction)
+        BackupButtonsRow(onExportJsonBackup = onExportJsonBackup, onImportJsonBackup = onImportJsonBackup)
+        SettingsFooterActions(
+            onTestPhi = { onAction(TriageAction.TestPhiAlert) },
+            onOpenPaywall = { onAction(TriageAction.ShowPaywall(true)) },
+            onOpenPrivacy = {
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) }
+            },
+        )
     }
 }
 
