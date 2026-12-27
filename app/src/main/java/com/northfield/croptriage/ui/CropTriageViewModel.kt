@@ -274,8 +274,10 @@ class CropTriageViewModel @JvmOverloads constructor(
             is TriageAction.SelectInput -> localFlow.value = localFlow.value.copy(selectedInputId = action.inputId)
             is TriageAction.UpdateTankVolume -> localFlow.value = localFlow.value.copy(tankVolumeText = action.raw)
             is TriageAction.SetActiveRate -> localFlow.value = localFlow.value.copy(isActiveRate = action.active)
-            is TriageAction.SetSprayHour ->
-                localFlow.value = localFlow.value.copy(plannedSprayHour = action.hour.coerceIn(0, 23))
+            is TriageAction.SetSprayHour -> {
+                val hour = action.hour.coerceIn(0, 23)
+                localFlow.value = localFlow.value.copy(plannedSprayHour = hour)
+            }
             TriageAction.LogTreatment -> viewModelScope.launch(Dispatchers.IO) {
                 val (diags, msg) = delegate.logTreatment(uiState.value)
                 localFlow.value = localFlow.value.copy(diagnoses = diags, snackbarMessage = msg)
@@ -303,10 +305,14 @@ class CropTriageViewModel @JvmOverloads constructor(
 
     private fun handleMacroAndExports(action: TriageAction) {
         when (action) {
-            TriageAction.ToggleTorch ->
-                localFlow.value = localFlow.value.copy(macroTorchOn = !localFlow.value.macroTorchOn)
-            is TriageAction.UpdateZoom ->
-                localFlow.value = localFlow.value.copy(macroZoomRatio = action.zoom.coerceIn(1f, 4f))
+            TriageAction.ToggleTorch -> {
+                val nextTorch = !localFlow.value.macroTorchOn
+                localFlow.value = localFlow.value.copy(macroTorchOn = nextTorch)
+            }
+            is TriageAction.UpdateZoom -> {
+                val nextZoom = action.zoom.coerceIn(1f, 4f)
+                localFlow.value = localFlow.value.copy(macroZoomRatio = nextZoom)
+            }
             is TriageAction.UpdateAiNotes -> localFlow.value = localFlow.value.copy(aiNotes = action.notes)
             is TriageAction.RunAiTriage -> runAiPhotoTriage(action.bitmap, action.overrideNotes)
             TriageAction.GenerateCompliancePdf -> viewModelScope.launch {
@@ -366,8 +372,10 @@ class CropTriageViewModel @JvmOverloads constructor(
                     launchCloudSync(viewModelScope, delegate, localFlow, current)
                 }
             }
-            TriageAction.TestPhiAlert ->
-                localFlow.value = localFlow.value.copy(snackbarMessage = delegate.postTestPhiAlert(uiState.value))
+            TriageAction.TestPhiAlert -> {
+                val message = delegate.postTestPhiAlert(uiState.value)
+                localFlow.value = localFlow.value.copy(snackbarMessage = message)
+            }
             TriageAction.DismissSnackbar -> localFlow.value = localFlow.value.copy(snackbarMessage = null)
             else -> Unit
         }
