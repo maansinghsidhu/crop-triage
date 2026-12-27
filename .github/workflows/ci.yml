@@ -37,13 +37,21 @@ jobs:
       - name: Fast static analysis, lint & unit/Robolectric tests
         run: ./gradlew spotlessCheck detekt lintDebug testDebugUnitTest --no-daemon
 
+      - name: Generate Spotless patch if needed
+        if: failure()
+        run: |
+          ./gradlew spotlessApply --no-daemon || true
+          git diff > spotless.patch || true
+
       - name: Upload Lint Report on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: lint-report-${{ github.run_id }}
           retention-days: 7
-          path: app/build/reports/lint-results-*.html
+          path: |
+            app/build/reports/lint-results-*.html
+            spotless.patch
           if-no-files-found: ignore
 
   release-and-maestro:

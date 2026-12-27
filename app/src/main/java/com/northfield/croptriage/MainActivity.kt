@@ -120,7 +120,8 @@ fun CropTriageRootShell(
         if (uri != null) {
             runCatching {
                 context.contentResolver.openOutputStream(uri)?.use { out ->
-                    out.write(viewModel.buildExport(ExportKind.BACKUP_JSON).toByteArray(Charsets.UTF_8))
+                    val payload = viewModel.buildExport(ExportKind.BACKUP_JSON)
+                    out.write(payload.toByteArray(Charsets.UTF_8))
                 }
             }
         }
@@ -131,7 +132,9 @@ fun CropTriageRootShell(
     ) { uri ->
         if (uri != null) {
             val text = runCatching {
-                context.contentResolver.openInputStream(uri)?.use { it.readBytes().toString(Charsets.UTF_8) }
+                context.contentResolver.openInputStream(uri)?.use { stream ->
+                    stream.readBytes().toString(Charsets.UTF_8)
+                }
             }.getOrNull()
             if (!text.isNullOrBlank()) viewModel.dispatch(TriageAction.ImportJson(text))
         }
