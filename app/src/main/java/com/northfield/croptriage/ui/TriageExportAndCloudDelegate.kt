@@ -5,16 +5,28 @@ import android.content.Context
 import com.northfield.croptriage.data.cloud.CloudAuthStatus
 import com.northfield.croptriage.data.cloud.CropCloudSyncRepository
 import com.northfield.croptriage.data.local.CropTriageDao
+import com.northfield.croptriage.data.local.DiagnosisLogEntity
 import com.northfield.croptriage.data.local.GardenBedEntity
 import com.northfield.croptriage.data.local.TreatmentLogEntity
+import com.northfield.croptriage.data.preferences.UserPreferencesRepository
 import com.northfield.croptriage.domain.export.ExportSanitizer
 import com.northfield.croptriage.domain.model.CloudBackupPayload
 import com.northfield.croptriage.domain.model.DiagnosisSnapshot
 import com.northfield.croptriage.domain.model.GardenBedSnapshot
 import com.northfield.croptriage.domain.model.TreatmentLogSnapshot
 import com.northfield.croptriage.platform.CompliancePdfExporter
+import com.northfield.croptriage.platform.HarvestSafeWidget
 import com.northfield.croptriage.platform.PhiNotificationHelper
+import com.northfield.croptriage.platform.PhiReminderRequest
 import java.io.File
+import java.util.UUID
+
+internal class TriageExportAndCloudDelegate(
+    private val context: Context,
+    private val dao: CropTriageDao,
+    private val prefsRepo: UserPreferencesRepository,
+    private val cloudRepo: CropCloudSyncRepository,
+) {
 
 internal class TriageExportAndCloudDelegate(
     private val context: Context,
@@ -109,5 +121,80 @@ internal class TriageExportAndCloudDelegate(
         } else {
             "Enable Notifications permission to preview PHI alerts"
         }
+    }
+
+    suspend fun logTreatment(current: TriageUiState): Pair<List<DiagnosisLogEntity>, String> {
+        val activeBed = current.beds.firstOrNull { it.id == current.preferences.activeBedId }
+            ?: current.beds.firstOrNull()
+        val bedId = activeBed?.id ?: "bed_default_main"
+        val bedName = activeBed?.name ?: "Kitchen Bed A"
+        val now = System.currentTimeMillis()
+        val calc = current.dilution
+        val logId = "trt_${UUID.randomUUID()}"
+
+        if (activeBed == null) {
+            dao.upsertBed(
+                GardenBedEntity(
+                    id = bedId,
+                    name = bedName,
+                    cropId = current.evaluation.crop.id,
+                    cropName = current.evaluation.crop.name,
+                    createdAtMillis = now,
+                ),
+            )
+        }
+        val doseSummary = if (calc.isMetric) calc.doseMetricDisplay else calc.dosePrimaryDisplay
+        dao.upsertTreatment(
+            TreatmentLogEntity(
+                id = logId,
+                bedId = bedId,
+                bedName = bedName,
+                cropName = current.evaluation.crop.name,
+                conditionName = current.evaluation.primary.condition.name,
+                category = current.evaluation.primary.condition.category.name,
+                inputId = calc.input.id,
+                inputName = calc.input.name,
+                doseSummary = doseSummary,
+                phiDays = calc.phiDays,
+                appliedAtMillis = now,
+                safeHarvestMillis = calc.safeHarvestEpochMillis,
+            ),
+        )
+        dao.upsertDiagnosis(
+            DiagnosisLogEntity(
+                id = "diag_${UUID.randomUUID()}",
+                cropId = current.evaluation.crop.id,
+                cropName = current.evaluation.crop.name,
+                conditionId = current.evaluation.primary.condition.id,
+                conditionName = current.evaluation.primary.condition.name,
+                category = current.evaluation.primary.condition.category.name,
+                confidencePercent = current.evaluation.primary.confidencePercent,
+                notes = current.evaluation.primary.rationale,
+                createdAtMillis = now,
+            ),
+        )
+        PhiNotificationHelper.scheduleHarvestClearanceReminder(
+            context,
+            PhiReminderRequest(
+                logId,
+                current.evaluation.crop.name,
+                bedName,
+                calc.phiDays,
+                calc.safeHarvestEpochMillis,
+            ),
+        )
+        HarvestSafeWidget.refreshAll(context)
+        return dao.getDiagnosesOnce() to "Logged ${calc.input.name} (${calc.phiDays}d PHI) to $bedName"
+    }
+
+    suspend fun addBed(current: TriageUiState, name: String, cropName: String): String {
+        val cleanName = name.trim().ifBlank { "Bed ${current.beds.size + 1}" }
+        val cleanCrop = cropName.trim().ifBlank { current.evaluation.crop.name }
+        val newId = "bed_${UUID.randomUUID()}"
+        dao.upsertBed(
+            GardenBedEntity(newId, cleanName, current.selectedCropId, cleanCrop, System.currentTimeMillis()),
+        )
+        prefsRepo.setActiveBedId(newId)
+        return "Added $cleanName"
     }
 }

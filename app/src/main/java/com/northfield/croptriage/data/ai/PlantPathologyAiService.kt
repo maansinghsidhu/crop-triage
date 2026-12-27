@@ -20,13 +20,13 @@ class PlantPathologyAiService(private val context: Context) {
 
     private val lesionSchema = Schema.obj(
         properties = mapOf(
-            "conditionName" to Schema.string("Specific crop pathology or nutrient lockout name"),
-            "category" to Schema.string("Fungal, Bacterial, Sap Pest, Mobile Nutrient, or Immobile Nutrient"),
-            "confidencePercent" to Schema.integer("Confidence from 40 to 99"),
-            "reasoning" to Schema.string("Visual markers distinguishing blight/mildew/rot from nutrient lockout"),
-            "omriTreatment" to Schema.string("Concise OMRI organic IPM spray or cultural remedy"),
-            "phiDays" to Schema.integer("Pre-Harvest Interval in whole days"),
-            "phiWarning" to Schema.string("Harvest clearance and pollinator dusk safety guidance"),
+            "conditionName" to Schema.string("Crop pathology or lockout name"),
+            "category" to Schema.string("Fungal, Pest, or Nutrient"),
+            "confidencePercent" to Schema.integer("Confidence 40 to 99"),
+            "reasoning" to Schema.string("Key visual lesion markers"),
+            "omriTreatment" to Schema.string("OMRI organic IPM recipe"),
+            "phiDays" to Schema.integer("Pre-Harvest Interval days"),
+            "phiWarning" to Schema.string("Harvest & bee safety guidance"),
         ),
     )
 

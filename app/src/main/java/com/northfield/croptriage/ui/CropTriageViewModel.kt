@@ -24,8 +24,6 @@ import com.northfield.croptriage.domain.model.FieldClue
 import com.northfield.croptriage.domain.model.SymptomPattern
 import com.northfield.croptriage.domain.model.TriageEvaluation
 import com.northfield.croptriage.platform.HarvestSafeWidget
-import com.northfield.croptriage.platform.PhiNotificationHelper
-import com.northfield.croptriage.platform.PhiReminderRequest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,7 +32,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
-import java.util.UUID
 
 enum class TriageDestination {
     TRIAGE,
@@ -42,6 +39,12 @@ enum class TriageDestination {
     MACRO_AI,
     BED_LOG,
     SETTINGS,
+}
+
+enum class ExportKind {
+    CSV,
+    PLAIN_TEXT,
+    BACKUP_JSON,
 }
 
 sealed interface TriageAction {
@@ -135,7 +138,7 @@ class CropTriageViewModel @JvmOverloads constructor(
     private val billingManager = app.billingManager
     private val aiService = app.aiService
     private val cloudRepo = app.cloudSyncRepository
-    private val delegate = TriageExportAndCloudDelegate(app, dao, cloudRepo)
+    private val delegate = TriageExportAndCloudDelegate(app, dao, prefsRepo, cloudRepo)
     private val localFlow = MutableStateFlow(TriageUiState())
 
     val uiState: StateFlow<TriageUiState> = combine(
@@ -224,18 +227,17 @@ class CropTriageViewModel @JvmOverloads constructor(
 
     fun refreshBillingOnResume() = billingManager.refreshOnResume()
 
-    fun buildCsvExport(): String = ExportSanitizer.buildTreatmentCsv(
-        delegate.bedSnapshots(uiState.value),
-        delegate.treatmentSnapshots(uiState.value),
-    )
-
-    fun buildPlainTextExport(): String =
-        ExportSanitizer.buildPlainTextSchedule(
+    fun buildExport(kind: ExportKind): String = when (kind) {
+        ExportKind.CSV -> ExportSanitizer.buildTreatmentCsv(
             delegate.bedSnapshots(uiState.value),
             delegate.treatmentSnapshots(uiState.value),
         )
-
-    fun buildBackupJson(): String = ExportSanitizer.encodeBackupJson(delegate.buildBackupPayload(uiState.value))
+        ExportKind.PLAIN_TEXT -> ExportSanitizer.buildPlainTextSchedule(
+            delegate.bedSnapshots(uiState.value),
+            delegate.treatmentSnapshots(uiState.value),
+        )
+        ExportKind.BACKUP_JSON -> ExportSanitizer.encodeBackupJson(delegate.buildBackupPayload(uiState.value))
+    }
 
     private fun handleTriageNavigation(action: TriageAction) {
         when (action) {
@@ -274,8 +276,21 @@ class CropTriageViewModel @JvmOverloads constructor(
             is TriageAction.SetActiveRate -> localFlow.value = localFlow.value.copy(isActiveRate = action.active)
             is TriageAction.SetSprayHour ->
                 localFlow.value = localFlow.value.copy(plannedSprayHour = action.hour.coerceIn(0, 23))
-            TriageAction.LogTreatment -> logCurrentTreatment()
-            is TriageAction.AddBed -> addGardenBed(action.name, action.cropName)
+            TriageAction.LogTreatment -> viewModelScope.launch(Dispatchers.IO) {
+                val (diags, msg) = delegate.logTreatment(uiState.value)
+                localFlow.value = localFlow.value.copy(diagnoses = diags, snackbarMessage = msg)
+            }
+            is TriageAction.AddBed -> {
+                val current = uiState.value
+                if (!current.preferences.isProEffective && current.beds.size >= 1) {
+                    localFlow.value = localFlow.value.copy(showPaywall = true)
+                } else {
+                    viewModelScope.launch(Dispatchers.IO) {
+                        val msg = delegate.addBed(current, action.name, action.cropName)
+                        localFlow.value = localFlow.value.copy(snackbarMessage = msg)
+                    }
+                }
+            }
             is TriageAction.SelectBed -> viewModelScope.launch { prefsRepo.setActiveBedId(action.bedId) }
             is TriageAction.DeleteTreatment -> viewModelScope.launch(Dispatchers.IO) {
                 dao.deleteTreatment(action.logId)
@@ -380,94 +395,6 @@ class CropTriageViewModel @JvmOverloads constructor(
             evaluation = eval,
             selectedInputId = eval.primary.condition.recommendedInputId,
         )
-    }
-
-    private fun logCurrentTreatment() {
-        val current = uiState.value
-        val activeBed = current.beds.firstOrNull { it.id == current.preferences.activeBedId }
-            ?: current.beds.firstOrNull()
-        val bedId = activeBed?.id ?: "bed_default_main"
-        val bedName = activeBed?.name ?: "Kitchen Bed A"
-        val now = System.currentTimeMillis()
-        val calc = current.dilution
-        val logId = "trt_${UUID.randomUUID()}"
-
-        viewModelScope.launch(Dispatchers.IO) {
-            if (activeBed == null) {
-                dao.upsertBed(
-                    GardenBedEntity(
-                        id = bedId,
-                        name = bedName,
-                        cropId = current.evaluation.crop.id,
-                        cropName = current.evaluation.crop.name,
-                        createdAtMillis = now,
-                    ),
-                )
-            }
-            val doseSummary = if (calc.isMetric) calc.doseMetricDisplay else calc.dosePrimaryDisplay
-            dao.upsertTreatment(
-                TreatmentLogEntity(
-                    id = logId,
-                    bedId = bedId,
-                    bedName = bedName,
-                    cropName = current.evaluation.crop.name,
-                    conditionName = current.evaluation.primary.condition.name,
-                    category = current.evaluation.primary.condition.category.name,
-                    inputId = calc.input.id,
-                    inputName = calc.input.name,
-                    doseSummary = doseSummary,
-                    phiDays = calc.phiDays,
-                    appliedAtMillis = now,
-                    safeHarvestMillis = calc.safeHarvestEpochMillis,
-                ),
-            )
-            dao.upsertDiagnosis(
-                DiagnosisLogEntity(
-                    id = "diag_${UUID.randomUUID()}",
-                    cropId = current.evaluation.crop.id,
-                    cropName = current.evaluation.crop.name,
-                    conditionId = current.evaluation.primary.condition.id,
-                    conditionName = current.evaluation.primary.condition.name,
-                    category = current.evaluation.primary.condition.category.name,
-                    confidencePercent = current.evaluation.primary.confidencePercent,
-                    notes = current.evaluation.primary.rationale,
-                    createdAtMillis = now,
-                ),
-            )
-            PhiNotificationHelper.scheduleHarvestClearanceReminder(
-                app,
-                PhiReminderRequest(
-                    logId,
-                    current.evaluation.crop.name,
-                    bedName,
-                    calc.phiDays,
-                    calc.safeHarvestEpochMillis,
-                ),
-            )
-            HarvestSafeWidget.refreshAll(app)
-            localFlow.value = localFlow.value.copy(
-                diagnoses = dao.getDiagnosesOnce(),
-                snackbarMessage = "Logged ${calc.input.name} (${calc.phiDays}d PHI) to $bedName",
-            )
-        }
-    }
-
-    private fun addGardenBed(name: String, cropName: String) {
-        val current = uiState.value
-        if (!current.preferences.isProEffective && current.beds.size >= 1) {
-            localFlow.value = localFlow.value.copy(showPaywall = true)
-            return
-        }
-        val cleanName = name.trim().ifBlank { "Bed ${current.beds.size + 1}" }
-        val cleanCrop = cropName.trim().ifBlank { current.evaluation.crop.name }
-        val newId = "bed_${UUID.randomUUID()}"
-        viewModelScope.launch(Dispatchers.IO) {
-            dao.upsertBed(
-                GardenBedEntity(newId, cleanName, current.selectedCropId, cleanCrop, System.currentTimeMillis()),
-            )
-            prefsRepo.setActiveBedId(newId)
-            localFlow.value = localFlow.value.copy(snackbarMessage = "Added $cleanName")
-        }
     }
 
     private fun runAiPhotoTriage(bitmap: Bitmap?, overrideNotes: String?) {

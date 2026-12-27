@@ -116,11 +116,6 @@ private fun LeafAtlasViewport(
         label = "stemZone",
     )
 
-    val primaryColor = MaterialTheme.colorScheme.primary
-    val secondaryColor = MaterialTheme.colorScheme.secondary
-    val tertiaryColor = MaterialTheme.colorScheme.tertiary
-    val inkColor = MaterialTheme.colorScheme.onSurface
-
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -141,59 +136,80 @@ private fun LeafAtlasViewport(
                 }
             },
     ) {
-        Canvas(modifier = Modifier.matchParentSize()) {
-            val w = size.width
-            val h = size.height
-            val stemX = w * 0.36f
+        LeafAtlasDiagramCanvas(
+            selectedZone = selectedZone,
+            selectedPattern = selectedPattern,
+            upperAlpha = upperAlpha,
+            lowerAlpha = lowerAlpha,
+            stemAlpha = stemAlpha,
+            modifier = Modifier.matchParentSize(),
+        )
+    }
+}
 
-            drawRuleLines(w, h, inkColor.copy(alpha = 0.08f))
-            drawSoilHorizon(w, h, secondaryColor.copy(alpha = 0.35f))
-            drawLine(
-                color = primaryColor.copy(alpha = 0.78f),
-                start = Offset(stemX, h * 0.86f),
-                end = Offset(stemX, h * 0.16f),
-                strokeWidth = 7f,
-                cap = StrokeCap.Round,
-            )
+@Composable
+private fun LeafAtlasDiagramCanvas(
+    selectedZone: CanopyZone,
+    selectedPattern: SymptomPattern,
+    upperAlpha: Float,
+    lowerAlpha: Float,
+    stemAlpha: Float,
+    modifier: Modifier = Modifier,
+) {
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val secondaryColor = MaterialTheme.colorScheme.secondary
+    val tertiaryColor = MaterialTheme.colorScheme.tertiary
+    val inkColor = MaterialTheme.colorScheme.onSurface
 
-            drawLeafCluster(
-                params = LeafClusterParams(
-                    anchor = Offset(stemX, h * 0.28f),
-                    width = w * 0.17f,
-                    height = h * 0.11f,
-                    baseColor = primaryColor.copy(alpha = upperAlpha),
-                    veinColor = inkColor.copy(alpha = upperAlpha * 0.65f),
-                ),
-                accentColor = secondaryColor,
-                isHighlighted = selectedZone == CanopyZone.NEW_UPPER,
-                pattern = selectedPattern,
-            )
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        val stemX = w * 0.36f
 
-            drawLeafCluster(
-                params = LeafClusterParams(
-                    anchor = Offset(stemX, h * 0.65f),
-                    width = w * 0.24f,
-                    height = h * 0.14f,
-                    baseColor = primaryColor.copy(alpha = lowerAlpha),
-                    veinColor = inkColor.copy(alpha = lowerAlpha * 0.65f),
-                ),
-                accentColor = secondaryColor,
-                isHighlighted = selectedZone == CanopyZone.OLD_LOWER,
-                pattern = selectedPattern,
-            )
-
-            drawUndersideInset(
-                params = UndersideInsetParams(
-                    topLeft = Offset(w * 0.65f, h * 0.14f),
-                    size = Size(w * 0.30f, h * 0.70f),
-                    frameColor = tertiaryColor.copy(alpha = stemAlpha),
-                    leafColor = primaryColor.copy(alpha = stemAlpha),
-                ),
-                accentColor = secondaryColor,
-                isHighlighted = selectedZone == CanopyZone.STEM_FRUIT_UNDERSIDE,
-                pattern = selectedPattern,
-            )
-        }
+        drawRuleLines(w, h, inkColor.copy(alpha = 0.08f))
+        drawSoilHorizon(w, h, secondaryColor.copy(alpha = 0.35f))
+        drawLine(
+            color = primaryColor.copy(alpha = 0.78f),
+            start = Offset(stemX, h * 0.86f),
+            end = Offset(stemX, h * 0.16f),
+            strokeWidth = 7f,
+            cap = StrokeCap.Round,
+        )
+        drawLeafCluster(
+            params = LeafClusterParams(
+                anchor = Offset(stemX, h * 0.28f),
+                width = w * 0.17f,
+                height = h * 0.11f,
+                baseColor = primaryColor.copy(alpha = upperAlpha),
+                veinColor = inkColor.copy(alpha = upperAlpha * 0.65f),
+            ),
+            accentColor = secondaryColor,
+            isHighlighted = selectedZone == CanopyZone.NEW_UPPER,
+            pattern = selectedPattern,
+        )
+        drawLeafCluster(
+            params = LeafClusterParams(
+                anchor = Offset(stemX, h * 0.65f),
+                width = w * 0.24f,
+                height = h * 0.14f,
+                baseColor = primaryColor.copy(alpha = lowerAlpha),
+                veinColor = inkColor.copy(alpha = lowerAlpha * 0.65f),
+            ),
+            accentColor = secondaryColor,
+            isHighlighted = selectedZone == CanopyZone.OLD_LOWER,
+            pattern = selectedPattern,
+        )
+        drawUndersideInset(
+            params = UndersideInsetParams(
+                topLeft = Offset(w * 0.65f, h * 0.14f),
+                size = Size(w * 0.30f, h * 0.70f),
+                frameColor = tertiaryColor.copy(alpha = stemAlpha),
+                leafColor = primaryColor.copy(alpha = stemAlpha),
+            ),
+            accentColor = secondaryColor,
+            isHighlighted = selectedZone == CanopyZone.STEM_FRUIT_UNDERSIDE,
+            pattern = selectedPattern,
+        )
     }
 }
 

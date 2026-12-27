@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.croptriage.ui.CropTriageViewModel
+import com.northfield.croptriage.ui.ExportKind
 import com.northfield.croptriage.ui.TriageAction
 import com.northfield.croptriage.ui.TriageDestination
 import com.northfield.croptriage.ui.TriageUiState
@@ -119,7 +120,7 @@ fun CropTriageRootShell(
         if (uri != null) {
             runCatching {
                 context.contentResolver.openOutputStream(uri)?.use { out ->
-                    out.write(viewModel.buildBackupJson().toByteArray(Charsets.UTF_8))
+                    out.write(viewModel.buildExport(ExportKind.BACKUP_JSON).toByteArray(Charsets.UTF_8))
                 }
             }
         }
@@ -229,8 +230,10 @@ private fun DestinationHost(
         TriageDestination.BED_LOG -> BedLogScreen(
             state = state,
             onAction = viewModel::dispatch,
-            onShareCsv = { shareText(context, viewModel.buildCsvExport(), "text/csv", "Export CSV") },
-            onSharePlainText = { shareText(context, viewModel.buildPlainTextExport(), "text/plain", "Share Schedule") },
+            onShareCsv = { shareText(context, viewModel.buildExport(ExportKind.CSV), "text/csv", "Export CSV") },
+            onSharePlainText = {
+                shareText(context, viewModel.buildExport(ExportKind.PLAIN_TEXT), "text/plain", "Share Schedule")
+            },
             modifier = contentModifier,
         )
         TriageDestination.SETTINGS -> SettingsScreen(
