@@ -21,41 +21,35 @@ import com.northfield.croptriage.platform.PhiReminderRequest
 import java.io.File
 import java.util.UUID
 
+internal fun TriageUiState.bedSnapshots(): List<GardenBedSnapshot> =
+    beds.map { GardenBedSnapshot(it.id, it.name, it.cropName, it.createdAtMillis) }
+
+internal fun TriageUiState.treatmentSnapshots(): List<TreatmentLogSnapshot> =
+    treatments.map {
+        TreatmentLogSnapshot(
+            it.id,
+            it.bedId,
+            it.bedName,
+            it.cropName,
+            it.conditionName,
+            it.inputName,
+            it.doseSummary,
+            it.phiDays,
+            it.appliedAtMillis,
+            it.safeHarvestMillis,
+        )
+    }
+
 internal class TriageExportAndCloudDelegate(
     private val context: Context,
     private val dao: CropTriageDao,
     private val prefsRepo: UserPreferencesRepository,
     private val cloudRepo: CropCloudSyncRepository,
 ) {
-
-internal class TriageExportAndCloudDelegate(
-    private val context: Context,
-    private val dao: CropTriageDao,
-    private val cloudRepo: CropCloudSyncRepository,
-) {
-    fun bedSnapshots(state: TriageUiState): List<GardenBedSnapshot> =
-        state.beds.map { GardenBedSnapshot(it.id, it.name, it.cropName, it.createdAtMillis) }
-
-    fun treatmentSnapshots(state: TriageUiState): List<TreatmentLogSnapshot> =
-        state.treatments.map {
-            TreatmentLogSnapshot(
-                it.id,
-                it.bedId,
-                it.bedName,
-                it.cropName,
-                it.conditionName,
-                it.inputName,
-                it.doseSummary,
-                it.phiDays,
-                it.appliedAtMillis,
-                it.safeHarvestMillis,
-            )
-        }
-
     fun buildBackupPayload(state: TriageUiState): CloudBackupPayload = CloudBackupPayload(
         exportedAtMillis = System.currentTimeMillis(),
-        beds = bedSnapshots(state),
-        treatments = treatmentSnapshots(state),
+        beds = state.bedSnapshots(),
+        treatments = state.treatmentSnapshots(),
         diagnoses = state.diagnoses.map {
             DiagnosisSnapshot(
                 it.id,
@@ -71,7 +65,7 @@ internal class TriageExportAndCloudDelegate(
     )
 
     suspend fun generatePdf(state: TriageUiState): Result<File> =
-        CompliancePdfExporter.exportCompliancePdf(context, bedSnapshots(state), treatmentSnapshots(state))
+        CompliancePdfExporter.exportCompliancePdf(context, state.bedSnapshots(), state.treatmentSnapshots())
 
     suspend fun importJson(rawJson: String): Result<String> {
         val parsed = ExportSanitizer.decodeBackupJsonValidated(rawJson)

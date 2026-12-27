@@ -229,12 +229,12 @@ class CropTriageViewModel @JvmOverloads constructor(
 
     fun buildExport(kind: ExportKind): String = when (kind) {
         ExportKind.CSV -> ExportSanitizer.buildTreatmentCsv(
-            delegate.bedSnapshots(uiState.value),
-            delegate.treatmentSnapshots(uiState.value),
+            uiState.value.bedSnapshots(),
+            uiState.value.treatmentSnapshots(),
         )
         ExportKind.PLAIN_TEXT -> ExportSanitizer.buildPlainTextSchedule(
-            delegate.bedSnapshots(uiState.value),
-            delegate.treatmentSnapshots(uiState.value),
+            uiState.value.bedSnapshots(),
+            uiState.value.treatmentSnapshots(),
         )
         ExportKind.BACKUP_JSON -> ExportSanitizer.encodeBackupJson(delegate.buildBackupPayload(uiState.value))
     }
