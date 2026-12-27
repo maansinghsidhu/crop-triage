@@ -21,6 +21,7 @@ playBilling = "8.0.0"
 googleServices = "4.4.2"
 detekt = "1.23.8"
 spotless = "6.25.0"
+guavaAndroid = "33.3.1-android"
 junit = "4.13.2"
 robolectric = "4.14.1"
 turbine = "1.2.0"
@@ -65,6 +66,7 @@ firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
 firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
 firebase-ai = { group = "com.google.firebase", name = "firebase-ai" }
 play-billing-ktx = { group = "com.android.billingclient", name = "billing-ktx", version.ref = "playBilling" }
+guava-android = { group = "com.google.guava", name = "guava", version.ref = "guavaAndroid" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }

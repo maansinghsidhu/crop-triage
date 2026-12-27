@@ -208,6 +208,7 @@ dependencies {
     implementation(libs.firebase.ai)
 
     implementation(libs.play.billing.ktx)
+    implementation(libs.guava.android)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
