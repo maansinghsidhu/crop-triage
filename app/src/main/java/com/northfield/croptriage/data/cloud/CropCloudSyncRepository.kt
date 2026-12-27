@@ -57,20 +57,19 @@ class CropCloudSyncRepository(private val context: Context) {
         )
     }
 
-    suspend fun signInWithGoogle(activityContext: Context): Result<CloudAuthStatus> = withContext(Dispatchers.IO) {
-        val auth = getTenantAuth()
-            ?: return@withContext Result.failure(IllegalStateException("Firebase is not configured in this build."))
-        val clientIdRes = activityContext.resources.getIdentifier(
-            "default_web_client_id",
-            "string",
-            activityContext.packageName,
-        )
-        val serverClientId = if (clientIdRes != 0) activityContext.getString(clientIdRes) else ""
-        if (serverClientId.isBlank()) {
-            return@withContext Result.failure(
-                IllegalStateException("OAuth web client ID not yet provisioned for this Google Play build."),
-            )
-        }
+    suspend fun signInWithGoogle(activityContext: Context): Result<CloudAuthStatus> =
+        withContext(Dispatchers.IO) {
+            val auth = getTenantAuth()
+                ?: return@withContext Result.failure(IllegalStateException("Firebase not configured."))
+            val res = activityContext.resources
+            val pkg = activityContext.packageName
+            val clientIdRes = res.getIdentifier("default_web_client_id", "string", pkg)
+            val serverClientId = if (clientIdRes != 0) activityContext.getString(clientIdRes) else ""
+            if (serverClientId.isBlank()) {
+                return@withContext Result.failure(
+                    IllegalStateException("OAuth web client ID not yet provisioned."),
+                )
+            }
         return@withContext runCatching {
             val googleIdOption = GetGoogleIdOption.Builder()
                 .setFilterByAuthorizedAccounts(false)

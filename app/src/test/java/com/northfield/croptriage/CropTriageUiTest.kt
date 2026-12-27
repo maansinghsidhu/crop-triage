@@ -27,6 +27,10 @@ class CropTriageUiTest {
         composeRule.onNodeWithTag("zone_new_upper").performScrollTo().performClick()
         composeRule.onNodeWithTag("pattern_BLOSSOM_ROT").performScrollTo().performClick()
 
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Calcium (Ca) Lockout / Blossom-End Rot", substring = true)
+                .fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithText("Calcium (Ca) Lockout / Blossom-End Rot", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
