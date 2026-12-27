@@ -33,7 +33,7 @@ class CropCloudSyncRepository(private val context: Context) {
         if (!firebaseReady()) return null
         return runCatching {
             FirebaseAuth.getInstance().apply {
-                tenantId = BuildConfig.FIREBASE_TENANT_ID
+                setTenantId(BuildConfig.FIREBASE_TENANT_ID)
             }
         }.getOrNull()
     }
