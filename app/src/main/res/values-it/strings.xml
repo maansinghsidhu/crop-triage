@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">Parassiti, nutrienti e registro IPM per orti</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">Triage fogliare</string>
+    <string name="shortcut_triage_long">Apri albero di triage sintomi</string>
+    <string name="shortcut_macro_short">Torcia macro</string>
+    <string name="shortcut_macro_long">Ispeziona pagina inferiore foglia</string>
+    <string name="shortcut_ipm_short">Mixer IPM</string>
+    <string name="shortcut_ipm_long">Calcola spray biologico e carenza</string>
+    <string name="widget_title">Carenza sicura per il raccolto</string>
+    <string name="widget_description">Monitora il conto alla rovescia PHI e la finestra di spruzzatura serale</string>
+    <string name="widget_clear_now">Pronto per il raccolto</string>
+    <string name="widget_wait_days">%1$d g. alla raccolta sicura</string>
+    <string name="widget_no_logs">Nessun periodo di carenza attivo</string>
+    <string name="widget_dusk_window">Miglior trattamento: Sera (dopo le 18:00)</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">Albero Triage</string>
+    <string name="nav_ipm">IPM e Carenza</string>
+    <string name="nav_macro">Macro e IA</string>
+    <string name="nav_beds">Registro Aiuole</string>
+    <string name="nav_settings">Impostazioni</string>
+    <string name="tier_free">Gratis</string>
+    <string name="tier_pro">Pro</string>
+    <string name="cd_open_macro">Apri reticolo torcia macro</string>
+    <string name="cd_open_beds">Apri registro aiuole dell\'orto</string>
+    <string name="cd_open_settings">Apri impostazioni e sincronizzazione</string>
+    <string name="cd_navigate_back">Torna indietro</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">Albero Triage Sintomi</string>
+    <string name="triage_header_subtitle">Separa blocchi mobili vs immobili da funghi e parassiti offline</string>
+    <string name="triage_step_crop">1. Seleziona coltura (42 specie edibili)</string>
+    <string name="triage_crop_search_hint">Filtra pomodoro, mela, cavolo, zucca...</string>
+    <string name="triage_step_atlas">2. Tocca zona fogliare e modello sintomo</string>
+    <string name="triage_zone_new">Nuovo / Chioma superiore</string>
+    <string name="triage_zone_old">Vecchio / Chioma inferiore</string>
+    <string name="triage_zone_underside">Stelo, frutto e pagina inferiore</string>
+    <string name="triage_zone_new_hint">Nutrienti immobili (Ca, Fe, B) e necrosi apicale</string>
+    <string name="triage_zone_old_hint">Nutrienti mobili (N, P, K, Mg) e peronospora da schizzi</string>
+    <string name="triage_zone_underside_hint">Spore fungine, oidio, acari e marciume dei frutti</string>
+    <string name="triage_pattern_label">Modello di sintomo osservato</string>
+    <string name="triage_field_check_label">3. Conferma indizi di campo</string>
+    <string name="triage_clue_wet_soil">Terreno inzuppato o pioggia intensa</string>
+    <string name="triage_clue_alkaline_soil">pH alto / acqua dura (&gt;7,2)</string>
+    <string name="triage_clue_underside_mites">Puntini o ragnatele sotto la foglia</string>
+    <string name="triage_clue_heat_drought">Ondata di calore / irrigazione irregolare</string>
+
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">Ingiallimento uniforme</string>
+    <string name="pattern_interveinal_chlorosis">Clorosi internervale</string>
+    <string name="pattern_purple_veins">Foglie violacee</string>
+    <string name="pattern_scorched_margins">Margini fogliari bruciati</string>
+    <string name="pattern_blossom_rot">Marciume apicale / dei frutti</string>
+    <string name="pattern_concentric_rings">Anelli concentrici bersaglio</string>
+    <string name="pattern_powdery_white">Polvere bianca farinosa</string>
+    <string name="pattern_underside_stipple">Punteggiatura e melata appiccicosa</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">Corrispondenza primaria</string>
+    <string name="diagnosis_confidence_label">Confidenza: %1$d%%</string>
+    <string name="diagnosis_category_mobile">Blocco nutrienti mobili</string>
+    <string name="diagnosis_category_immobile">Blocco nutrienti immobili</string>
+    <string name="diagnosis_category_fungal">Patogeno fungino / oomicete</string>
+    <string name="diagnosis_category_pest">Parassita succhiatore</string>
+    <string name="diagnosis_lookalike_title">Controllo sosia</string>
+    <string name="diagnosis_action_title">Azione biologica in campo</string>
+    <string name="diagnosis_runner_up">Differenziale alternativo: %1$s</string>
+    <string name="btn_open_ipm_mixer">Mischia spray IPM biologico</string>
+    <string name="btn_log_to_bed">Registra nell\'aiuola</string>
+    <string name="btn_ai_photo_triage">Triage fotografico IA</string>
+    <string name="btn_reset_triage">Reimposta albero</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">Mixer IPM biologico e carenza</string>
+    <string name="ipm_subtitle">Tassi di diluizione OMRI, orari impollinatori e sicurezza del raccolto</string>
+    <string name="ipm_select_input">Prodotto OMRI</string>
+    <string name="ipm_tank_volume_gal">Dimensioni serbatoio (Galloni)</string>
+    <string name="ipm_tank_volume_l">Dimensioni serbatoio (Litri)</string>
+    <string name="ipm_rate_preset">Tasso di gravità</string>
+    <string name="ipm_rate_preventive">Preventivo</string>
+    <string name="ipm_rate_active">Focolaio attivo</string>
+    <string name="ipm_dose_result">Dose esatta serbatoio</string>
+    <string name="ipm_phi_days">Carenza: %1$d giorni</string>
+    <string name="ipm_phi_zero">Carenza: 0 giorni (raccolto immediato)</string>
+    <string name="ipm_safe_harvest_date">Raccolto sicuro dal: %1$s</string>
+    <string name="ipm_pollinator_warning">Avviso api: applicare dopo il tramonto (19:00+) quando le api rientrano negli alveari.</string>
+    <string name="ipm_pollinator_safe">Finestra impollinatori: sicuro per applicazione serale o a bassa deriva.</string>
+    <string name="ipm_surfactant_note">Ordine di miscelazione e surfattante</string>
+    <string name="ipm_spray_hour_label">Ora di trattamento prevista (24h)</string>
+    <string name="btn_save_ipm_log">Salva trattamento e avvia carenza</string>
+    <string name="msg_phi_saved">Trattamento registrato e conto alla rovescia carenza attivo</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">Torcia macro e Triage IA</string>
+    <string name="macro_subtitle">Ispezione parassiti inferiori + controllo lesioni Gemini 2.5 Flash</string>
+    <string name="macro_grant_camera">Abilita reticolo fotocamera</string>
+    <string name="macro_permission_body">L\'accesso alla fotocamera attiva la lente d\'ingrandimento 1x-4x e la torcia per ispezionare acari e spore sulla pagina inferiore. Puoi anche caricare una foto fogliare o avviare un triage demo offline.</string>
+    <string name="macro_torch_on">Torcia accesa</string>
+    <string name="macro_torch_off">Torcia spenta</string>
+    <string name="macro_zoom_label">Lente macro: %1$.1fx</string>
+    <string name="macro_capture_analyze">Cattura e analizza foglia</string>
+    <string name="macro_pick_photo">Scegli foto foglia</string>
+    <string name="macro_sample_blight">Esempio foto peronospora (Demo)</string>
+    <string name="macro_analyzing">Esecuzione triage patologico Gemini 2.5 Flash...</string>
+    <string name="macro_ai_pro_locked">Il triage fotografico multimodale Gemini 2.5 Flash è incluso in CropTriage Pro.</string>
+    <string name="macro_unlock_pro">Sblocca triage foto Pro</string>
+    <string name="macro_offline_fallback_badge">Anteprima triage deterministico offline</string>
+    <string name="macro_live_ai_badge">Triage live Gemini 2.5 Flash</string>
+    <string name="macro_ai_notes_hint">Nota opzionale su coltura o sintomi (es. foglie inferiori di pomodoro)</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">Registro aiuole e carenze</string>
+    <string name="beds_empty_title">Nessun trattamento registrato</string>
+    <string name="beds_empty_body">Esegui un triage dei sintomi o mischia uno spray biologico per iniziare a monitorare gli intervalli di pre-raccolto e la salute delle aiuole.</string>
+    <string name="beds_add_bed">Aggiungi aiuola</string>
+    <string name="beds_pro_limit_msg">La versione gratuita include 1 aiuola attiva. Passa a Pro per blocchi frutteto illimitati e analisi multi-aiuola.</string>
+    <string name="beds_new_name_hint">Nome aiuola o blocco (es. Aiuola rialzata B - Pomodori)</string>
+    <string name="beds_crop_hint">Coltura principale (es. Pomodoro Roma)</string>
+    <string name="beds_export_csv">Esporta CSV</string>
+    <string name="beds_export_text">Condividi testo semplice</string>
+    <string name="beds_export_pdf">PDF di conformità (Pro)</string>
+    <string name="beds_analytics_title">Pressione patogeni stagionale (Pro)</string>
+    <string name="analytics_mobile">Mobili: %1$d</string>
+    <string name="analytics_immobile">Immobili: %1$d</string>
+    <string name="analytics_fungal">Fungini: %1$d</string>
+    <string name="analytics_pest">Parassiti: %1$d</string>
+    <string name="beds_delete_confirm_title">Eliminare record di trattamento?</string>
+    <string name="beds_delete_confirm_body">Questo rimuove permanentemente %1$s dal registro del giardino.</string>
+    <string name="btn_confirm">Conferma</string>
+    <string name="btn_cancel">Annulla</string>
+    <string name="btn_delete">Elimina</string>
+    <string name="btn_save">Salva</string>
+    <string name="btn_close">Chiudi</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">Impostazioni campo e Sincronizzazione</string>
+    <string name="settings_units_label">Unità di misura</string>
+    <string name="settings_units_us">US Customary (gal / fl oz / tsp)</string>
+    <string name="settings_units_metric">Metrico (L / mL)</string>
+    <string name="settings_dynamic_color">Colore dinamico Material You</string>
+    <string name="settings_dynamic_color_sub">Armonizza il tema con lo sfondo (disattivato mantiene la palette Herbarium)</string>
+    <string name="settings_notifications_test">Invia notifica di test PHI</string>
+    <string name="settings_cloud_title">Sincronizzazione Cloud multi-dispositivo (Pro)</string>
+    <string name="settings_cloud_signed_out" formatted="false">Non connesso. Triage e registri rimangono offline al 100%.</string>
+    <string name="settings_cloud_signed_in">Connesso come %1$s</string>
+    <string name="settings_btn_google_signin">Accedi con Google</string>
+    <string name="settings_btn_sync_now">Sincronizza aiuole e registri ora</string>
+    <string name="settings_btn_sign_out">Disconnetti</string>
+    <string name="settings_import_json">Importa backup JSON</string>
+    <string name="settings_export_json">Esporta backup JSON</string>
+    <string name="settings_pro_preview_title">Anteprima Pro (QA offline)</string>
+    <string name="settings_pro_preview_sub">Prova temporaneamente triage IA Pro, PDF e analisi multi-aiuola</string>
+    <string name="settings_privacy_link">Informativa sulla privacy</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro</string>
+    <string name="paywall_subtitle">Agronomia biologica di livello commerciale e conformità frutteto</string>
+    <string name="paywall_feature_ai">Analizzatore multimodale Gemini 2.5 Flash per lesioni su foglie, steli e frutti</string>
+    <string name="paywall_feature_pdf">PDF stampabile di conformità IPM per homestead e orti di mercato</string>
+    <string name="paywall_feature_beds">Aiuole e blocchi frutteto illimitati con analisi pluriennali dei patogeni</string>
+    <string name="paywall_feature_sync">Backup crittografato Google e sincronizzazione Cloud Firestore</string>
+    <string name="paywall_plan_yearly">Piano annuale</string>
+    <string name="paywall_plan_yearly_price">24,99 $ / anno</string>
+    <string name="paywall_plan_yearly_badge">Miglior valore</string>
+    <string name="paywall_plan_monthly">Piano mensile</string>
+    <string name="paywall_plan_monthly_price">3,99 $ / mese</string>
+    <string name="paywall_plan_lifetime">Sblocco a vita</string>
+    <string name="paywall_plan_lifetime_price">49,99 $ una tantum</string>
+    <string name="paywall_btn_subscribe">Continua con Google Play</string>
+    <string name="paywall_btn_restore">Ripristina acquisti</string>
+    <string name="paywall_pending_notice">Rilevato acquisto in sospeso. L\'accesso si sbloccherà automaticamente a pagamento completato.</string>
+    <string name="paywall_billing_offline">Google Play Billing è pronto sui dispositivi certificati Play. Usa l\'anteprima Pro nelle impostazioni per QA offline.</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">Avvisi carenza sicuri per raccolto</string>
+    <string name="notif_channel_phi_desc">Promemoria conto alla rovescia al termine dei periodi di carenza biologici</string>
+    <string name="notif_phi_title">Aggiornamento sdoganamento raccolto</string>
+    <string name="notif_phi_body">%1$s in %2$s completa la carenza di %3$d giorni il %4$s.</string>
+</resources>

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">Garden Pest, Nutrient &amp; IPM Ledger</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">Leaf Triage</string>
+    <string name="shortcut_triage_long">Open Symptom Triage Tree</string>
+    <string name="shortcut_macro_short">Macro Torch</string>
+    <string name="shortcut_macro_long">Inspect Leaf Underside</string>
+    <string name="shortcut_ipm_short">IPM Mixer</string>
+    <string name="shortcut_ipm_long">Calculate Organic Spray &amp; PHI</string>
+    <string name="widget_title">Harvest-Safe PHI</string>
+    <string name="widget_description">Track Pre-Harvest Interval countdown and dusk spray window</string>
+    <string name="widget_clear_now">Safe to harvest now</string>
+    <string name="widget_wait_days">%1$d d until safe harvest</string>
+    <string name="widget_no_logs">No active PHI holds</string>
+    <string name="widget_dusk_window">Best spray: Dusk (after 18:00)</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">Triage Tree</string>
+    <string name="nav_ipm">IPM &amp; PHI</string>
+    <string name="nav_macro">Macro &amp; AI</string>
+    <string name="nav_beds">Bed Log</string>
+    <string name="nav_settings">Settings</string>
+    <string name="tier_free">Free</string>
+    <string name="tier_pro">Pro</string>
+    <string name="cd_open_macro">Open Macro Torch Reticle</string>
+    <string name="cd_open_beds">Open Garden Bed Log</string>
+    <string name="cd_open_settings">Open Settings and Sync</string>
+    <string name="cd_navigate_back">Navigate back</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">Symptom Triage Tree</string>
+    <string name="triage_header_subtitle">Separate mobile vs. immobile lockouts from fungal &amp; pest pressure offline</string>
+    <string name="triage_step_crop">1. Select Crop (42 Edible Species)</string>
+    <string name="triage_crop_search_hint">Filter tomato, apple, kale, squash...</string>
+    <string name="triage_step_atlas">2. Tap Leaf Zone &amp; Symptom Pattern</string>
+    <string name="triage_zone_new">New / Upper Canopy</string>
+    <string name="triage_zone_old">Old / Lower Canopy</string>
+    <string name="triage_zone_underside">Stem, Fruit &amp; Underside</string>
+    <string name="triage_zone_new_hint">Immobile nutrients (Ca, Fe, B) &amp; tip dieback</string>
+    <string name="triage_zone_old_hint">Mobile nutrients (N, P, K, Mg) &amp; soil-splash blight</string>
+    <string name="triage_zone_underside_hint">Fungal spores, mildew, mites &amp; fruit rot</string>
+    <string name="triage_pattern_label">Observed Symptom Pattern</string>
+    <string name="triage_field_check_label">3. Confirming Field Clues</string>
+    <string name="triage_clue_wet_soil">Soggy soil or heavy rain</string>
+    <string name="triage_clue_alkaline_soil">High pH / hard water (&gt;7.2)</string>
+    <string name="triage_clue_underside_mites">Specks or webbing under leaf</string>
+    <string name="triage_clue_heat_drought">Heat wave / uneven watering</string>
+
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">Uniform Yellowing</string>
+    <string name="pattern_interveinal_chlorosis">Interveinal Chlorosis</string>
+    <string name="pattern_purple_veins">Purplish Leaves</string>
+    <string name="pattern_scorched_margins">Scorched Leaf Margins</string>
+    <string name="pattern_blossom_rot">Blossom-End / Tip Rot</string>
+    <string name="pattern_concentric_rings">Concentric Target Rings</string>
+    <string name="pattern_powdery_white">White Powdery Dust</string>
+    <string name="pattern_underside_stipple">Stippling &amp; Sticky Honeydew</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">Primary Match</string>
+    <string name="diagnosis_confidence_label">Confidence: %1$d%%</string>
+    <string name="diagnosis_category_mobile">Mobile Nutrient Lockout</string>
+    <string name="diagnosis_category_immobile">Immobile Nutrient Lockout</string>
+    <string name="diagnosis_category_fungal">Fungal / Oomycete Pathogen</string>
+    <string name="diagnosis_category_pest">Sap-Feeding Pest</string>
+    <string name="diagnosis_lookalike_title">Look-Alike Guard</string>
+    <string name="diagnosis_action_title">Organic Field Action</string>
+    <string name="diagnosis_runner_up">Runner-Up Differential: %1$s</string>
+    <string name="btn_open_ipm_mixer">Mix Organic IPM Spray</string>
+    <string name="btn_log_to_bed">Log to Garden Bed</string>
+    <string name="btn_ai_photo_triage">AI Photo Triage</string>
+    <string name="btn_reset_triage">Reset Tree</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">Organic IPM Mixer &amp; PHI</string>
+    <string name="ipm_subtitle">OMRI-listed dilution rates, pollinator timing &amp; harvest safety</string>
+    <string name="ipm_select_input">OMRI Input</string>
+    <string name="ipm_tank_volume_gal">Tank Size (Gallons)</string>
+    <string name="ipm_tank_volume_l">Tank Size (Liters)</string>
+    <string name="ipm_rate_preset">Severity Rate</string>
+    <string name="ipm_rate_preventive">Preventive</string>
+    <string name="ipm_rate_active">Active Outbreak</string>
+    <string name="ipm_dose_result">Exact Tank Dose</string>
+    <string name="ipm_phi_days">PHI: %1$d days</string>
+    <string name="ipm_phi_zero">PHI: 0 days (Harvest Anytime)</string>
+    <string name="ipm_safe_harvest_date">Safe to Harvest: %1$s</string>
+    <string name="ipm_pollinator_warning">Bee Warning: Apply after dusk (19:00+) when bees return to hives.</string>
+    <string name="ipm_pollinator_safe">Pollinator Window: Safe for evening or low-drift foliage application.</string>
+    <string name="ipm_surfactant_note">Mix Order &amp; Surfactant</string>
+    <string name="ipm_spray_hour_label">Planned Spray Hour (24h)</string>
+    <string name="btn_save_ipm_log">Save Treatment &amp; Start PHI</string>
+    <string name="msg_phi_saved">Treatment logged and PHI countdown active</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">Macro Torch &amp; AI Triage</string>
+    <string name="macro_subtitle">Underside pest inspection + Gemini 2.5 Flash lesion check</string>
+    <string name="macro_grant_camera">Enable Camera Reticle</string>
+    <string name="macro_permission_body">Camera access turns on the 1x-4x macro loupe and flashlight for underside mite and spore inspection. You can also load a leaf photo or run offline demo triage.</string>
+    <string name="macro_torch_on">Torch On</string>
+    <string name="macro_torch_off">Torch Off</string>
+    <string name="macro_zoom_label">Macro Loupe: %1$.1fx</string>
+    <string name="macro_capture_analyze">Capture &amp; Analyze Leaf</string>
+    <string name="macro_pick_photo">Pick Leaf Photo</string>
+    <string name="macro_sample_blight">Sample Blight Photo (Demo)</string>
+    <string name="macro_analyzing">Running Gemini 2.5 Flash pathology triage...</string>
+    <string name="macro_ai_pro_locked">Gemini 2.5 Flash multimodal photo triage is included in CropTriage Pro.</string>
+    <string name="macro_unlock_pro">Unlock Pro Photo Triage</string>
+    <string name="macro_offline_fallback_badge">Offline Deterministic Triage Preview</string>
+    <string name="macro_live_ai_badge">Gemini 2.5 Flash Live Triage</string>
+    <string name="macro_ai_notes_hint">Optional crop or symptom note (e.g., tomato lower leaves)</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">Garden Bed &amp; PHI Ledger</string>
+    <string name="beds_empty_title">No treatments logged yet</string>
+    <string name="beds_empty_body">Run a symptom triage or mix an organic spray to start tracking Pre-Harvest Intervals and seasonal bed health.</string>
+    <string name="beds_add_bed">Add Garden Bed</string>
+    <string name="beds_pro_limit_msg">Free tier includes 1 active bed. Upgrade to Pro for unlimited orchard blocks and multi-bed analytics.</string>
+    <string name="beds_new_name_hint">Bed or block name (e.g., Raised Bed B - Tomatoes)</string>
+    <string name="beds_crop_hint">Primary crop (e.g., Roma Tomato)</string>
+    <string name="beds_export_csv">Export CSV</string>
+    <string name="beds_export_text">Share Plain Text</string>
+    <string name="beds_export_pdf">Compliance PDF (Pro)</string>
+    <string name="beds_analytics_title">Seasonal Pathogen Pressure (Pro)</string>
+    <string name="analytics_mobile">Mobile: %1$d</string>
+    <string name="analytics_immobile">Immobile: %1$d</string>
+    <string name="analytics_fungal">Fungal: %1$d</string>
+    <string name="analytics_pest">Pest: %1$d</string>
+    <string name="beds_delete_confirm_title">Delete treatment record?</string>
+    <string name="beds_delete_confirm_body">This permanently removes %1$s from your garden log.</string>
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_close">Close</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">Field Settings &amp; Sync</string>
+    <string name="settings_units_label">Measurement Units</string>
+    <string name="settings_units_us">US Customary (gal / fl oz / tsp)</string>
+    <string name="settings_units_metric">Metric (L / mL)</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_sub">Blend theme with device wallpaper (off preserves Herbarium palette)</string>
+    <string name="settings_notifications_test">Send PHI Test Alert</string>
+    <string name="settings_cloud_title">Multi-Device Cloud Sync (Pro)</string>
+    <string name="settings_cloud_signed_out" formatted="false">Not signed in. Core triage &amp; logs remain 100% offline.</string>
+    <string name="settings_cloud_signed_in">Signed in as %1$s</string>
+    <string name="settings_btn_google_signin">Sign In with Google</string>
+    <string name="settings_btn_sync_now">Sync Beds &amp; Logs Now</string>
+    <string name="settings_btn_sign_out">Sign Out</string>
+    <string name="settings_import_json">Import JSON Backup</string>
+    <string name="settings_export_json">Export JSON Backup</string>
+    <string name="settings_pro_preview_title">Pro Preview (Offline QA)</string>
+    <string name="settings_pro_preview_sub">Temporarily preview Pro AI triage, PDF log &amp; multi-bed analytics</string>
+    <string name="settings_privacy_link">Privacy Policy</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro</string>
+    <string name="paywall_subtitle">Commercial-grade organic agronomy &amp; orchard compliance</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash multimodal leaf, stem &amp; fruit lesion analyzer</string>
+    <string name="paywall_feature_pdf">Printable Homestead &amp; Market-Garden IPM Compliance PDF</string>
+    <string name="paywall_feature_beds">Unlimited garden beds, orchard blocks &amp; multi-year pathogen analytics</string>
+    <string name="paywall_feature_sync">Encrypted Google Sign-In backup &amp; multi-device Firestore sync</string>
+    <string name="paywall_plan_yearly">Annual Plan</string>
+    <string name="paywall_plan_yearly_price">$24.99 / year</string>
+    <string name="paywall_plan_yearly_badge">Best Value</string>
+    <string name="paywall_plan_monthly">Monthly Plan</string>
+    <string name="paywall_plan_monthly_price">$3.99 / month</string>
+    <string name="paywall_plan_lifetime">Lifetime Unlock</string>
+    <string name="paywall_plan_lifetime_price">$49.99 once</string>
+    <string name="paywall_btn_subscribe">Continue with Google Play</string>
+    <string name="paywall_btn_restore">Restore Purchases</string>
+    <string name="paywall_pending_notice">Pending purchase detected. Access unlocks automatically once payment settles.</string>
+    <string name="paywall_billing_offline">Google Play Billing is ready on Play-certified devices. Use Pro Preview in Settings for offline QA.</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">Harvest-Safe PHI Alerts</string>
+    <string name="notif_channel_phi_desc">Countdown reminders when crops clear organic Pre-Harvest Intervals</string>
+    <string name="notif_phi_title">Harvest Clearance Update</string>
+    <string name="notif_phi_body">%1$s in %2$s clears its %3$d-day PHI on %4$s.</string>
+</resources>

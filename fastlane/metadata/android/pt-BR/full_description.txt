@@ -1,0 +1,21 @@
+CropTriage é o guia de doenças foliares, identificador de pragas em frutíferas e livro-razão de pulverização orgânica MIP para agricultores e horticultores reais.
+
+Pare de adivinhar se folhas amarelas significam deficiência de Nitrogênio, bloqueio de Magnésio ou míldio precoce — e nunca aplique fungicidas desnecessários em podridão apical fisiológica.
+
+PRINCIPAIS RECURSOS GRATUITOS (100% OFFLINE, SEM ANÚNCIOS, SEM LOGIN OBRIGATÓRIO):
+- Árvore de decisão de sintomas para mais de 42 hortaliças, bagas, ervas e árvores frutíferas comestíveis.
+- Atlas interativo de sintomas por zona foliar: separe deficiências de nutrientes móveis (N, P, K, Mg) de imóveis (Ca, Fe, B) e lesões fúngicas ou de pragas.
+- Avisos de proteção contra confusões para evitar tratar bloqueos nutricionais como doenças fúngicas.
+- Calculadora de calda MIP orgânica: taxas exatas em US (gal / fl oz / colher) e Métrico (L / mL) para 12 insumos aprovados pela OMRI.
+- Datas de colheita segura por Intervalo de Segurança (IP), widget na tela inicial e alertas de segurança para polinizadores ao entardecer.
+- Retícula e lanterna macro com CameraX (lupa de 1x-4x) para verificação de ácaros e esporos na parte inferior das folhas.
+- Registro de tratamentos em canteiros com exportação limpa para CSV e texto simples.
+
+RECURSOS DO CROPTRIAGE PRO:
+- Triagem fotográfica multimodal com Gemini 2.5 Flash distinguindo míldio precoce/tardio, oídio e podridão apical com planos de pulverização OMRI.
+- PDF imprimível de conformidade MIP para hortas comerciais e quintais.
+- Canteiros e blocos de pomar ilimitados com análises sazonales plurianuais de patógenos.
+- Backup opcional com Google e sincronização multudispositivo no Cloud Firestore.
+
+PRIVACIDADE EM PRIMEIRO LUGAR:
+Sem anúncios, sem SDKs de rastreamento, sem barreiras de login obrigatórias. A triagem agronómica principal e o rastreamento de carência funcionam em qualquer lugar — mesmo em estufas remotas ou pomares sem sinal de celular.

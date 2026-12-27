@@ -1,0 +1,21 @@
+CropTriage, gerçek yetiştiriciler için çevrimdışı öncelikli sebze yaprak hastalıkları rehberi, meyve ağacı zararlı tanımlayıcısı ve organik IPM bahçe ilaçlama defteridir.
+
+Sararan yaprakların Azot eksikliği, Magnezyum kilitlenmesi mi yoksa Erken Yanıklık mı olduğunu tahmin etmeye son verin – ve fizyolojik çiçek ucu çürüklüğünde gereksiz fungisitler kullanmayın.
+
+TEMEL ÜCRETSİZ ÖZELLİKLER (%100 ÇEVRİMDIŞI, REKLAMSIZ, GİRİŞ ZORUNLULUĞU YOK):
+- 42+ yenilebilir sebze, meyve ve ot için Semptom Triage Karar Ağacı
+- İnteraktif Yaprak Bölgesi Semptom Atlası: Mobil (N, P, K, Mg) ile hareketsiz (Ca, Fe, B) besin eksikliklerini ve mantar lezyonlarını ayırt edin
+- Yanlış tedavileri önleyen benzer hastalık koruma uyarıları
+- Organik IPM Depo Karışım Hesaplayıcı: 12 OMRI listeli girdi için tam ABD & Metrik oranları
+- Hasat Öncesi Bekleme Süresi (PHI) güvenli toplama tarihleri, ana ekran bileşeni ve arı koruma uyarıları
+- Yaprak altı akar ve spor kontrolü için CameraX Makro Fener Retikülü (1x-4x büyüteç + el feneri)
+- Temiz CSV ve düz metin dışa aktarımlı bahçe yatağı tedavi günlüğü
+
+CROPTRIAGE PRO ÖZELLİKLERİ:
+- OMRI ilaçlama planlarıyla birlikte yaprak, gövde ve meyve lezyonlarını analiz eden Gemini 2.5 Flash çok modlu YZ triage
+- Yazdırılabilir Pazar Bahçesi IPM Uyumluluk PDF defteri
+- Sınırsız bahçe yatakları ve çok yıllı patojen analizleri
+- İsteğe bağlı Google Giriş yedeği ve bulut senkronizasyonu
+
+GİZLİLİK ÖNCELİKLİ:
+Reklam yok, takipçi SDK yok, zorunlu hesap duvarı yok. Temel tarım bilimi triage ve PHI takibi, sinyal olmayan uzak seralarda bile çalışır.

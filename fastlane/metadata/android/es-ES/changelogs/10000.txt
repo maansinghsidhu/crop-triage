@@ -1,0 +1,1 @@
+Lanzamiento inicial v1.0.0: Árbol de decisión de síntomas sin conexión para 42 cultivos, matriz de nutrientes por zona foliar, calculadora de mezcla OMRI con cuenta regresiva de seguridad de cosecha, retícula macro con linterna en CameraX, widget de cosecha segura y analizador Pro con Gemini 2.5 Flash.

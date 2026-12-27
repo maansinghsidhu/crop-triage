@@ -1,0 +1,21 @@
+CropTriage è la guida offline per malattie fogliari, parassiti degli alberi da frutto e registro di trattamenti IPM biologici per coltivatori reali.
+
+Basta indovinare se le foglie ingiallite indicano carenza di azoto, blocco del magnesio o peronospora – e non spruzzare mai fungicidi inutili per marciumi apicali fisiologici.
+
+FUNZIONALITÀ GRATUITE CHIAVE (100% OFFLINE, ZERO ADS, NESSUN ACCESSO OBBLIGATORIO):
+- Albero di triage dei sintomi per 42+ ortaggi edibili, bacche, erbe e alberi da frutto
+- Atlante interattivo delle zone fogliari: separa carenze mobili (N, P, K, Mg) da immobili (Ca, Fe, B) e lesioni fungine
+- Avvisi di protezione per evitare trattamenti errati
+- Calcolatore di miscelazione serbatoio IPM biologico: dosi esatte US e metriche per 12 prodotti OMRI
+- Periodi di carenza (PHI), widget schermata iniziale e avvisi sicurezza impollinatori
+- Reticolo torcia macro CameraX (lente 1x-4x + torcia) per controllo acari e spore sulla pagina inferiore
+- Registro aiuole con esportazione CSV e testo semplice
+
+FUNZIONALITÀ CROPTRIAGE PRO:
+- Triage fotografico multimodale Gemini 2.5 Flash con piani di trattamento OMRI
+- PDF stampabile di conformità IPM per orti di mercato
+- Aiuole illimitate e analisi pluriennali dei patogeni
+- Sincronizzazione cloud Google opzionale
+
+PRIVACY AL PRIMO POSTO:
+Zero pubblicità, zero SDK di tracciamento, zero account obbligatori. Le funzioni agronomiche principali funzionano ovunque – anche in serre isolate o frutteti senza segnale.

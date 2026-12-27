@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">园艺害虫、营养诊断与有机IPM台账</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">叶片诊断</string>
+    <string name="shortcut_triage_long">打开症状诊断决策树</string>
+    <string name="shortcut_macro_short">微距补光</string>
+    <string name="shortcut_macro_long">检查叶片背面</string>
+    <string name="shortcut_ipm_short">IPM调配器</string>
+    <string name="shortcut_ipm_long">计算有机喷雾与安全间隔期</string>
+    <string name="widget_title">采收安全期 (PHI)</string>
+    <string name="widget_description">追踪采收前安全间隔期倒计时及傍晚最佳喷雾窗口</string>
+    <string name="widget_clear_now">当前可安全采收</string>
+    <string name="widget_wait_days">距安全采收还有 %1$d 天</string>
+    <string name="widget_no_logs">无进行中的PHI限制</string>
+    <string name="widget_dusk_window">推荐喷雾：傍晚（18点后）</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">诊断决策树</string>
+    <string name="nav_ipm">IPM &amp; PHI</string>
+    <string name="nav_macro">微距 &amp; AI</string>
+    <string name="nav_beds">种植区日志</string>
+    <string name="nav_settings">设置</string>
+    <string name="tier_free">免费版</string>
+    <string name="tier_pro">专业版</string>
+    <string name="cd_open_macro">打开微距补光网格</string>
+    <string name="cd_open_beds">打开种植区日志</string>
+    <string name="cd_open_settings">打开设置与同步</string>
+    <string name="cd_navigate_back">返回</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">症状诊断决策树</string>
+    <string name="triage_header_subtitle">离线精准区分真菌、害虫与移动性/非移动性营养障碍</string>
+    <string name="triage_step_crop">1. 选择作物（42种可食用作物）</string>
+    <string name="triage_crop_search_hint">搜索番茄、苹果、羽衣甘蓝、南瓜...</string>
+    <string name="triage_step_atlas">2. 点击叶片部位与症状模式</string>
+    <string name="triage_zone_new">新叶 / 顶部冠层</string>
+    <string name="triage_zone_old">老叶 / 底部冠层</string>
+    <string name="triage_zone_underside">茎部、果实 &amp; 叶背面</string>
+    <string name="triage_zone_new_hint">非移动性营养元素（Ca、Fe、B）与顶端枯萎</string>
+    <string name="triage_zone_old_hint">移动性营养元素（N、P、K、Mg）与泥溅黑斑病</string>
+    <string name="triage_zone_underside_hint">真菌孢子、白粉病、红蜘蛛 &amp; 果实腐烂</string>
+    <string name="triage_pattern_label">观察到的症状模式</string>
+    <string name="triage_field_check_label">3. 确认田间线索</string>
+    <string name="triage_clue_wet_soil">土壤积水或近期暴雨</string>
+    <string name="triage_clue_alkaline_soil">高pH / 硬水（&gt;7.2）</string>
+    <string name="triage_clue_underside_mites">叶背面有细小斑点或蛛网</string>
+    <string name="triage_clue_heat_drought">热浪 / 浇水不均</string>
+    
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">整体黄化</string>
+    <string name="pattern_interveinal_chlorosis">脉间失绿</string>
+    <string name="pattern_purple_veins">叶脉及叶片发紫</string>
+    <string name="pattern_scorched_margins">叶缘焦枯</string>
+    <string name="pattern_blossom_rot">脐腐病 / 顶端腐烂</string>
+    <string name="pattern_concentric_rings">同心圆靶斑</string>
+    <string name="pattern_powdery_white">白色粉状物</string>
+    <string name="pattern_underside_stipple">褪色斑点 &amp; 黏稠蜜露</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">首要匹配</string>
+    <string name="diagnosis_confidence_label">置信度: %1$d%%</string>
+    <string name="diagnosis_category_mobile">移动性营养缺乏</string>
+    <string name="diagnosis_category_immobile">非移动性营养缺乏</string>
+    <string name="diagnosis_category_fungal">真菌 / 卵菌病害</string>
+    <string name="diagnosis_category_pest">刺吸式害虫</string>
+    <string name="diagnosis_lookalike_title">相似症状警示</string>
+    <string name="diagnosis_action_title">有机田间对策</string>
+    <string name="diagnosis_runner_up">次要鉴别诊断: %1$s</string>
+    <string name="btn_open_ipm_mixer">调配有机IPM喷雾</string>
+    <string name="btn_log_to_bed">记录到种植区</string>
+    <string name="btn_ai_photo_triage">AI拍照诊断</string>
+    <string name="btn_reset_triage">重置决策树</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">有机IPM调配与安全间隔期 (PHI)</string>
+    <string name="ipm_subtitle">OMRI列名资材稀释比例、传粉昆虫避让时间与采收安全计算</string>
+    <string name="ipm_select_input">OMRI有机资材</string>
+    <string name="ipm_tank_volume_gal">药箱容量（加仑）</string>
+    <string name="ipm_tank_volume_l">药箱容量（升）</string>
+    <string name="ipm_rate_preset">发生严重度</string>
+    <string name="ipm_rate_preventive">预防性喷施</string>
+    <string name="ipm_rate_active">活跃爆发期</string>
+    <string name="ipm_dose_result">精准药剂用量</string>
+    <string name="ipm_phi_days">安全间隔期 (PHI): %1$d 天</string>
+    <string name="ipm_phi_zero">PHI: 0天（随时可采收）</string>
+    <string name="ipm_safe_harvest_date">安全采收日期: %1$s</string>
+    <string name="ipm_pollinator_warning">蜜蜂警示：请于蜜蜂回巢后的傍晚（19:00之后）进行喷施。</string>
+    <string name="ipm_pollinator_safe">传粉安全窗口：适合傍晚或低漂移叶面喷施。</string>
+    <string name="ipm_surfactant_note">混合顺序与表面活性剂</string>
+    <string name="ipm_spray_hour_label">计划喷雾时间（24小时制）</string>
+    <string name="btn_save_ipm_log">保存处理并启动PHI计时</string>
+    <string name="msg_phi_saved">处理已记录，PHI倒计时已启动</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">微距补光与AI诊断</string>
+    <string name="macro_subtitle">叶背害虫检查 + Gemini 2.5 Flash 病斑检测</string>
+    <string name="macro_grant_camera">启用相机网格</string>
+    <string name="macro_permission_body">相机权限用于开启1x-4x微距放大镜和手电筒，以便检查叶背红蜘蛛和孢子。您也可以加载叶片照片或运行离线演示诊断。</string>
+    <string name="macro_torch_on">开启手电筒</string>
+    <string name="macro_torch_off">关闭手电筒</string>
+    <string name="macro_zoom_label">微距放大镜: %1$.1fx</string>
+    <string name="macro_capture_analyze">拍摄并分析叶片</string>
+    <string name="macro_pick_photo">选择叶片照片</string>
+    <string name="macro_sample_blight">枯萎病样本照片（演示）</string>
+    <string name="macro_analyzing">正在运行 Gemini 2.5 Flash 病理诊断...</string>
+    <string name="macro_ai_pro_locked">Gemini 2.5 Flash 多模态照片诊断包含在 CropTriage Pro 中。</string>
+    <string name="macro_unlock_pro">解锁专业版照片诊断</string>
+    <string name="macro_offline_fallback_badge">离线确定性诊断预览</string>
+    <string name="macro_live_ai_badge">Gemini 2.5 Flash 实时诊断</string>
+    <string name="macro_ai_notes_hint">可选作物或症状备注（例如：番茄下部叶片）</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">种植区与PHI台账</string>
+    <string name="beds_empty_title">暂无处理记录</string>
+    <string name="beds_empty_body">运行症状诊断或调配有机喷雾，开始追踪采收前安全间隔期（PHI）和季节性种植区健康状况。</string>
+    <string name="beds_add_bed">添加种植区</string>
+    <string name="beds_pro_limit_msg">免费版包含1个激活种植区。升级到专业版以获取无限果园区块与多种植区分析。</string>
+    <string name="beds_new_name_hint">种植区或区块名称（例如：高床 B - 番茄）</string>
+    <string name="beds_crop_hint">主要作物（例如：罗马番茄）</string>
+    <string name="beds_export_csv">导出 CSV</string>
+    <string name="beds_export_text">分享纯文本</string>
+    <string name="beds_export_pdf">合规 PDF（专业版）</string>
+    <string name="beds_analytics_title">季节性病原体压力（专业版）</string>
+    <string name="analytics_mobile">移动性: %1$d</string>
+    <string name="analytics_immobile">非移动性: %1$d</string>
+    <string name="analytics_fungal">真菌: %1$d</string>
+    <string name="analytics_pest">害虫: %1$d</string>
+    <string name="beds_delete_confirm_title">删除处理记录？</string>
+    <string name="beds_delete_confirm_body">这将从您的园艺日志中永久移除 %1$s。</string>
+    <string name="btn_confirm">确认</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_delete">删除</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_close">关闭</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">田间设置与同步</string>
+    <string name="settings_units_label">测量单位</string>
+    <string name="settings_units_us">英制单位 (gal / fl oz / tsp)</string>
+    <string name="settings_units_metric">公制单位 (L / mL)</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_dynamic_color_sub">将主题与设备壁纸融合（关闭则保留草本植物色盘）</string>
+    <string name="settings_notifications_test">发送 PHI 测试提醒</string>
+    <string name="settings_cloud_title">多设备云端同步（专业版）</string>
+    <string name="settings_cloud_signed_out" formatted="false">未登录。核心诊断与日志保持 100% 离线运行。</string>
+    <string name="settings_cloud_signed_in">已登录为 %1$s</string>
+    <string name="settings_btn_google_signin">使用 Google 账号登录</string>
+    <string name="settings_btn_sync_now">立即同步种植区与日志</string>
+    <string name="settings_btn_sign_out">退出登录</string>
+    <string name="settings_import_json">导入 JSON 备份</string>
+    <string name="settings_export_json">导出 JSON 备份</string>
+    <string name="settings_pro_preview_title">专业版预览（离线 QA）</string>
+    <string name="settings_pro_preview_sub">临时预览专业版 AI 诊断、PDF 日志与多种植区分析</string>
+    <string name="settings_privacy_link">隐私政策</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro 专业版</string>
+    <string name="paywall_subtitle">商业级有机农艺与果园合规管理</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash 多模态叶片、茎部与果实病变分析器</string>
+    <string name="paywall_feature_pdf">可打印的庭院与市场园艺 IPM 合规 PDF 台账</string>
+    <string name="paywall_feature_beds">无限种植区、果园区块与多年期病原体分析</string>
+    <string name="paywall_feature_sync">加密的 Google 登录备份与多设备 Cloud Firestore 同步</string>
+    <string name="paywall_plan_yearly">年度订阅</string>
+    <string name="paywall_plan_yearly_price">$24.99 / 年</string>
+    <string name="paywall_plan_yearly_badge">超值推荐</string>
+    <string name="paywall_plan_monthly">月度订阅</string>
+    <string name="paywall_plan_monthly_price">$3.99 / 月</string>
+    <string name="paywall_plan_lifetime">永久买断</string>
+    <string name="paywall_plan_lifetime_price">$49.99 一次性买断</string>
+    <string name="paywall_btn_subscribe">通过 Google Play 继续</string>
+    <string name="paywall_btn_restore">恢复购买</string>
+    <string name="paywall_pending_notice">检测到待处理的订单。付款完成后权限将自动解锁。</string>
+    <string name="paywall_billing_offline">Google Play 计费已在受支持设备上就绪。离线 QA 请使用设置中的专业版预览。</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">采收安全 PHI 提醒</string>
+    <string name="notif_channel_phi_desc">当作物通过有机采收前安全间隔期（PHI）时的倒计时提醒</string>
+    <string name="notif_phi_title">采收解禁更新</string>
+    <string name="notif_phi_body">%2$s 的 %1$s 将于 %4$s 解除 %3$d 天的 PHI 限制。</string>
+</resources>

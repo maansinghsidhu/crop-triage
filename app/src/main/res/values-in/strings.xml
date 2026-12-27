@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">Hamaen Keet, Poshak Tatv evam IPM Ledger</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">Daun Triage</string>
+    <string name="shortcut_triage_long">Buka Pohon Triage Gejala</string>
+    <string name="shortcut_macro_short">Macro Torch</string>
+    <string name="shortcut_macro_long">Periksa Sisi Bawah Daun</string>
+    <string name="shortcut_ipm_short">IPM Mixer</string>
+    <string name="shortcut_ipm_long">Hitung Semprotan Organik &amp; PHI</string>
+    <string name="widget_title">PHI Aman Panen</string>
+    <string name="widget_description">Lacak hitung mundur Pre-Harvest Interval dan jendela semprot senja</string>
+    <string name="widget_clear_now">Aman dipanen sekarang</string>
+    <string name="widget_wait_days">%1$d h hingga panen aman</string>
+    <string name="widget_no_logs">Tidak ada tahanan PHI aktif</string>
+    <string name="widget_dusk_window">Semprotan terbaik: Senja (setelah 18:00)</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">Pohon Triage</string>
+    <string name="nav_ipm">IPM &amp; PHI</string>
+    <string name="nav_macro">Macro &amp; AI</string>
+    <string name="nav_beds">Log Bedeng</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="tier_free">Gratis</string>
+    <string name="tier_pro">Pro</string>
+    <string name="cd_open_macro">Buka Reticle Macro Torch</string>
+    <string name="cd_open_beds">Buka Log Bedeng Kebun</string>
+    <string name="cd_open_settings">Buka Pengaturan &amp; Sinkronisasi</string>
+    <string name="cd_navigate_back">Kembali</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">Pohon Triage Gejala</string>
+    <string name="triage_header_subtitle">Pisahkan penguncian nutrisi mobile vs immobile dari tekanan jamur &amp; hama secara offline</string>
+    <string name="triage_step_crop">1. Pilih Tanaman (42 Spesies Pangan)</string>
+    <string name="triage_crop_search_hint">Saring tomat, apel, kale, labu...</string>
+    <string name="triage_step_atlas">2. Ketuk Zona Daun &amp; Pola Gejala</string>
+    <string name="triage_zone_new">Baru / Kanopi Atas</string>
+    <string name="triage_zone_old">Tua / Kanopi Bawah</string>
+    <string name="triage_zone_underside">Batang, Buah &amp; Sisi Bawah</string>
+    <string name="triage_zone_new_hint">Nutrisi immobile (Ca, Fe, B) &amp; mati pucuk</string>
+    <string name="triage_zone_old_hint">Nutrisi mobile (N, P, K, Mg) &amp; hawar cipratan tanah</string>
+    <string name="triage_zone_underside_hint">Spora jamur, embun tepung, tungau &amp; busuk buah</string>
+    <string name="triage_pattern_label">Pola Gejala yang Diamati</string>
+    <string name="triage_field_check_label">3. Konfirmasi Petunjuk Lapangan</string>
+    <string name="triage_clue_wet_soil">Tanah basah atau hujan lebat</string>
+    <string name="triage_clue_alkaline_soil">pH tinggi / air sadah (&gt;7.2)</string>
+    <string name="triage_clue_underside_mites">Bintik atau jaring di bawah daun</string>
+    <string name="triage_clue_heat_drought">Gelombang panas / penyiraman tidak merata</string>
+
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">Menguning Seragam</string>
+    <string name="pattern_interveinal_chlorosis">Klorosis Interveinal</string>
+    <string name="pattern_purple_veins">Daun Keunguan</string>
+    <string name="pattern_scorched_margins">Tepi Daun Gosong</string>
+    <string name="pattern_blossom_rot">Busuk Ujung Bunga / Pucuk</string>
+    <string name="pattern_concentric_rings">Cincin Target Konsentris</string>
+    <string name="pattern_powdery_white">Debu Tepung Putih</string>
+    <string name="pattern_underside_stipple">Bintik &amp; Embun Madu Lengket</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">Kecocokan Utama</string>
+    <string name="diagnosis_confidence_label">Kepercayaan: %1$d%%</string>
+    <string name="diagnosis_category_mobile">Penguncian Nutrisi Mobile</string>
+    <string name="diagnosis_category_immobile">Penguncian Nutrisi Immobile</string>
+    <string name="diagnosis_category_fungal">Patogen Jamur / Oomycete</string>
+    <string name="diagnosis_category_pest">Hama Penghisap Getah</string>
+    <string name="diagnosis_lookalike_title">Pengawal Mirip</string>
+    <string name="diagnosis_action_title">Tindakan Lapangan Organik</string>
+    <string name="diagnosis_runner_up">Diferensial Runner-Up: %1$s</string>
+    <string name="btn_open_ipm_mixer">Campur Semprotan IPM Organik</string>
+    <string name="btn_log_to_bed">Catat ke Bedeng Kebun</string>
+    <string name="btn_ai_photo_triage">Triage Foto AI</string>
+    <string name="btn_reset_triage">Reset Pohon</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">Mixer IPM Organik &amp; PHI</string>
+    <string name="ipm_subtitle">Tingkat pengenceran terdaftar OMRI, waktu penyerbuk &amp; keamanan panen</string>
+    <string name="ipm_select_input">Input OMRI</string>
+    <string name="ipm_tank_volume_gal">Ukuran Tangki (Galon)</string>
+    <string name="ipm_tank_volume_l">Ukuran Tangki (Liter)</string>
+    <string name="ipm_rate_preset">Tingkat Keparahan</string>
+    <string name="ipm_rate_preventive">Pencegahan</string>
+    <string name="ipm_rate_active">Wabah Aktif</string>
+    <string name="ipm_dose_result">Dosis Tangki Tepat</string>
+    <string name="ipm_phi_days">PHI: %1$d hari</string>
+    <string name="ipm_phi_zero">PHI: 0 hari (Panen Kapan Saja)</string>
+    <string name="ipm_safe_harvest_date">Aman Dipanen: %1$s</string>
+    <string name="ipm_pollinator_warning">Peringatan Lebah: Aplikasikan setelah senja (19:00+) saat lebah kembali ke sarang.</string>
+    <string name="ipm_pollinator_safe">Jendela Penyerbuk: Aman untuk aplikasi daun sore atau rendah drift.</string>
+    <string name="ipm_surfactant_note">Urutan Pencampuran &amp; Surfaktan</string>
+    <string name="ipm_spray_hour_label">Jam Semprot Rencana (24j)</string>
+    <string name="btn_save_ipm_log">Simpan Perawatan &amp; Mulai PHI</string>
+    <string name="msg_phi_saved">Perawatan dicatat dan hitung mundur PHI aktif</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">Macro Torch &amp; Triage AI</string>
+    <string name="macro_subtitle">Inspeksi hama sisi bawah + pemeriksaan lesi Gemini 2.5 Flash</string>
+    <string name="macro_grant_camera">Aktifkan Reticle Kamera</string>
+    <string name="macro_permission_body">Akses kamera mengaktifkan kaca pembesar makro 1x-4x dan senter untuk inspeksi tungau dan spora sisi bawah. Anda juga dapat memuat foto daun atau menjalankan triage demo offline.</string>
+    <string name="macro_torch_on">Senter Nyala</string>
+    <string name="macro_torch_off">Senter Mati</string>
+    <string name="macro_zoom_label">Kaca Pembesar Makro: %1$.1fx</string>
+    <string name="macro_capture_analyze">Tangkap &amp; Analisis Daun</string>
+    <string name="macro_pick_photo">Pilih Foto Daun</string>
+    <string name="macro_sample_blight">Sampel Foto Hawar (Demo)</string>
+    <string name="macro_analyzing">Menjalankan triage patologi Gemini 2.5 Flash...</string>
+    <string name="macro_ai_pro_locked">Triage foto multimodal Gemini 2.5 Flash disertakan dalam CropTriage Pro.</string>
+    <string name="macro_unlock_pro">Buka Kunci Triage Foto Pro</string>
+    <string name="macro_offline_fallback_badge">Pratinjau Triage Deterministik Offline</string>
+    <string name="macro_live_ai_badge">Triage Langsung Gemini 2.5 Flash</string>
+    <string name="macro_ai_notes_hint">Catatan tanaman atau gejala opsional (mis., daun bawah tomat)</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">Ledger Bedeng Kebun &amp; PHI</string>
+    <string name="beds_empty_title">Belum ada perawatan yang dicatat</string>
+    <string name="beds_empty_body">Jalankan triage gejala atau campur semprotan organik untuk mulai melacak Pre-Harvest Interval dan kesehatan bedeng musiman.</string>
+    <string name="beds_add_bed">Tambah Bedeng Kebun</string>
+    <string name="beds_pro_limit_msg">Tier gratis mencakup 1 bedeng aktif. Upgrade ke Pro untuk blok kebun tak terbatas &amp; analisis multi-bedeng.</string>
+    <string name="beds_new_name_hint">Nama bedeng atau blok (mis., Bedeng Tingkat B - Tomat)</string>
+    <string name="beds_crop_hint">Tanaman utama (mis., Tomat Roma)</string>
+    <string name="beds_export_csv">Ekspor CSV</string>
+    <string name="beds_export_text">Bagikan Teks Biasa</string>
+    <string name="beds_export_pdf">PDF Kepatuhan (Pro)</string>
+    <string name="beds_analytics_title">Tekanan Patogen Musiman (Pro)</string>
+    <string name="analytics_mobile">Mobile: %1$d</string>
+    <string name="analytics_immobile">Immobile: %1$d</string>
+    <string name="analytics_fungal">Jamur: %1$d</string>
+    <string name="analytics_pest">Hama: %1$d</string>
+    <string name="beds_delete_confirm_title">Hapus catatan perawatan?</string>
+    <string name="beds_delete_confirm_body">Ini menghapus %1$s secara permanen dari log kebun Anda.</string>
+    <string name="btn_confirm">Konfirmasi</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_delete">Hapus</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_close">Tutup</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">Pengaturan Lapangan &amp; Sinkronisasi</string>
+    <string name="settings_units_label">Satuan Pengukuran</string>
+    <string name="settings_units_us">US Customary (gal / fl oz / tsp)</string>
+    <string name="settings_units_metric">Metrik (L / mL)</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_sub">Padukan tema dengan wallpaper perangkat (mati mempertahankan palet Herbarium)</string>
+    <string name="settings_notifications_test">Kirim Peringatan Tes PHI</string>
+    <string name="settings_cloud_title">Sinkronisasi Cloud Multi-Perangkat (Pro)</string>
+    <string name="settings_cloud_signed_out" formatted="false">Tidak masuk. Triage inti &amp; log tetap 100% offline.</string>
+    <string name="settings_cloud_signed_in">Masuk sebagai %1$s</string>
+    <string name="settings_btn_google_signin">Masuk dengan Google</string>
+    <string name="settings_btn_sync_now">Sinkronkan Bedeng &amp; Log Sekarang</string>
+    <string name="settings_btn_sign_out">Keluar</string>
+    <string name="settings_import_json">Impor Cadangan JSON</string>
+    <string name="settings_export_json">Ekspor Cadangan JSON</string>
+    <string name="settings_pro_preview_title">Pratinjau Pro (QA Offline)</string>
+    <string name="settings_pro_preview_sub">Pratinjau sementara triage AI Pro, log PDF &amp; analisis multi-bedeng</string>
+    <string name="settings_privacy_link">Kebijakan Privasi</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro</string>
+    <string name="paywall_subtitle">Agronomi organik kelas komersial &amp; kepatuhan kebun</string>
+    <string name="paywall_feature_ai">Penganalisis lesi daun, batang &amp; buah multimodal Gemini 2.5 Flash</string>
+    <string name="paywall_feature_pdf">PDF Kepatuhan IPM Rumah &amp; Kebun Pasar yang Dapat Dicetak</string>
+    <string name="paywall_feature_beds">Bedeng kebun tak terbatas, blok kebun &amp; analisis patogen musiman multi-tahun</string>
+    <string name="paywall_feature_sync">Cadangan Google Sign-In terenkripsi &amp; sinkronisasi Cloud Firestore multi-perangkat</string>
+    <string name="paywall_plan_yearly">Paket Tahunan</string>
+    <string name="paywall_plan_yearly_price">$24.99 / tahun</string>
+    <string name="paywall_plan_yearly_badge">Nilai Terbaik</string>
+    <string name="paywall_plan_monthly">Paket Bulanan</string>
+    <string name="paywall_plan_monthly_price">$3.99 / bulan</string>
+    <string name="paywall_plan_lifetime">Buka Kunci Seumur Hidup</string>
+    <string name="paywall_plan_lifetime_price">$49.99 sekali</string>
+    <string name="paywall_btn_subscribe">Lanjutkan dengan Google Play</string>
+    <string name="paywall_btn_restore">Pulihkan Pembelian</string>
+    <string name="paywall_pending_notice">Pembelian tertunda terdeteksi. Akses terbuka otomatis setelah pembayaran selesai.</string>
+    <string name="paywall_billing_offline">Google Play Billing siap pada perangkat bersertifikat Play. Gunakan Pratinjau Pro di Pengaturan untuk QA offline.</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">Peringatan PHI Aman Panen</string>
+    <string name="notif_channel_phi_desc">Pengingat hitung mundur saat tanaman melewati Interval Pre-Harvest organik</string>
+    <string name="notif_phi_title">Pembaruan Clearance Panen</string>
+    <string name="notif_phi_body">%1$s di %2$s menyelesaikan PHI %3$d hari pada %4$s.</string>
+</resources>

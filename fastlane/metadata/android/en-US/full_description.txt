@@ -1,0 +1,21 @@
+CropTriage is the offline-first vegetable leaf disease guide, fruit tree pest identifier, and organic IPM garden spray ledger built for real growers.
+
+Stop guessing whether yellow leaves mean Nitrogen deficiency, Magnesium lockout, or Early Blight—and never spray unnecessary fungicides on physiological blossom-end rot.
+
+KEY FREE FEATURES (100% OFFLINE, NO ADS, NO FORCED SIGN-IN):
+- Symptom Triage Decision Tree for 42+ edible vegetables, berries, herbs, and fruit trees
+- Interactive Leaf-Zone Symptom Atlas: separate mobile (N, P, K, Mg) from immobile (Ca, Fe, B) plant nutrient deficiency vs. fungal & pest lesions
+- Look-Alike Guard warnings so nutrient lockouts aren't mis-treated as blight
+- Organic IPM Tank-Mix Calculator: exact US (gal / fl oz / tbsp / tsp) & Metric (L / mL) rates for 12 OMRI-listed inputs
+- Pre-Harvest Interval (PHI) safe-pick dates, Harvest-Safe home screen widget, and pollinator dusk-spray safety alerts
+- CameraX Macro Torch Reticle (1x-4x loupe + flashlight) for leaf-underside mite & spore checks
+- Garden bed treatment log with clean CSV and plain-text exports
+
+CROPTRIAGE PRO FEATURES:
+- Gemini 2.5 Flash multimodal photo triage distinguishing early/late blight, powdery mildew, and blossom-end rot with OMRI spray plans
+- Printable Market-Garden & Homestead IPM Compliance PDF ledger
+- Unlimited garden beds & orchard blocks with multi-year seasonal pathogen analytics
+- Optional Google Sign-In backup & multi-device Cloud Firestore sync
+
+PRIVACY FIRST:
+Zero ads, zero tracking SDKs, zero mandatory account walls. Core agronomy triage and PHI tracking work anywhere—even in remote greenhouses or orchards with no cell signal.

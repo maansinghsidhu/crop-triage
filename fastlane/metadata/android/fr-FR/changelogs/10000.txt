@@ -1,0 +1,1 @@
+Version initiale v1.0.0 : Arbre de décision des symptômes hors ligne pour 42 cultures, matrice des nutriments par zone foliaire, calculatrice de bouillie OMRI avec compte à rebours DAR, réticule macro CameraX, widget de récolte sûre et analyseur Pro Gemini 2.5 Flash.

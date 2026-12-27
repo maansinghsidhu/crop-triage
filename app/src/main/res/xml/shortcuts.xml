@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="shortcut_triage"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_triage_short"
+        android:shortcutLongLabel="@string/shortcut_triage_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.croptriage"
+            android:targetClass="com.northfield.croptriage.MainActivity">
+            <extra android:name="destination" android:value="triage" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_macro_torch"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_macro_short"
+        android:shortcutLongLabel="@string/shortcut_macro_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.croptriage"
+            android:targetClass="com.northfield.croptriage.MainActivity">
+            <extra android:name="destination" android:value="macro" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="shortcut_ipm_mixer"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_ipm_short"
+        android:shortcutLongLabel="@string/shortcut_ipm_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.croptriage"
+            android:targetClass="com.northfield.croptriage.MainActivity">
+            <extra android:name="destination" android:value="ipm" />
+        </intent>
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,21 @@
+CropTriage ist der Offline-erste Leitfaden für Gemüsekrankheiten, Obstbaumschädlinge und das biologische IPM-Spritzprotokoll für echte Gärtner.
+
+Schluss mit dem Rätselraten, ob gelbe Blätter Stickstoffmangel, Magnesiumsperre oder Krautfäule bedeuten – und sprühen Sie nie unnötige Fungizide bei physiologischer Blütenendfäule.
+
+WICHTIGE KOSTENLOSE FUNKTIONEN (100% OFFLINE, KEINE WERBUNG, KEIN ANMELDEZWANG):
+- Symptom-Triagebaum für über 42 essbare Gemüsesorten, Beeren, Kräuter und Obstbäume
+- Interaktiver Blattzonen-Symptomatlas: Trennung mobiler (N, P, K, Mg) von immobilen (Ca, Fe, B) Nährstoffmängeln sowie Pilz- und Schädlingischen
+- Verwechslungsschutz-Warnungen gegen Fehlbehandlungen
+- Bio-IPM-Tankmischungs-Rechner: Genaue US- & metrische Raten für 12 OMRI-gelistete Mittel
+- Vorernte-Wartezeiten (PHI), Erntefrei-Widget und Bienen-Schutzwarnungen
+- Makro-Taschenlampe (1x-4x Lupe + Blitzlicht) für Blattunterseiten
+- Gartenbeet-Protokoll mit CSV- und Text-Export
+
+CROPTRIAGE PRO FUNKTIONEN:
+- Gemini 2.5 Flash KI-Foto-Triage für Läsionen mit OMRI-Spritzplänen
+- Druckbares Marktgarten-IPM-Konformitäts-PDF
+- Unbegrenzte Beete und mehrjährige Erregeranalysen
+- Optionaler Google-Cloud-Sync
+
+DATENSCHUTZ AN ERSTER STELLE:
+Keine Werbung, keine Tracker, kein Zwangskonto. Kernfunktionen arbeiten überall – selbst in entlegenen Gewächshäusern ohne Netzempfang.

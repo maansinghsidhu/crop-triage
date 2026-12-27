@@ -1,0 +1,1 @@
+Initial release v1.0.0 with Hindi localization: Offline Symptom Triage Decision Tree, Interactive Leaf-Zone Nutrient Matrix, OMRI Organic IPM Tank-Mix Calculator with PHI countdowns, CameraX Macro Torch, and Gemini 2.5 Flash Lesion Analyzer.

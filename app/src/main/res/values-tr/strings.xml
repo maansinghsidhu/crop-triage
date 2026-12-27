@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">Bahçe Zararlıları, Besin &amp; IPM Defteri</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">Yaprak Triage</string>
+    <string name="shortcut_triage_long">Semptom Triage Ağacını Aç</string>
+    <string name="shortcut_macro_short">Makro Feneri</string>
+    <string name="shortcut_macro_long">Yaprak Altını İncele</string>
+    <string name="shortcut_ipm_short">IPM Karıştırıcı</string>
+    <string name="shortcut_ipm_long">Organik İlaç &amp; Hasat Bekleme Süresi</string>
+    <string name="widget_title">Hasada Uygun Bekleme Süresi</string>
+    <string name="widget_description">Hasat öncesi bekleme süresini ve akşam ilaçlama penceresini takip edin</string>
+    <string name="widget_clear_now">Şimdi hasat edilebilir</string>
+    <string name="widget_wait_days">Güvenli hasada %1$d g. kaldı</string>
+    <string name="widget_no_logs">Aktif bekleme süresi yok</string>
+    <string name="widget_dusk_window">En iyi uygulama: Akşamüstü (18:00 sonrası)</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">Triage Ağacı</string>
+    <string name="nav_ipm">IPM &amp; Bekleme</string>
+    <string name="nav_macro">Makro &amp; YZ</string>
+    <string name="nav_beds">Yatak Günlüğü</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="tier_free">Ücretsiz</string>
+    <string name="tier_pro">Pro</string>
+    <string name="cd_open_macro">Makro Fener Retikülünü Aç</string>
+    <string name="cd_open_beds">Bahçe Yatağı Günlüğünü Aç</string>
+    <string name="cd_open_settings">Ayarları ve Senkronizasyonu Aç</string>
+    <string name="cd_navigate_back">Geri git</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">Semptom Triage Ağacı</string>
+    <string name="triage_header_subtitle">Mobil vs. hareketsiz besin kilitlenmelerini mantar ve zararlılardan çevrimdışı ayırın</string>
+    <string name="triage_step_crop">1. Ürün Seçin (42 Yenilebilir Tür)</string>
+    <string name="triage_crop_search_hint">Domates, elma, kara lahana, kabak filtrele...</string>
+    <string name="triage_step_atlas">2. Yaprak Bölgesi &amp; Semptom Desenine Dokunun</string>
+    <string name="triage_zone_new">Yeni / Üst Kanopi</string>
+    <string name="triage_zone_old">Eski / Alt Kanopi</string>
+    <string name="triage_zone_underside">Gövde, Meyve &amp; Alt Yüzey</string>
+    <string name="triage_zone_new_hint">Hareketsiz besinler (Ca, Fe, B) ve uç gerilemesi</string>
+    <string name="triage_zone_old_hint">Mobil besinler (N, P, K, Mg) ve toprak sıçrama yanıklığı</string>
+    <string name="triage_zone_underside_hint">Mantar sporları, külleme, akarlar ve meyve çürüklüğü</string>
+    <string name="triage_pattern_label">Gözlemlenen Semptom Deseni</string>
+    <string name="triage_field_check_label">3. Saha İpuçlarını Onaylama</string>
+    <string name="triage_clue_wet_soil">Çamurlu toprak veya yoğun yağmur</string>
+    <string name="triage_clue_alkaline_soil">Yüksek pH / sert su (&gt;7.2)</string>
+    <string name="triage_clue_underside_mites">Yaprak altında benekler veya ağlar</string>
+    <string name="triage_clue_heat_drought">Hava dalgası / düzensiz sulama</string>
+
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">Üniform Sararma</string>
+    <string name="pattern_interveinal_chlorosis">Damar Arası Kloroz</string>
+    <string name="pattern_purple_veins">Morumsu Yapraklar</string>
+    <string name="pattern_scorched_margins">Yanık Yaprak Kenarları</string>
+    <string name="pattern_blossom_rot">Çiçek Ucu / Meyve Çürüklüğü</string>
+    <string name="pattern_concentric_rings">Konsantrik Hedef Halkalar</string>
+    <string name="pattern_powdery_white">Beyaz Unlu Toz</string>
+    <string name="pattern_underside_stipple">Noktalanma ve Yapışkan Ballı Özsu</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">Birincil Eşleşme</string>
+    <string name="diagnosis_confidence_label">Güven Oranı: %1$d%%</string>
+    <string name="diagnosis_category_mobile">Mobil Besin Kilitlenmesi</string>
+    <string name="diagnosis_category_immobile">Hareketsiz Besin Kilitlenmesi</string>
+    <string name="diagnosis_category_fungal">Mantar / Oomit Patojeni</string>
+    <string name="diagnosis_category_pest">Özsu Emici Zararlı</string>
+    <string name="diagnosis_lookalike_title">Benzer Hastalık Koruması</string>
+    <string name="diagnosis_action_title">Organik Saha Eylemi</string>
+    <string name="diagnosis_runner_up">Alternatif Teşhis: %1$s</string>
+    <string name="btn_open_ipm_mixer">Organik IPM İlacı Karıştır</string>
+    <string name="btn_log_to_bed">Bahçe Yatağına Kaydet</string>
+    <string name="btn_ai_photo_triage">YZ Fotoğraf Triage</string>
+    <string name="btn_reset_triage">Ağacı Sıfırla</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">Organik IPM Karıştırıcı &amp; Bekleme</string>
+    <string name="ipm_subtitle">OMRI listeli seyreltme oranları, polen zamanlaması ve hasat güvenliği</string>
+    <string name="ipm_select_input">OMRI Girdisi</string>
+    <string name="ipm_tank_volume_gal">Depo Boyutu (Galon)</string>
+    <string name="ipm_tank_volume_l">Depo Boyutu (Litre)</string>
+    <string name="ipm_rate_preset">Şiddet Oranı</string>
+    <string name="ipm_rate_preventive">Önleyici</string>
+    <string name="ipm_rate_active">Aktif Salgın</string>
+    <string name="ipm_dose_result">Tam Depo Dozu</string>
+    <string name="ipm_phi_days">Bekleme Süresi: %1$d gün</string>
+    <string name="ipm_phi_zero">Bekleme Süresi: 0 gün (Hemen Hasat)</string>
+    <string name="ipm_safe_harvest_date">Güvenli Hasat Tarihi: %1$s</string>
+    <string name="ipm_pollinator_warning">Arı Uyarısı: Arılar kovana döndükten sonra akşamüstü (19:00+) uygulayın.</string>
+    <string name="ipm_pollinator_safe">Polen Penceresi: Akşam veya düşük sürüklenmeli yaprak uygulaması için güvenli.</string>
+    <string name="ipm_surfactant_note">Karışım Sıralaması &amp; Yüzey Aktif Madde</string>
+    <string name="ipm_spray_hour_label">Planlanan İlaçlama Saati (24s)</string>
+    <string name="btn_save_ipm_log">Uygulamayı Kaydet &amp; Süreyi Başlat</string>
+    <string name="msg_phi_saved">Uygulama kaydedildi ve bekleme süresi sayacı aktif</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">Makro Feneri &amp; YZ Triage</string>
+    <string name="macro_subtitle">Yaprak altı zararlı denetimi + Gemini 2.5 Flash lezyon kontrolü</string>
+    <string name="macro_grant_camera">Kamera Retikülünü Etkinleştir</string>
+    <string name="macro_permission_body">Kamera erişimi; yaprak altındaki akarları ve sporları incelemek için 1x-4x makro büyüteç ve el fenerini açar. Ayrıca yaprak fotoğrafı yükleyebilir veya çevrimdışı demo triage çalıştırabilirsiniz.</string>
+    <string name="macro_torch_on">Fener Açık</string>
+    <string name="macro_torch_off">Fener Kapalı</string>
+    <string name="macro_zoom_label">Makro Büyüteç: %1$.1fx</string>
+    <string name="macro_capture_analyze">Yaprağı Yakala &amp; Analiz Et</string>
+    <string name="macro_pick_photo">Yaprak Fotoğrafı Seç</string>
+    <string name="macro_sample_blight">Örnek Yanıklık Fotoğrafı (Demo)</string>
+    <string name="macro_analyzing">Gemini 2.5 Flash patoloji triage çalıştırılıyor...</string>
+    <string name="macro_ai_pro_locked">Gemini 2.5 Flash çok modlu fotoğraf triage CropTriage Pro sürümündedir.</string>
+    <string name="macro_unlock_pro">Pro Fotoğraf Triage Kilidini Aç</string>
+    <string name="macro_offline_fallback_badge">Çevrimdışı Deterministik Triage Önizlemesi</string>
+    <string name="macro_live_ai_badge">Gemini 2.5 Flash Canlı Triage</string>
+    <string name="macro_ai_notes_hint">İsteğe bağlı ürün veya semptom notu (örn. alt domates yaprakları)</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">Bahçe Yatağı &amp; Bekleme Defteri</string>
+    <string name="beds_empty_title">Henüz kayıtlı tedavi yok</string>
+    <string name="beds_empty_body">Hasat öncesi bekleme sürelerini ve mevsimsel yatak sağlığını takip etmek için semptom triage yapın veya organik ilaç karıştırın.</string>
+    <string name="beds_add_bed">Bahçe Yatağı Ekle</string>
+    <string name="beds_pro_limit_msg">Ücretsiz sürüm 1 aktif yatak içerir. Sınırsız meyve bahçesi blokları ve çoklu yatak analitiği için Pro sürümüne geçin.</string>
+    <string name="beds_new_name_hint">Yatak veya blok adı (örn. Yüksek Yatak B - Domates)</string>
+    <string name="beds_crop_hint">Ana ürün (örn. Roma Domatesi)</string>
+    <string name="beds_export_csv">CSV Dışa Aktar</string>
+    <string name="beds_export_text">Düz Metin Paylaş</string>
+    <string name="beds_export_pdf">Uyumluluk PDF\'i (Pro)</string>
+    <string name="beds_analytics_title">Mevsimsel Patojen Baskısı (Pro)</string>
+    <string name="analytics_mobile">Mobil: %1$d</string>
+    <string name="analytics_immobile">Hareketsiz: %1$d</string>
+    <string name="analytics_fungal">Mantar: %1$d</string>
+    <string name="analytics_pest">Zararlı: %1$d</string>
+    <string name="beds_delete_confirm_title">Tedavi kaydı silinsin mi?</string>
+    <string name="beds_delete_confirm_body">Bu işlem %1$s öğesini bahçe günlüğünüzden kalıcı olarak siler.</string>
+    <string name="btn_confirm">Onayla</string>
+    <string name="btn_cancel">İptal</string>
+    <string name="btn_delete">Sil</string>
+    <string name="btn_save">Kaydet</string>
+    <string name="btn_close">Kapat</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">Saha Ayarları &amp; Senkronizasyon</string>
+    <string name="settings_units_label">Ölçü Birimleri</string>
+    <string name="settings_units_us">US Ölçüleri (gal / fl oz / tsp)</string>
+    <string name="settings_units_metric">Metrik (L / mL)</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_sub">Temayı duvar kağıdıyla uyumlu yap (kapalıysa Herbarium paleti korunur)</string>
+    <string name="settings_notifications_test">Test Bekleme Bildirimi Gönder</string>
+    <string name="settings_cloud_title">Çoklu Cihaz Bulut Senkronizasyonu (Pro)</string>
+    <string name="settings_cloud_signed_out" formatted="false">Oturum açılmadı. Temel triage ve kayıtlar %100 çevrimdışı kalır.</string>
+    <string name="settings_cloud_signed_in">%1$s olarak oturum açıldı</string>
+    <string name="settings_btn_google_signin">Google ile Oturum Aç</string>
+    <string name="settings_btn_sync_now">Yatakları ve Kayıtları Şimdi Eşitle</string>
+    <string name="settings_btn_sign_out">Oturumu Kapat</string>
+    <string name="settings_import_json">JSON Yedeği İçe Aktar</string>
+    <string name="settings_export_json">JSON Yedeği Dışa Aktar</string>
+    <string name="settings_pro_preview_title">Pro Önizlemesi (Çevrimdışı QA)</string>
+    <string name="settings_pro_preview_sub">Pro YZ triage, PDF kayıt ve çoklu yatak analizini geçici olarak önizleyin</string>
+    <string name="settings_privacy_link">Gizlilik Politikası</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro</string>
+    <string name="paywall_subtitle">Ticari düzeyde organik tarım bilimi ve meyve bahçesi uyumluluğu</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash çok modlu yaprak, gövde ve meyve lezyon analizörü</string>
+    <string name="paywall_feature_pdf">Yazdırılabilir Ev ve Pazar Bahçesi IPM Uyumluluk PDF\'i</string>
+    <string name="paywall_feature_beds">Sınırsız bahçe yatakları, meyve bahçesi blokları ve çok yıllı patojen analizleri</string>
+    <string name="paywall_feature_sync">Şifreli Google Giriş yedeği ve çoklu cihaz Cloud Firestore senkronizasyonu</string>
+    <string name="paywall_plan_yearly">Yıllık Plan</string>
+    <string name="paywall_plan_yearly_price">24.99 $ / yıl</string>
+    <string name="paywall_plan_yearly_badge">En İyi Değer</string>
+    <string name="paywall_plan_monthly">Aylık Plan</string>
+    <string name="paywall_plan_monthly_price">3.99 $ / ay</string>
+    <string name="paywall_plan_lifetime">Ömür Boyu Kilit Açma</string>
+    <string name="paywall_plan_lifetime_price">49.99 $ tek seferlik</string>
+    <string name="paywall_btn_subscribe">Google Play ile Devam Et</string>
+    <string name="paywall_btn_restore">Satın Alımları Geri Yükle</string>
+    <string name="paywall_pending_notice">Bekleyen satın alım algılandı. Ödeme onaylandığında erişim otomatik olarak açılır.</string>
+    <string name="paywall_billing_offline">Google Play Faturalandırma sertifikalı cihazlarda hazırdır. Çevrimdışı QA için Ayarlar\'daki Pro Önizleme\'yi kullanın.</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">Hasada Uygun Bekleme Süresi Uyarıları</string>
+    <string name="notif_channel_phi_desc">Ürünler organik bekleme sürelerini tamamladığında geri sayım hatırlatıcıları</string>
+    <string name="notif_phi_title">Hasat İzin Güncellemesi</string>
+    <string name="notif_phi_body">%2$s içindeki %1$s, %3$d günlük bekleme süresini %4$s tarihinde tamamlıyor.</string>
+</resources>

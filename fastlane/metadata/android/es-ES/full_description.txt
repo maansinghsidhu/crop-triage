@@ -1,0 +1,21 @@
+CropTriage es la guía de enfermedades foliares, identificador de plagas frutales y registro de pulverización orgánica MIP para agricultores y horticultores reales.
+
+Deja de adivinar si las hojas amarillas significan deficiencia de Nitrógeno, bloqueo de Magnesio o tizón temprano, y nunca apliques fungicidas innecesarios ante la podrición apical fisiológica.
+
+CARACTERÍSTICAS GRATUITAS CLAVE (100% SIN CONEXIÓN, SIN ANUNCIOS, SIN INICIO DE SESIÓN OBLIGATORIO):
+- Árbol de decisión de síntomas para más de 42 hortalizas, bayas, hierbas y frutales comestibles.
+- Atlas interactivo de síntomas por zona foliar: separa deficiencias de nutrientes móviles (N, P, K, Mg) de inmóviles (Ca, Fe, B) y lesiones por hongos o plagas.
+- Avisos de protección contra confusiones para evitar tratar bloqueos nutricionales como tizones.
+- Calculadora de mezcla MIP orgánica: tasas exactas en sistema EE. UU. (gal / fl oz / cda / cdta) y Métrico (L / mL) para 12 insumos OMRI.
+- Fechas de cosecha segura por Intervalo de Seguridad (PHI), widget de pantalla de inicio y alertas de seguridad para polinizadores al atardecer.
+- Retícula y linterna macro con CameraX (lupa de 1x-4x) para verificar ácaros y esporas en el envés de las hojas.
+- Registro de tratamientos de bancales con exportación limpia a CSV y texto plano.
+
+CARACTERÍSTICAS DE CROPTRIAGE PRO:
+- Triage fotográfico multimodal con Gemini 2.5 Flash para distinguir tizón temprano/tardío, oídio y pudrición apical con planes de pulverización OMRI.
+- PDF imprimible de cumplimiento MIP para huertos comerciales y familiares.
+- Bancales y bloques de huerto ilimitados con análisis plurianuales de presión de patógenos.
+- Copia de seguridad opcional con Google e sincronización multudispositivo en Cloud Firestore.
+
+PRIVACIDAD PRIMERO:
+Sin anuncios, sin SDKs de rastreo, sin muros de cuentas obligatorios. El triage agronómico principal y el seguimiento de seguridad funcionan en cualquier lugar, incluso en invernaderos remotos u huertos sin señal celular.

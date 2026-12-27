@@ -1,0 +1,1 @@
+Versione iniziale v1.0.0: Albero di triage sintomi offline per 42 colture, matrice interattiva zone fogliari, calcolatore IPM OMRI con carenze, torcia macro CameraX, widget e analizzatore Pro Gemini 2.5 Flash.
