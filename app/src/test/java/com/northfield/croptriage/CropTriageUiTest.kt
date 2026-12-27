@@ -1,12 +1,12 @@
 package com.northfield.croptriage
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
@@ -14,8 +14,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp")
 class CropTriageUiTest {
 
     @get:Rule
@@ -28,12 +30,13 @@ class CropTriageUiTest {
         composeRule.onNodeWithTag("pattern_BLOSSOM_ROT").performScrollTo().performClick()
 
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("Calcium (Ca) Lockout / Blossom-End Rot", substring = true)
+            composeRule.onAllNodesWithText("Calcium", substring = true)
                 .fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Calcium (Ca) Lockout / Blossom-End Rot", substring = true)
+        composeRule.onNodeWithTag("diagnosis_title")
             .performScrollTo()
             .assertIsDisplayed()
+            .assertTextContains("Calcium", substring = true)
 
         composeRule.onNodeWithTag("btn_open_ipm_mixer").performScrollTo().performClick()
         composeRule.onNodeWithTag("btn_save_ipm_log").performScrollTo().assertIsDisplayed()

@@ -329,7 +329,11 @@ private fun DiagnosisHeaderRow(confidence: Int, name: String) {
             color = MaterialTheme.colorScheme.secondary,
         )
     }
-    Text(text = name, style = MaterialTheme.typography.headlineSmall)
+    Text(
+        text = name,
+        style = MaterialTheme.typography.headlineSmall,
+        modifier = Modifier.testTag("diagnosis_title"),
+    )
 }
 
 @Composable

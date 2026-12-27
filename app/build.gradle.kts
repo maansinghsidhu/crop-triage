@@ -157,6 +157,13 @@ tasks.withType<Test>().configureEach {
         "robolectric.dependency.repo.url",
         "https://maven-central.storage-download.googleapis.com/maven2",
     )
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showExceptions = true
+        showCauses = true
+        showStackTraces = true
+    }
 }
 
 tasks.configureEach {
