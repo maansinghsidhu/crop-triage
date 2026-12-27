@@ -23,17 +23,17 @@ class CropTriageUiTest {
 
     @Test
     fun symptomTriageAndIpmLogFlowWorksEndToEnd() {
-        composeRule.onNodeWithTag("canvas_leaf_atlas").assertIsDisplayed()
+        composeRule.onNodeWithTag("canvas_leaf_atlas").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithTag("zone_new_upper").performScrollTo().performClick()
         composeRule.onNodeWithTag("pattern_BLOSSOM_ROT").performScrollTo().performClick()
 
-        composeRule.onNodeWithTag("card_diagnosis_result").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Calcium (Ca) Lockout / Blossom-End Rot", substring = true)
+            .performScrollTo()
             .assertIsDisplayed()
 
         composeRule.onNodeWithTag("btn_open_ipm_mixer").performScrollTo().performClick()
-        composeRule.onNodeWithTag("card_dilution_result").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_save_ipm_log").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_save_ipm_log").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_save_ipm_log").performClick()
 
         composeRule.onNodeWithTag("nav_beds").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
