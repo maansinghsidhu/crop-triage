@@ -366,11 +366,8 @@ class CropTriageViewModel @JvmOverloads constructor(
                     delegate.syncBackup(current)
                         .onSuccess { msg ->
                             val nextStatus = current.cloudStatus.copy(lastSyncSummary = msg)
-                            localFlow.value =
-                                localFlow.value.copy(
-                                    cloudStatus = nextStatus,
-                                    snackbarMessage = msg,
-                                )
+                            val updated = localFlow.value.copy(cloudStatus = nextStatus, snackbarMessage = msg)
+                            localFlow.value = updated
                         }
                         .onFailure { localFlow.value = localFlow.value.copy(snackbarMessage = it.message) }
                 }
