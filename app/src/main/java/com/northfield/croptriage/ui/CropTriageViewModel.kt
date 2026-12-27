@@ -23,7 +23,6 @@ import com.northfield.croptriage.domain.model.DilutionCalculation
 import com.northfield.croptriage.domain.model.FieldClue
 import com.northfield.croptriage.domain.model.SymptomPattern
 import com.northfield.croptriage.domain.model.TriageEvaluation
-import com.northfield.croptriage.platform.HarvestSafeWidget
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -136,7 +135,6 @@ class CropTriageViewModel @JvmOverloads constructor(
     private val dao = app.database.dao()
     private val prefsRepo = app.preferencesRepository
     private val billingManager = app.billingManager
-    private val aiService = app.aiService
     private val cloudRepo = app.cloudSyncRepository
     private val delegate = TriageExportAndCloudDelegate(app, dao, prefsRepo, cloudRepo)
     private val localFlow = MutableStateFlow(TriageUiState())
@@ -169,6 +167,14 @@ class CropTriageViewModel @JvmOverloads constructor(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), localFlow.value)
 
+    private val dispatcher = TriageActionDispatcher(
+        app = app,
+        scope = viewModelScope,
+        localFlow = localFlow,
+        currentState = { uiState.value },
+        delegate = delegate,
+    )
+
     init {
         viewModelScope.launch(Dispatchers.IO) {
             if (dao.getBedsOnce().isEmpty()) {
@@ -190,40 +196,7 @@ class CropTriageViewModel @JvmOverloads constructor(
         if (autoConnectBilling) billingManager.startConnectionAndSync()
     }
 
-    fun dispatch(action: TriageAction) {
-        when (action) {
-            is TriageAction.Navigate,
-            is TriageAction.FilterCrops,
-            is TriageAction.SelectCrop,
-            is TriageAction.SelectZone,
-            is TriageAction.SelectPattern,
-            is TriageAction.ToggleClue,
-            TriageAction.ResetTree,
-            TriageAction.OpenIpmForDiagnosis,
-            -> handleTriageNavigation(action)
-
-            is TriageAction.SelectInput,
-            is TriageAction.UpdateTankVolume,
-            is TriageAction.SetActiveRate,
-            is TriageAction.SetSprayHour,
-            TriageAction.LogTreatment,
-            is TriageAction.AddBed,
-            is TriageAction.SelectBed,
-            is TriageAction.DeleteTreatment,
-            -> handleIpmAndBeds(action)
-
-            is TriageAction.ToggleTorch,
-            is TriageAction.UpdateZoom,
-            is TriageAction.UpdateAiNotes,
-            is TriageAction.RunAiTriage,
-            TriageAction.GenerateCompliancePdf,
-            TriageAction.ClearPdfRef,
-            is TriageAction.ImportJson,
-            -> handleMacroAndExports(action)
-
-            else -> handleBillingAndPrefs(action)
-        }
-    }
+    fun dispatch(action: TriageAction) = dispatcher.dispatch(action)
 
     fun refreshBillingOnResume() = billingManager.refreshOnResume()
 
@@ -236,200 +209,9 @@ class CropTriageViewModel @JvmOverloads constructor(
             uiState.value.bedSnapshots(),
             uiState.value.treatmentSnapshots(),
         )
-        ExportKind.BACKUP_JSON -> ExportSanitizer.encodeBackupJson(delegate.buildBackupPayload(uiState.value))
-    }
-
-    private fun handleTriageNavigation(action: TriageAction) {
-        when (action) {
-            is TriageAction.Navigate -> localFlow.value = localFlow.value.copy(destination = action.destination)
-            is TriageAction.FilterCrops -> localFlow.value = localFlow.value.copy(cropQuery = action.query)
-            is TriageAction.SelectCrop -> {
-                viewModelScope.launch { prefsRepo.setSelectedCropId(action.cropId) }
-                recomputeTriage(cropId = action.cropId)
-            }
-            is TriageAction.SelectZone -> recomputeTriage(zone = action.zone)
-            is TriageAction.SelectPattern -> recomputeTriage(pattern = action.pattern)
-            is TriageAction.ToggleClue -> {
-                val cur = localFlow.value.selectedClues
-                recomputeTriage(clues = if (action.clue in cur) cur - action.clue else cur + action.clue)
-            }
-            TriageAction.ResetTree -> recomputeTriage(
-                zone = CanopyZone.OLD_LOWER,
-                pattern = SymptomPattern.INTERVEINAL_CHLOROSIS,
-                clues = emptySet(),
-            )
-            TriageAction.OpenIpmForDiagnosis -> {
-                val rec = localFlow.value.evaluation.primary.condition.recommendedInputId
-                localFlow.value = localFlow.value.copy(
-                    selectedInputId = rec,
-                    destination = TriageDestination.IPM_MIXER,
-                )
-            }
-            else -> Unit
+        ExportKind.BACKUP_JSON -> {
+            val payload = delegate.buildBackupPayload(uiState.value)
+            ExportSanitizer.encodeBackupJson(payload)
         }
-    }
-
-    private fun handleIpmAndBeds(action: TriageAction) {
-        when (action) {
-            is TriageAction.SelectInput -> localFlow.value = localFlow.value.copy(selectedInputId = action.inputId)
-            is TriageAction.UpdateTankVolume -> localFlow.value = localFlow.value.copy(tankVolumeText = action.raw)
-            is TriageAction.SetActiveRate -> localFlow.value = localFlow.value.copy(isActiveRate = action.active)
-            is TriageAction.SetSprayHour -> {
-                val hour = action.hour.coerceIn(0, 23)
-                localFlow.value = localFlow.value.copy(plannedSprayHour = hour)
-            }
-            TriageAction.LogTreatment -> viewModelScope.launch(Dispatchers.IO) {
-                val (diags, msg) = delegate.logTreatment(uiState.value)
-                localFlow.value = localFlow.value.copy(diagnoses = diags, snackbarMessage = msg)
-            }
-            is TriageAction.AddBed -> {
-                val current = uiState.value
-                if (!current.preferences.isProEffective && current.beds.size >= 1) {
-                    localFlow.value = localFlow.value.copy(showPaywall = true)
-                } else {
-                    viewModelScope.launch(Dispatchers.IO) {
-                        val msg = delegate.addBed(current, action.name, action.cropName)
-                        localFlow.value = localFlow.value.copy(snackbarMessage = msg)
-                    }
-                }
-            }
-            is TriageAction.SelectBed -> viewModelScope.launch { prefsRepo.setActiveBedId(action.bedId) }
-            is TriageAction.DeleteTreatment -> viewModelScope.launch(Dispatchers.IO) {
-                dao.deleteTreatment(action.logId)
-                HarvestSafeWidget.refreshAll(app)
-                localFlow.value = localFlow.value.copy(snackbarMessage = "Treatment removed")
-            }
-            else -> Unit
-        }
-    }
-
-    private fun handleMacroAndExports(action: TriageAction) {
-        when (action) {
-            TriageAction.ToggleTorch -> {
-                val nextTorch = !localFlow.value.macroTorchOn
-                localFlow.value = localFlow.value.copy(macroTorchOn = nextTorch)
-            }
-            is TriageAction.UpdateZoom -> {
-                val nextZoom = action.zoom.coerceIn(1f, 4f)
-                localFlow.value = localFlow.value.copy(macroZoomRatio = nextZoom)
-            }
-            is TriageAction.UpdateAiNotes -> localFlow.value = localFlow.value.copy(aiNotes = action.notes)
-            is TriageAction.RunAiTriage -> runAiPhotoTriage(action.bitmap, action.overrideNotes)
-            TriageAction.GenerateCompliancePdf -> viewModelScope.launch {
-                val current = uiState.value
-                if (!current.preferences.isProEffective) {
-                    localFlow.value = localFlow.value.copy(showPaywall = true)
-                } else {
-                    delegate.generatePdf(current)
-                        .onSuccess {
-                            localFlow.value = localFlow.value.copy(
-                                exportedPdfFile = it,
-                                snackbarMessage = "Compliance PDF ready: ${it.name}",
-                            )
-                        }
-                        .onFailure { localFlow.value = localFlow.value.copy(snackbarMessage = it.message) }
-                }
-            }
-            TriageAction.ClearPdfRef -> localFlow.value = localFlow.value.copy(exportedPdfFile = null)
-            is TriageAction.ImportJson -> viewModelScope.launch {
-                delegate.importJson(action.rawJson)
-                    .onSuccess { localFlow.value = localFlow.value.copy(snackbarMessage = it) }
-                    .onFailure { localFlow.value = localFlow.value.copy(snackbarMessage = it.message) }
-            }
-            else -> Unit
-        }
-    }
-
-    private fun handleBillingAndPrefs(action: TriageAction) {
-        when (action) {
-            is TriageAction.SetMetricUnits -> viewModelScope.launch { prefsRepo.setMetricUnits(action.enabled) }
-            is TriageAction.SetDynamicColor -> viewModelScope.launch { prefsRepo.setDynamicColor(action.enabled) }
-            is TriageAction.SetProPreview -> viewModelScope.launch { prefsRepo.setProPreviewEnabled(action.enabled) }
-            is TriageAction.ShowPaywall -> localFlow.value = localFlow.value.copy(showPaywall = action.visible)
-            is TriageAction.PurchasePro -> billingManager.launchPurchase(action.activity, action.productId)
-            TriageAction.RestorePurchases -> billingManager.restorePurchases()
-            is TriageAction.SignInGoogle -> viewModelScope.launch {
-                delegate.signIn(action.activity)
-                    .onSuccess {
-                        localFlow.value = localFlow.value.copy(
-                            cloudStatus = it,
-                            snackbarMessage = "Signed in as ${it.email}",
-                        )
-                    }
-                    .onFailure { localFlow.value = localFlow.value.copy(snackbarMessage = it.message) }
-            }
-            TriageAction.SignOut -> viewModelScope.launch {
-                localFlow.value = localFlow.value.copy(
-                    cloudStatus = delegate.signOut(),
-                    snackbarMessage = "Signed out of cloud sync",
-                )
-            }
-            TriageAction.SyncCloud -> {
-                val current = uiState.value
-                if (!current.preferences.isProEffective) {
-                    localFlow.value = localFlow.value.copy(showPaywall = true)
-                } else {
-                    launchCloudSync(viewModelScope, delegate, localFlow, current)
-                }
-            }
-            TriageAction.TestPhiAlert -> {
-                val message = delegate.postTestPhiAlert(uiState.value)
-                localFlow.value = localFlow.value.copy(snackbarMessage = message)
-            }
-            TriageAction.DismissSnackbar -> localFlow.value = localFlow.value.copy(snackbarMessage = null)
-            else -> Unit
-        }
-    }
-
-    private fun recomputeTriage(
-        cropId: String = localFlow.value.selectedCropId,
-        zone: CanopyZone = localFlow.value.selectedZone,
-        pattern: SymptomPattern = localFlow.value.selectedPattern,
-        clues: Set<FieldClue> = localFlow.value.selectedClues,
-    ) {
-        val eval = SymptomTriageEngine.evaluate(cropId, zone, pattern, clues)
-        localFlow.value = localFlow.value.copy(
-            selectedCropId = cropId,
-            selectedZone = zone,
-            selectedPattern = pattern,
-            selectedClues = clues,
-            evaluation = eval,
-            selectedInputId = eval.primary.condition.recommendedInputId,
-        )
-    }
-
-    private fun runAiPhotoTriage(bitmap: Bitmap?, overrideNotes: String?) {
-        val current = uiState.value
-        if (!current.preferences.isProEffective) {
-            localFlow.value = localFlow.value.copy(showPaywall = true)
-            return
-        }
-        val noteToUse = overrideNotes ?: current.aiNotes
-        localFlow.value = localFlow.value.copy(aiAnalyzing = true, aiNotes = noteToUse)
-        viewModelScope.launch {
-            val report = aiService.analyzeLeafLesion(current.evaluation.crop.name, noteToUse, bitmap)
-            localFlow.value = localFlow.value.copy(aiAnalyzing = false, aiReport = report)
-        }
-    }
-}
-
-private fun launchCloudSync(
-    scope: kotlinx.coroutines.CoroutineScope,
-    delegate: TriageExportAndCloudDelegate,
-    localFlow: MutableStateFlow<TriageUiState>,
-    current: TriageUiState,
-) {
-    scope.launch {
-        delegate.syncBackup(current)
-            .onSuccess { msg ->
-                val nextStatus = current.cloudStatus.copy(lastSyncSummary = msg)
-                localFlow.value = localFlow.value.copy(
-                    cloudStatus = nextStatus,
-                    snackbarMessage = msg,
-                )
-            }
-            .onFailure { err ->
-                localFlow.value = localFlow.value.copy(snackbarMessage = err.message)
-            }
     }
 }

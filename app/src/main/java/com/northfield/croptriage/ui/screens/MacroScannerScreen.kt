@@ -280,7 +280,11 @@ private fun CameraPermissionPlaceholder(onRequestCamera: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(imageVector = Icons.Rounded.CameraAlt, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+        Icon(
+            imageVector = Icons.Rounded.CameraAlt,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+        )
         Text(
             text = stringResource(R.string.macro_permission_body),
             style = MaterialTheme.typography.bodySmall,
@@ -320,7 +324,8 @@ private fun MacroTorchZoomControls(
                 contentDescription = null,
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text(if (torchOn) stringResource(R.string.macro_torch_on) else stringResource(R.string.macro_torch_off))
+            val torchLabel = if (torchOn) R.string.macro_torch_on else R.string.macro_torch_off
+            Text(stringResource(torchLabel))
         }
         Text(text = String.format(Locale.US, "%.1fx", zoomRatio), style = MaterialTheme.typography.labelLarge)
     }
@@ -350,9 +355,15 @@ private fun CameraXMacroViewport(
             {
                 runCatching {
                     val provider = future.get()
-                    val preview = Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }
+                    val preview = Preview.Builder().build().also { p ->
+                        p.surfaceProvider = previewView.surfaceProvider
+                    }
                     provider.unbindAll()
-                    boundCamera = provider.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview)
+                    boundCamera = provider.bindToLifecycle(
+                        lifecycleOwner,
+                        CameraSelector.DEFAULT_BACK_CAMERA,
+                        preview,
+                    )
                 }
             },
             executor,
