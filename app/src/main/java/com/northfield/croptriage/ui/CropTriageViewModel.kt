@@ -358,18 +358,12 @@ class CropTriageViewModel @JvmOverloads constructor(
                     snackbarMessage = "Signed out of cloud sync",
                 )
             }
-            TriageAction.SyncCloud -> viewModelScope.launch {
+            TriageAction.SyncCloud -> {
                 val current = uiState.value
                 if (!current.preferences.isProEffective) {
                     localFlow.value = localFlow.value.copy(showPaywall = true)
                 } else {
-                    delegate.syncBackup(current)
-                        .onSuccess { msg ->
-                            val nextStatus = current.cloudStatus.copy(lastSyncSummary = msg)
-                            val updated = localFlow.value.copy(cloudStatus = nextStatus, snackbarMessage = msg)
-                            localFlow.value = updated
-                        }
-                        .onFailure { localFlow.value = localFlow.value.copy(snackbarMessage = it.message) }
+                    launchCloudSync(viewModelScope, delegate, localFlow, current)
                 }
             }
             TriageAction.TestPhiAlert ->
@@ -408,5 +402,26 @@ class CropTriageViewModel @JvmOverloads constructor(
             val report = aiService.analyzeLeafLesion(current.evaluation.crop.name, noteToUse, bitmap)
             localFlow.value = localFlow.value.copy(aiAnalyzing = false, aiReport = report)
         }
+    }
+}
+
+private fun launchCloudSync(
+    scope: kotlinx.coroutines.CoroutineScope,
+    delegate: TriageExportAndCloudDelegate,
+    localFlow: MutableStateFlow<TriageUiState>,
+    current: TriageUiState,
+) {
+    scope.launch {
+        delegate.syncBackup(current)
+            .onSuccess { msg ->
+                val nextStatus = current.cloudStatus.copy(lastSyncSummary = msg)
+                localFlow.value = localFlow.value.copy(
+                    cloudStatus = nextStatus,
+                    snackbarMessage = msg,
+                )
+            }
+            .onFailure { err ->
+                localFlow.value = localFlow.value.copy(snackbarMessage = err.message)
+            }
     }
 }
