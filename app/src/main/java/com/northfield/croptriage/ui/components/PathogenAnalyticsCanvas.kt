@@ -40,11 +40,12 @@ fun PathogenAnalyticsCard(
     val errorColor = MaterialTheme.colorScheme.error
 
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .padding(14.dp),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .padding(14.dp),
     ) {
         Text(
             text = stringResource(R.string.beds_analytics_title),
@@ -53,16 +54,18 @@ fun PathogenAnalyticsCard(
         )
         Spacer(modifier = Modifier.height(10.dp))
         Canvas(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(22.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(22.dp),
         ) {
-            val segments = listOf(
-                mobileCount to primary,
-                immobileCount to tertiary,
-                fungalCount to secondary,
-                pestCount to errorColor,
-            )
+            val segments =
+                listOf(
+                    mobileCount to primary,
+                    immobileCount to tertiary,
+                    fungalCount to secondary,
+                    pestCount to errorColor,
+                )
             var currentX = 0f
             segments.forEach { (count, color) ->
                 if (count > 0) {

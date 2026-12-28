@@ -39,13 +39,14 @@ object PhiNotificationHelper {
     fun ensureChannel(context: Context) {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         if (manager.getNotificationChannel(CHANNEL_ID) != null) return
-        val channel = NotificationChannel(
-            CHANNEL_ID,
-            context.getString(R.string.notif_channel_phi_name),
-            NotificationManager.IMPORTANCE_DEFAULT,
-        ).apply {
-            description = context.getString(R.string.notif_channel_phi_desc)
-        }
+        val channel =
+            NotificationChannel(
+                CHANNEL_ID,
+                context.getString(R.string.notif_channel_phi_name),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply {
+                description = context.getString(R.string.notif_channel_phi_desc)
+            }
         manager.createNotificationChannel(channel)
     }
 
@@ -70,26 +71,29 @@ object PhiNotificationHelper {
         val safeDateStr = dateFormat.format(Date(safeHarvestMillis))
         val body = context.getString(R.string.notif_phi_body, cropName, bedName, phiDays, safeDateStr)
 
-        val intent = Intent(context, MainActivity::class.java).apply {
-            putExtra("destination", "beds")
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-        }
-        val pendingIntent = PendingIntent.getActivity(
-            context,
-            0,
-            intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
+        val intent =
+            Intent(context, MainActivity::class.java).apply {
+                putExtra("destination", "beds")
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            }
+        val pendingIntent =
+            PendingIntent.getActivity(
+                context,
+                0,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
 
-        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_menu_today)
-            .setContentTitle(context.getString(R.string.notif_phi_title))
-            .setContentText(body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-            .setContentIntent(pendingIntent)
-            .setAutoCancel(true)
-            .build()
+        val notification =
+            NotificationCompat.Builder(context, CHANNEL_ID)
+                .setSmallIcon(android.R.drawable.ic_menu_today)
+                .setContentTitle(context.getString(R.string.notif_phi_title))
+                .setContentText(body)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .setContentIntent(pendingIntent)
+                .setAutoCancel(true)
+                .build()
 
         runCatching {
             NotificationManagerCompat.from(context).notify(
@@ -100,19 +104,24 @@ object PhiNotificationHelper {
         return true
     }
 
-    fun scheduleHarvestClearanceReminder(context: Context, request: PhiReminderRequest) {
+    fun scheduleHarvestClearanceReminder(
+        context: Context,
+        request: PhiReminderRequest,
+    ) {
         if (request.phiDays <= 0) return
         val delayMillis = (request.safeHarvestMillis - System.currentTimeMillis()).coerceAtLeast(60_000L)
-        val input = workDataOf(
-            "cropName" to request.cropName,
-            "bedName" to request.bedName,
-            "phiDays" to request.phiDays,
-            "safeHarvestMillis" to request.safeHarvestMillis,
-        )
-        val workRequest = OneTimeWorkRequestBuilder<PhiClearanceWorker>()
-            .setInitialDelay(delayMillis, TimeUnit.MILLISECONDS)
-            .setInputData(input)
-            .build()
+        val input =
+            workDataOf(
+                "cropName" to request.cropName,
+                "bedName" to request.bedName,
+                "phiDays" to request.phiDays,
+                "safeHarvestMillis" to request.safeHarvestMillis,
+            )
+        val workRequest =
+            OneTimeWorkRequestBuilder<PhiClearanceWorker>()
+                .setInitialDelay(delayMillis, TimeUnit.MILLISECONDS)
+                .setInputData(input)
+                .build()
         runCatching {
             WorkManager.getInstance(context).enqueueUniqueWork(
                 "phi_clearance_${request.logId}",

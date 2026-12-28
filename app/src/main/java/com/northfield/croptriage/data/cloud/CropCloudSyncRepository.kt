@@ -25,9 +25,7 @@ data class CloudAuthStatus(
 )
 
 class CropCloudSyncRepository(private val context: Context) {
-
-    private fun firebaseReady(): Boolean =
-        runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
+    private fun firebaseReady(): Boolean = runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
 
     private fun getTenantAuth(): FirebaseAuth? {
         if (!firebaseReady()) return null
@@ -59,8 +57,9 @@ class CropCloudSyncRepository(private val context: Context) {
 
     suspend fun signInWithGoogle(activityContext: Context): Result<CloudAuthStatus> =
         withContext(Dispatchers.IO) {
-            val auth = getTenantAuth()
-                ?: return@withContext Result.failure(IllegalStateException("Firebase not configured."))
+            val auth =
+                getTenantAuth()
+                    ?: return@withContext Result.failure(IllegalStateException("Firebase not configured."))
             val res = activityContext.resources
             val pkg = activityContext.packageName
             val clientIdRes = res.getIdentifier("default_web_client_id", "string", pkg)
@@ -70,84 +69,91 @@ class CropCloudSyncRepository(private val context: Context) {
                     IllegalStateException("OAuth web client ID not yet provisioned."),
                 )
             }
-        return@withContext runCatching {
-            val googleIdOption = GetGoogleIdOption.Builder()
-                .setFilterByAuthorizedAccounts(false)
-                .setServerClientId(serverClientId)
-                .build()
-            val request = GetCredentialRequest.Builder()
-                .addCredentialOption(googleIdOption)
-                .build()
-            val credentialManager = CredentialManager.create(activityContext)
-            val result = credentialManager.getCredential(activityContext, request)
-            val googleCred = GoogleIdTokenCredential.createFrom(result.credential.data)
-            val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
-            val authResult = auth.signInWithCredential(firebaseCred).await()
-            val user = authResult.user ?: error("Sign-in succeeded without user profile")
-            CloudAuthStatus(
-                isSignedIn = true,
-                email = user.email ?: user.displayName ?: user.uid,
-                uid = user.uid,
-                lastSyncSummary = "Connected to tenant ${BuildConfig.FIREBASE_TENANT_ID}",
-            )
+            return@withContext runCatching {
+                val googleIdOption =
+                    GetGoogleIdOption.Builder()
+                        .setFilterByAuthorizedAccounts(false)
+                        .setServerClientId(serverClientId)
+                        .build()
+                val request =
+                    GetCredentialRequest.Builder()
+                        .addCredentialOption(googleIdOption)
+                        .build()
+                val credentialManager = CredentialManager.create(activityContext)
+                val result = credentialManager.getCredential(activityContext, request)
+                val googleCred = GoogleIdTokenCredential.createFrom(result.credential.data)
+                val firebaseCred = GoogleAuthProvider.getCredential(googleCred.idToken, null)
+                val authResult = auth.signInWithCredential(firebaseCred).await()
+                val user = authResult.user ?: error("Sign-in succeeded without user profile")
+                CloudAuthStatus(
+                    isSignedIn = true,
+                    email = user.email ?: user.displayName ?: user.uid,
+                    uid = user.uid,
+                    lastSyncSummary = "Connected to tenant ${BuildConfig.FIREBASE_TENANT_ID}",
+                )
+            }
         }
-    }
 
-    suspend fun signOut(): CloudAuthStatus = withContext(Dispatchers.IO) {
-        getTenantAuth()?.signOut()
-        runCatching {
-            CredentialManager.create(context).clearCredentialState(ClearCredentialStateRequest())
+    suspend fun signOut(): CloudAuthStatus =
+        withContext(Dispatchers.IO) {
+            getTenantAuth()?.signOut()
+            runCatching {
+                CredentialManager.create(context).clearCredentialState(ClearCredentialStateRequest())
+            }
+            CloudAuthStatus()
         }
-        CloudAuthStatus()
-    }
 
-    suspend fun pushBackup(payload: CloudBackupPayload): Result<String> = withContext(Dispatchers.IO) {
-        val auth = getTenantAuth()
-            ?: return@withContext Result.failure(IllegalStateException("Firebase unavailable offline."))
-        val user = auth.currentUser
-            ?: return@withContext Result.failure(IllegalStateException("Sign in first to sync beds."))
-        val db = getNamedFirestore()
-            ?: return@withContext Result.failure(IllegalStateException("Named Firestore DB unavailable."))
+    suspend fun pushBackup(payload: CloudBackupPayload): Result<String> =
+        withContext(Dispatchers.IO) {
+            val auth =
+                getTenantAuth()
+                    ?: return@withContext Result.failure(IllegalStateException("Firebase unavailable offline."))
+            val user =
+                auth.currentUser
+                    ?: return@withContext Result.failure(IllegalStateException("Sign in first to sync beds."))
+            val db =
+                getNamedFirestore()
+                    ?: return@withContext Result.failure(IllegalStateException("Named Firestore DB unavailable."))
 
-        return@withContext runCatching {
-            val userRoot = db.collection("users").document(user.uid)
-            payload.beds.forEach { bed ->
-                userRoot.collection("records").document("garden_beds")
-                    .collection("items").document(bed.id)
+            return@withContext runCatching {
+                val userRoot = db.collection("users").document(user.uid)
+                payload.beds.forEach { bed ->
+                    userRoot.collection("records").document("garden_beds")
+                        .collection("items").document(bed.id)
+                        .set(
+                            mapOf(
+                                "name" to bed.name,
+                                "cropName" to bed.cropName,
+                                "createdAtMillis" to bed.createdAtMillis,
+                            ),
+                            SetOptions.merge(),
+                        ).await()
+                }
+                payload.treatments.forEach { log ->
+                    userRoot.collection("records").document("ipm_logs")
+                        .collection("items").document(log.id)
+                        .set(
+                            mapOf(
+                                "bedId" to log.bedId,
+                                "cropName" to log.cropName,
+                                "conditionName" to log.conditionName,
+                                "inputName" to log.inputName,
+                                "phiDays" to log.phiDays,
+                                "safeHarvestMillis" to log.safeHarvestMillis,
+                            ),
+                            SetOptions.merge(),
+                        ).await()
+                }
+                userRoot.collection("backups").document("latest")
                     .set(
                         mapOf(
-                            "name" to bed.name,
-                            "cropName" to bed.cropName,
-                            "createdAtMillis" to bed.createdAtMillis,
+                            "exportedAtMillis" to payload.exportedAtMillis,
+                            "bedCount" to payload.beds.size,
+                            "treatmentCount" to payload.treatments.size,
                         ),
                         SetOptions.merge(),
                     ).await()
+                "Synced ${payload.beds.size} bed(s) & ${payload.treatments.size} log(s)"
             }
-            payload.treatments.forEach { log ->
-                userRoot.collection("records").document("ipm_logs")
-                    .collection("items").document(log.id)
-                    .set(
-                        mapOf(
-                            "bedId" to log.bedId,
-                            "cropName" to log.cropName,
-                            "conditionName" to log.conditionName,
-                            "inputName" to log.inputName,
-                            "phiDays" to log.phiDays,
-                            "safeHarvestMillis" to log.safeHarvestMillis,
-                        ),
-                        SetOptions.merge(),
-                    ).await()
-            }
-            userRoot.collection("backups").document("latest")
-                .set(
-                    mapOf(
-                        "exportedAtMillis" to payload.exportedAtMillis,
-                        "bedCount" to payload.beds.size,
-                        "treatmentCount" to payload.treatments.size,
-                    ),
-                    SetOptions.merge(),
-                ).await()
-            "Synced ${payload.beds.size} bed(s) & ${payload.treatments.size} log(s)"
         }
-    }
 }

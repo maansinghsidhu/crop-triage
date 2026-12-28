@@ -62,22 +62,24 @@ fun TriageTreeScreen(
     onAction: (TriageAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val filteredCrops = remember(state.cropQuery) {
-        val q = state.cropQuery.trim().lowercase()
-        if (q.isEmpty()) {
-            CropCatalog.crops
-        } else {
-            CropCatalog.crops.filter {
-                it.name.lowercase().contains(q) || it.botanicalName.lowercase().contains(q)
+    val filteredCrops =
+        remember(state.cropQuery) {
+            val q = state.cropQuery.trim().lowercase()
+            if (q.isEmpty()) {
+                CropCatalog.crops
+            } else {
+                CropCatalog.crops.filter {
+                    it.name.lowercase().contains(q) || it.botanicalName.lowercase().contains(q)
+                }
             }
         }
-    }
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         TriageHeaderSection(onReset = { onAction(TriageAction.ResetTree) })
@@ -97,7 +99,10 @@ fun TriageTreeScreen(
 }
 
 @Composable
-private fun AtlasSection(state: TriageUiState, onAction: (TriageAction) -> Unit) {
+private fun AtlasSection(
+    state: TriageUiState,
+    onAction: (TriageAction) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             text = stringResource(R.string.triage_step_atlas),
@@ -118,7 +123,10 @@ private fun AtlasSection(state: TriageUiState, onAction: (TriageAction) -> Unit)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PatternSelectorSection(selected: SymptomPattern, onAction: (TriageAction) -> Unit) {
+private fun PatternSelectorSection(
+    selected: SymptomPattern,
+    onAction: (TriageAction) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = stringResource(R.string.triage_pattern_label),
@@ -142,7 +150,10 @@ private fun PatternSelectorSection(selected: SymptomPattern, onAction: (TriageAc
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ClueSelectorSection(selected: Set<FieldClue>, onAction: (TriageAction) -> Unit) {
+private fun ClueSelectorSection(
+    selected: Set<FieldClue>,
+    onAction: (TriageAction) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = stringResource(R.string.triage_field_check_label),
@@ -212,9 +223,10 @@ private fun CropSelectorSection(
             onValueChange = onQueryChange,
             placeholder = { Text(stringResource(R.string.triage_crop_search_hint)) },
             singleLine = true,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("input_crop_search"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .testTag("input_crop_search"),
         )
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(crops, key = { it.id }) { crop ->
@@ -229,33 +241,40 @@ private fun CropSelectorSection(
 }
 
 @Composable
-private fun CropChip(crop: CropSpecies, selected: Boolean, onClick: () -> Unit) {
+private fun CropChip(
+    crop: CropSpecies,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = if (selected) {
-            MaterialTheme.colorScheme.primaryContainer
-        } else {
-            MaterialTheme.colorScheme.surfaceContainer
-        },
-        modifier = Modifier
-            .border(
-                1.dp,
-                if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(0.4f),
-                RoundedCornerShape(14.dp),
-            )
-            .clip(RoundedCornerShape(14.dp))
-            .clickable(onClick = onClick)
-            .testTag("crop_chip_${crop.id}"),
+        color =
+            if (selected) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceContainer
+            },
+        modifier =
+            Modifier
+                .border(
+                    1.dp,
+                    if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(0.4f),
+                    RoundedCornerShape(14.dp),
+                )
+                .clip(RoundedCornerShape(14.dp))
+                .clickable(onClick = onClick)
+                .testTag("crop_chip_${crop.id}"),
     ) {
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
             Text(
                 text = crop.name,
                 style = MaterialTheme.typography.labelLarge,
-                color = if (selected) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                },
+                color =
+                    if (selected) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -277,13 +296,14 @@ private fun DiagnosisResultCard(
     val condition = primary.condition
 
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f), RoundedCornerShape(20.dp))
-            .padding(16.dp)
-            .testTag("card_diagnosis_result"),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(20.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .border(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f), RoundedCornerShape(20.dp))
+                .padding(16.dp)
+                .testTag("card_diagnosis_result"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         DiagnosisHeaderRow(confidence = primary.confidencePercent, name = condition.name)
@@ -311,7 +331,10 @@ private fun DiagnosisResultCard(
 }
 
 @Composable
-private fun DiagnosisHeaderRow(confidence: Int, name: String) {
+private fun DiagnosisHeaderRow(
+    confidence: Int,
+    name: String,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -339,11 +362,12 @@ private fun DiagnosisHeaderRow(confidence: Int, name: String) {
 @Composable
 private fun LookAlikeGuardBox(warning: String) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-            .padding(12.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .padding(12.dp),
         verticalAlignment = Alignment.Top,
     ) {
         Icon(
@@ -371,10 +395,11 @@ private fun LookAlikeGuardBox(warning: String) {
 private fun DiagnosisActionButtons(onAction: (TriageAction) -> Unit) {
     Button(
         onClick = { onAction(TriageAction.OpenIpmForDiagnosis) },
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(48.dp)
-            .testTag("btn_open_ipm_mixer"),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+                .testTag("btn_open_ipm_mixer"),
     ) {
         Icon(Icons.Rounded.Science, contentDescription = null)
         Spacer(modifier = Modifier.width(8.dp))
@@ -386,10 +411,11 @@ private fun DiagnosisActionButtons(onAction: (TriageAction) -> Unit) {
     ) {
         OutlinedButton(
             onClick = { onAction(TriageAction.LogTreatment) },
-            modifier = Modifier
-                .weight(1f)
-                .height(48.dp)
-                .testTag("btn_log_to_bed"),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .height(48.dp)
+                    .testTag("btn_log_to_bed"),
         ) {
             Icon(Icons.Rounded.CheckCircle, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
@@ -398,10 +424,11 @@ private fun DiagnosisActionButtons(onAction: (TriageAction) -> Unit) {
         OutlinedButton(
             onClick = { onAction(TriageAction.Navigate(TriageDestination.MACRO_AI)) },
             colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.secondary),
-            modifier = Modifier
-                .weight(1f)
-                .height(48.dp)
-                .testTag("btn_ai_photo_triage"),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .height(48.dp)
+                    .testTag("btn_ai_photo_triage"),
         ) {
             Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
@@ -411,29 +438,32 @@ private fun DiagnosisActionButtons(onAction: (TriageAction) -> Unit) {
 }
 
 @Composable
-private fun patternLabel(pattern: SymptomPattern): String = when (pattern) {
-    SymptomPattern.UNIFORM_YELLOW -> stringResource(R.string.pattern_uniform_yellow)
-    SymptomPattern.INTERVEINAL_CHLOROSIS -> stringResource(R.string.pattern_interveinal_chlorosis)
-    SymptomPattern.PURPLE_VEINS -> stringResource(R.string.pattern_purple_veins)
-    SymptomPattern.SCORCHED_MARGINS -> stringResource(R.string.pattern_scorched_margins)
-    SymptomPattern.BLOSSOM_ROT -> stringResource(R.string.pattern_blossom_rot)
-    SymptomPattern.CONCENTRIC_RINGS -> stringResource(R.string.pattern_concentric_rings)
-    SymptomPattern.POWDERY_WHITE -> stringResource(R.string.pattern_powdery_white)
-    SymptomPattern.UNDERSIDE_STIPPLE -> stringResource(R.string.pattern_underside_stipple)
-}
+private fun patternLabel(pattern: SymptomPattern): String =
+    when (pattern) {
+        SymptomPattern.UNIFORM_YELLOW -> stringResource(R.string.pattern_uniform_yellow)
+        SymptomPattern.INTERVEINAL_CHLOROSIS -> stringResource(R.string.pattern_interveinal_chlorosis)
+        SymptomPattern.PURPLE_VEINS -> stringResource(R.string.pattern_purple_veins)
+        SymptomPattern.SCORCHED_MARGINS -> stringResource(R.string.pattern_scorched_margins)
+        SymptomPattern.BLOSSOM_ROT -> stringResource(R.string.pattern_blossom_rot)
+        SymptomPattern.CONCENTRIC_RINGS -> stringResource(R.string.pattern_concentric_rings)
+        SymptomPattern.POWDERY_WHITE -> stringResource(R.string.pattern_powdery_white)
+        SymptomPattern.UNDERSIDE_STIPPLE -> stringResource(R.string.pattern_underside_stipple)
+    }
 
 @Composable
-private fun clueLabel(clue: FieldClue): String = when (clue) {
-    FieldClue.WET_SOIL -> stringResource(R.string.triage_clue_wet_soil)
-    FieldClue.ALKALINE_SOIL -> stringResource(R.string.triage_clue_alkaline_soil)
-    FieldClue.UNDERSIDE_MITES -> stringResource(R.string.triage_clue_underside_mites)
-    FieldClue.HEAT_DROUGHT -> stringResource(R.string.triage_clue_heat_drought)
-}
+private fun clueLabel(clue: FieldClue): String =
+    when (clue) {
+        FieldClue.WET_SOIL -> stringResource(R.string.triage_clue_wet_soil)
+        FieldClue.ALKALINE_SOIL -> stringResource(R.string.triage_clue_alkaline_soil)
+        FieldClue.UNDERSIDE_MITES -> stringResource(R.string.triage_clue_underside_mites)
+        FieldClue.HEAT_DROUGHT -> stringResource(R.string.triage_clue_heat_drought)
+    }
 
 @Composable
-private fun categoryLabel(category: DiagnosisCategory): String = when (category) {
-    DiagnosisCategory.MOBILE_NUTRIENT -> stringResource(R.string.diagnosis_category_mobile)
-    DiagnosisCategory.IMMOBILE_NUTRIENT -> stringResource(R.string.diagnosis_category_immobile)
-    DiagnosisCategory.FUNGAL_OOMYCETE -> stringResource(R.string.diagnosis_category_fungal)
-    DiagnosisCategory.SAP_PEST -> stringResource(R.string.diagnosis_category_pest)
-}
+private fun categoryLabel(category: DiagnosisCategory): String =
+    when (category) {
+        DiagnosisCategory.MOBILE_NUTRIENT -> stringResource(R.string.diagnosis_category_mobile)
+        DiagnosisCategory.IMMOBILE_NUTRIENT -> stringResource(R.string.diagnosis_category_immobile)
+        DiagnosisCategory.FUNGAL_OOMYCETE -> stringResource(R.string.diagnosis_category_fungal)
+        DiagnosisCategory.SAP_PEST -> stringResource(R.string.diagnosis_category_pest)
+    }

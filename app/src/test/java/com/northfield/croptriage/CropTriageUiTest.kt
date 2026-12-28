@@ -19,7 +19,6 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w411dp-h891dp")
 class CropTriageUiTest {
-
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
 

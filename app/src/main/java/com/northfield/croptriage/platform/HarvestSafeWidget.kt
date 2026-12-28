@@ -31,23 +31,28 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 class HarvestSafeWidget : GlanceAppWidget() {
-
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val summary = withContext(Dispatchers.IO) {
-            val logs = runCatching { CropTriageDatabase.getInstance(context).dao().getTreatmentsOnce() }
-                .getOrDefault(emptyList())
-            val now = System.currentTimeMillis()
-            val pending = logs.filter { it.safeHarvestMillis > now }
-                .maxByOrNull { it.safeHarvestMillis }
-            when {
-                logs.isEmpty() -> context.getString(R.string.widget_no_logs)
-                pending == null -> context.getString(R.string.widget_clear_now)
-                else -> {
-                    val days = IpmDilutionEngine.remainingPhiDays(pending.safeHarvestMillis, now)
-                    "${pending.cropName}: " + context.getString(R.string.widget_wait_days, days)
+    override suspend fun provideGlance(
+        context: Context,
+        id: GlanceId,
+    ) {
+        val summary =
+            withContext(Dispatchers.IO) {
+                val logs =
+                    runCatching { CropTriageDatabase.getInstance(context).dao().getTreatmentsOnce() }
+                        .getOrDefault(emptyList())
+                val now = System.currentTimeMillis()
+                val pending =
+                    logs.filter { it.safeHarvestMillis > now }
+                        .maxByOrNull { it.safeHarvestMillis }
+                when {
+                    logs.isEmpty() -> context.getString(R.string.widget_no_logs)
+                    pending == null -> context.getString(R.string.widget_clear_now)
+                    else -> {
+                        val days = IpmDilutionEngine.remainingPhiDays(pending.safeHarvestMillis, now)
+                        "${pending.cropName}: " + context.getString(R.string.widget_wait_days, days)
+                    }
                 }
             }
-        }
 
         provideContent {
             HarvestSafeWidgetContent(
@@ -78,36 +83,40 @@ private fun HarvestSafeWidgetContent(
     duskLine: String,
 ) {
     Column(
-        modifier = GlanceModifier
-            .fillMaxSize()
-            .background(Color(0xFFF7F5EE))
-            .clickable(actionStartActivity<MainActivity>())
-            .padding(14.dp),
+        modifier =
+            GlanceModifier
+                .fillMaxSize()
+                .background(Color(0xFFF7F5EE))
+                .clickable(actionStartActivity<MainActivity>())
+                .padding(14.dp),
     ) {
         Text(
             text = title,
-            style = TextStyle(
-                color = ColorProvider(Color(0xFF2E7D32)),
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-            ),
+            style =
+                TextStyle(
+                    color = ColorProvider(Color(0xFF2E7D32)),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
         )
         Spacer(modifier = GlanceModifier.height(6.dp))
         Text(
             text = statusLine,
-            style = TextStyle(
-                color = ColorProvider(Color(0xFF172118)),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Medium,
-            ),
+            style =
+                TextStyle(
+                    color = ColorProvider(Color(0xFF172118)),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Medium,
+                ),
         )
         Spacer(modifier = GlanceModifier.height(6.dp))
         Text(
             text = duskLine,
-            style = TextStyle(
-                color = ColorProvider(Color(0xFFB85C28)),
-                fontSize = 12.sp,
-            ),
+            style =
+                TextStyle(
+                    color = ColorProvider(Color(0xFFB85C28)),
+                    fontSize = 12.sp,
+                ),
         )
     }
 }

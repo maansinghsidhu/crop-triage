@@ -78,17 +78,19 @@ internal class TriageActionDispatcher(
                 val next = if (action.clue in cur) cur - action.clue else cur + action.clue
                 recomputeTriage(clues = next)
             }
-            TriageAction.ResetTree -> recomputeTriage(
-                zone = CanopyZone.OLD_LOWER,
-                pattern = SymptomPattern.INTERVEINAL_CHLOROSIS,
-                clues = emptySet(),
-            )
+            TriageAction.ResetTree ->
+                recomputeTriage(
+                    zone = CanopyZone.OLD_LOWER,
+                    pattern = SymptomPattern.INTERVEINAL_CHLOROSIS,
+                    clues = emptySet(),
+                )
             TriageAction.OpenIpmForDiagnosis -> {
                 val rec = localFlow.value.evaluation.primary.condition.recommendedInputId
-                localFlow.value = localFlow.value.copy(
-                    selectedInputId = rec,
-                    destination = TriageDestination.IPM_MIXER,
-                )
+                localFlow.value =
+                    localFlow.value.copy(
+                        selectedInputId = rec,
+                        destination = TriageDestination.IPM_MIXER,
+                    )
             }
             else -> Unit
         }
@@ -109,19 +111,21 @@ internal class TriageActionDispatcher(
                 val hour = action.hour.coerceIn(0, 23)
                 localFlow.value = localFlow.value.copy(plannedSprayHour = hour)
             }
-            TriageAction.LogTreatment -> scope.launch(Dispatchers.IO) {
-                val (diags, msg) = delegate.logTreatment(currentState())
-                localFlow.value = localFlow.value.copy(diagnoses = diags, snackbarMessage = msg)
-            }
+            TriageAction.LogTreatment ->
+                scope.launch(Dispatchers.IO) {
+                    val (diags, msg) = delegate.logTreatment(currentState())
+                    localFlow.value = localFlow.value.copy(diagnoses = diags, snackbarMessage = msg)
+                }
             is TriageAction.AddBed -> handleAddBed(action)
             is TriageAction.SelectBed -> {
                 scope.launch { prefsRepo.setActiveBedId(action.bedId) }
             }
-            is TriageAction.DeleteTreatment -> scope.launch(Dispatchers.IO) {
-                dao.deleteTreatment(action.logId)
-                HarvestSafeWidget.refreshAll(app)
-                localFlow.value = localFlow.value.copy(snackbarMessage = "Treatment removed")
-            }
+            is TriageAction.DeleteTreatment ->
+                scope.launch(Dispatchers.IO) {
+                    dao.deleteTreatment(action.logId)
+                    HarvestSafeWidget.refreshAll(app)
+                    localFlow.value = localFlow.value.copy(snackbarMessage = "Treatment removed")
+                }
             else -> Unit
         }
     }
@@ -156,15 +160,16 @@ internal class TriageActionDispatcher(
             TriageAction.ClearPdfRef -> {
                 localFlow.value = localFlow.value.copy(exportedPdfFile = null)
             }
-            is TriageAction.ImportJson -> scope.launch {
-                delegate.importJson(action.rawJson)
-                    .onSuccess { msg ->
-                        localFlow.value = localFlow.value.copy(snackbarMessage = msg)
-                    }
-                    .onFailure { err ->
-                        localFlow.value = localFlow.value.copy(snackbarMessage = err.message)
-                    }
-            }
+            is TriageAction.ImportJson ->
+                scope.launch {
+                    delegate.importJson(action.rawJson)
+                        .onSuccess { msg ->
+                            localFlow.value = localFlow.value.copy(snackbarMessage = msg)
+                        }
+                        .onFailure { err ->
+                            localFlow.value = localFlow.value.copy(snackbarMessage = err.message)
+                        }
+                }
             else -> Unit
         }
     }
@@ -178,10 +183,11 @@ internal class TriageActionDispatcher(
         scope.launch {
             delegate.generatePdf(current)
                 .onSuccess { pdf ->
-                    localFlow.value = localFlow.value.copy(
-                        exportedPdfFile = pdf,
-                        snackbarMessage = "Compliance PDF ready: ${pdf.name}",
-                    )
+                    localFlow.value =
+                        localFlow.value.copy(
+                            exportedPdfFile = pdf,
+                            snackbarMessage = "Compliance PDF ready: ${pdf.name}",
+                        )
                 }
                 .onFailure { err ->
                     localFlow.value = localFlow.value.copy(snackbarMessage = err.message)
@@ -207,25 +213,29 @@ internal class TriageActionDispatcher(
                 billingManager.launchPurchase(action.activity, action.productId)
             }
             TriageAction.RestorePurchases -> billingManager.restorePurchases()
-            is TriageAction.SignInGoogle -> scope.launch {
-                delegate.signIn(action.activity)
-                    .onSuccess { status ->
-                        localFlow.value = localFlow.value.copy(
+            is TriageAction.SignInGoogle ->
+                scope.launch {
+                    delegate.signIn(action.activity)
+                        .onSuccess { status ->
+                            localFlow.value =
+                                localFlow.value.copy(
+                                    cloudStatus = status,
+                                    snackbarMessage = "Signed in as ${status.email}",
+                                )
+                        }
+                        .onFailure { err ->
+                            localFlow.value = localFlow.value.copy(snackbarMessage = err.message)
+                        }
+                }
+            TriageAction.SignOut ->
+                scope.launch {
+                    val status = delegate.signOut()
+                    localFlow.value =
+                        localFlow.value.copy(
                             cloudStatus = status,
-                            snackbarMessage = "Signed in as ${status.email}",
+                            snackbarMessage = "Signed out of cloud sync",
                         )
-                    }
-                    .onFailure { err ->
-                        localFlow.value = localFlow.value.copy(snackbarMessage = err.message)
-                    }
-            }
-            TriageAction.SignOut -> scope.launch {
-                val status = delegate.signOut()
-                localFlow.value = localFlow.value.copy(
-                    cloudStatus = status,
-                    snackbarMessage = "Signed out of cloud sync",
-                )
-            }
+                }
             TriageAction.SyncCloud -> launchCloudSync()
             TriageAction.TestPhiAlert -> {
                 val message = delegate.postTestPhiAlert(currentState())
@@ -248,10 +258,11 @@ internal class TriageActionDispatcher(
             delegate.syncBackup(current)
                 .onSuccess { msg ->
                     val nextStatus = current.cloudStatus.copy(lastSyncSummary = msg)
-                    localFlow.value = localFlow.value.copy(
-                        cloudStatus = nextStatus,
-                        snackbarMessage = msg,
-                    )
+                    localFlow.value =
+                        localFlow.value.copy(
+                            cloudStatus = nextStatus,
+                            snackbarMessage = msg,
+                        )
                 }
                 .onFailure { err ->
                     localFlow.value = localFlow.value.copy(snackbarMessage = err.message)
@@ -266,17 +277,21 @@ internal class TriageActionDispatcher(
         clues: Set<FieldClue> = localFlow.value.selectedClues,
     ) {
         val eval = SymptomTriageEngine.evaluate(cropId, zone, pattern, clues)
-        localFlow.value = localFlow.value.copy(
-            selectedCropId = cropId,
-            selectedZone = zone,
-            selectedPattern = pattern,
-            selectedClues = clues,
-            evaluation = eval,
-            selectedInputId = eval.primary.condition.recommendedInputId,
-        )
+        localFlow.value =
+            localFlow.value.copy(
+                selectedCropId = cropId,
+                selectedZone = zone,
+                selectedPattern = pattern,
+                selectedClues = clues,
+                evaluation = eval,
+                selectedInputId = eval.primary.condition.recommendedInputId,
+            )
     }
 
-    private fun runAiPhotoTriage(bitmap: Bitmap?, overrideNotes: String?) {
+    private fun runAiPhotoTriage(
+        bitmap: Bitmap?,
+        overrideNotes: String?,
+    ) {
         val current = currentState()
         if (!current.preferences.isProEffective) {
             localFlow.value = localFlow.value.copy(showPaywall = true)

@@ -13,36 +13,37 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class IpmDilutionAndExportTest {
-
     @Test
     fun calculatesUsAndMetricDilutionAndPollinatorSafety() {
         val spinosad = CropCatalog.findInput("spinosad")
         val now = 1_700_000_000_000L
 
-        val daytimeCalc = IpmDilutionEngine.calculate(
-            DilutionRequest(
-                input = spinosad,
-                tankVolume = 2.0,
-                isMetric = false,
-                isActiveRate = true,
-                appliedAtMillis = now,
-                plannedSprayHour24 = 12,
-            ),
-        )
+        val daytimeCalc =
+            IpmDilutionEngine.calculate(
+                DilutionRequest(
+                    input = spinosad,
+                    tankVolume = 2.0,
+                    isMetric = false,
+                    isActiveRate = true,
+                    appliedAtMillis = now,
+                    plannedSprayHour24 = 12,
+                ),
+            )
         assertTrue(daytimeCalc.pollinatorWarning)
         assertEquals(3, daytimeCalc.phiDays)
         assertTrue(daytimeCalc.dosePrimaryDisplay.contains("tbsp"))
 
-        val duskMetricCalc = IpmDilutionEngine.calculate(
-            DilutionRequest(
-                input = spinosad,
-                tankVolume = 5.0,
-                isMetric = true,
-                isActiveRate = false,
-                appliedAtMillis = now,
-                plannedSprayHour24 = 20,
-            ),
-        )
+        val duskMetricCalc =
+            IpmDilutionEngine.calculate(
+                DilutionRequest(
+                    input = spinosad,
+                    tankVolume = 5.0,
+                    isMetric = true,
+                    isActiveRate = false,
+                    appliedAtMillis = now,
+                    plannedSprayHour24 = 20,
+                ),
+            )
         assertFalse(duskMetricCalc.pollinatorWarning)
         assertEquals("13.0 mL", duskMetricCalc.doseMetricDisplay)
     }
@@ -71,14 +72,16 @@ class IpmDilutionAndExportTest {
         val oversized = "a".repeat(ExportSanitizer.MAX_IMPORT_BYTES + 10)
         assertTrue(ExportSanitizer.decodeBackupJsonValidated(oversized).isFailure)
 
-        val payload = CloudBackupPayload(
-            exportedAtMillis = 12345L,
-            beds = listOf(GardenBedSnapshot("b1", "Bed 1", "Tomato", 12345L)),
-            treatments = listOf(
-                TreatmentLogSnapshot("t1", "b1", "Bed 1", "Tomato", "Blight", "Copper", "2 tsp", 1, 100L, 200L),
-            ),
-            diagnoses = emptyList(),
-        )
+        val payload =
+            CloudBackupPayload(
+                exportedAtMillis = 12345L,
+                beds = listOf(GardenBedSnapshot("b1", "Bed 1", "Tomato", 12345L)),
+                treatments =
+                    listOf(
+                        TreatmentLogSnapshot("t1", "b1", "Bed 1", "Tomato", "Blight", "Copper", "2 tsp", 1, 100L, 200L),
+                    ),
+                diagnoses = emptyList(),
+            )
         val encoded = ExportSanitizer.encodeBackupJson(payload)
         val decoded = ExportSanitizer.decodeBackupJsonValidated(encoded)
         assertTrue(decoded.isSuccess)

@@ -30,7 +30,6 @@ data class UserPreferences(
 }
 
 class UserPreferencesRepository(private val context: Context) {
-
     private object Keys {
         val IS_METRIC = booleanPreferencesKey("is_metric_units")
         val USE_DYNAMIC_COLOR = booleanPreferencesKey("use_dynamic_color")
@@ -42,22 +41,24 @@ class UserPreferencesRepository(private val context: Context) {
         val SELECTED_CROP_ID = stringPreferencesKey("selected_crop_id")
     }
 
-    val preferencesFlow: Flow<UserPreferences> = context.cropTriagePrefs.data.map { prefs ->
-        UserPreferences(
-            isMetricUnits = prefs[Keys.IS_METRIC] ?: false,
-            useDynamicColor = prefs[Keys.USE_DYNAMIC_COLOR] ?: false,
-            proPreviewEnabled = prefs[Keys.PRO_PREVIEW] ?: false,
-            playBillingProActive = prefs[Keys.PLAY_PRO_ACTIVE] ?: false,
-            activePlanId = prefs[Keys.ACTIVE_PLAN_ID] ?: "",
-            pendingPurchase = prefs[Keys.PENDING_PURCHASE] ?: false,
-            activeBedId = prefs[Keys.ACTIVE_BED_ID] ?: "bed_default_main",
-            selectedCropId = prefs[Keys.SELECTED_CROP_ID] ?: "tomato_roma",
-        )
-    }
+    val preferencesFlow: Flow<UserPreferences> =
+        context.cropTriagePrefs.data.map { prefs ->
+            UserPreferences(
+                isMetricUnits = prefs[Keys.IS_METRIC] ?: false,
+                useDynamicColor = prefs[Keys.USE_DYNAMIC_COLOR] ?: false,
+                proPreviewEnabled = prefs[Keys.PRO_PREVIEW] ?: false,
+                playBillingProActive = prefs[Keys.PLAY_PRO_ACTIVE] ?: false,
+                activePlanId = prefs[Keys.ACTIVE_PLAN_ID] ?: "",
+                pendingPurchase = prefs[Keys.PENDING_PURCHASE] ?: false,
+                activeBedId = prefs[Keys.ACTIVE_BED_ID] ?: "bed_default_main",
+                selectedCropId = prefs[Keys.SELECTED_CROP_ID] ?: "tomato_roma",
+            )
+        }
 
-    suspend fun getSnapshot(): UserPreferences = withContext(Dispatchers.IO) {
-        preferencesFlow.first()
-    }
+    suspend fun getSnapshot(): UserPreferences =
+        withContext(Dispatchers.IO) {
+            preferencesFlow.first()
+        }
 
     suspend fun setMetricUnits(enabled: Boolean) {
         withContext(Dispatchers.IO) {

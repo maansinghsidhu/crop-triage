@@ -69,7 +69,6 @@ import com.northfield.croptriage.ui.screens.TriageTreeScreen
 import com.northfield.croptriage.ui.theme.CropTriageTheme
 
 class MainActivity : ComponentActivity() {
-
     private val viewModel: CropTriageViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -114,31 +113,34 @@ fun CropTriageRootShell(
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val exportJsonLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument("application/json"),
-    ) { uri ->
-        if (uri != null) {
-            runCatching {
-                context.contentResolver.openOutputStream(uri)?.use { out ->
-                    val payload = viewModel.buildExport(ExportKind.BACKUP_JSON)
-                    out.write(payload.toByteArray(Charsets.UTF_8))
+    val exportJsonLauncher =
+        rememberLauncherForActivityResult(
+            ActivityResultContracts.CreateDocument("application/json"),
+        ) { uri ->
+            if (uri != null) {
+                runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use { out ->
+                        val payload = viewModel.buildExport(ExportKind.BACKUP_JSON)
+                        out.write(payload.toByteArray(Charsets.UTF_8))
+                    }
                 }
             }
         }
-    }
 
-    val importJsonLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        if (uri != null) {
-            val text = runCatching {
-                context.contentResolver.openInputStream(uri)?.use { stream ->
-                    stream.readBytes().toString(Charsets.UTF_8)
-                }
-            }.getOrNull()
-            if (!text.isNullOrBlank()) viewModel.dispatch(TriageAction.ImportJson(text))
+    val importJsonLauncher =
+        rememberLauncherForActivityResult(
+            ActivityResultContracts.OpenDocument(),
+        ) { uri ->
+            if (uri != null) {
+                val text =
+                    runCatching {
+                        context.contentResolver.openInputStream(uri)?.use { stream ->
+                            stream.readBytes().toString(Charsets.UTF_8)
+                        }
+                    }.getOrNull()
+                if (!text.isNullOrBlank()) viewModel.dispatch(TriageAction.ImportJson(text))
+            }
         }
-    }
 
     BackHandler(enabled = state.destination != TriageDestination.TRIAGE) {
         viewModel.dispatch(TriageAction.Navigate(TriageDestination.TRIAGE))
@@ -147,9 +149,10 @@ fun CropTriageRootShell(
     RootSideEffects(state = state, viewModel = viewModel, snackbarHostState = snackbarHostState, context = context)
 
     Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            .semantics { testTagsAsResourceId = true },
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .semantics { testTagsAsResourceId = true },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = { HerbariumTopBar(state = state, onAction = viewModel::dispatch) },
         bottomBar = {
@@ -193,11 +196,12 @@ private fun RootSideEffects(
         val file = state.exportedPdfFile ?: return@LaunchedEffect
         runCatching {
             val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-            val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                type = "application/pdf"
-                putExtra(Intent.EXTRA_STREAM, uri)
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
+            val shareIntent =
+                Intent(Intent.ACTION_SEND).apply {
+                    type = "application/pdf"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
             context.startActivity(Intent.createChooser(shareIntent, file.name))
         }
         viewModel.dispatch(TriageAction.ClearPdfRef)
@@ -215,56 +219,71 @@ private fun DestinationHost(
     val context = LocalContext.current
     val contentModifier = Modifier.padding(innerPadding)
     when (state.destination) {
-        TriageDestination.TRIAGE -> TriageTreeScreen(
-            state = state,
-            onAction = viewModel::dispatch,
-            modifier = contentModifier,
-        )
-        TriageDestination.IPM_MIXER -> IpmMixerScreen(
-            state = state,
-            onAction = viewModel::dispatch,
-            modifier = contentModifier,
-        )
-        TriageDestination.MACRO_AI -> MacroScannerScreen(
-            state = state,
-            onAction = viewModel::dispatch,
-            modifier = contentModifier,
-        )
-        TriageDestination.BED_LOG -> BedLogScreen(
-            state = state,
-            onAction = viewModel::dispatch,
-            onShareCsv = { shareText(context, viewModel.buildExport(ExportKind.CSV), "text/csv", "Export CSV") },
-            onSharePlainText = {
-                shareText(context, viewModel.buildExport(ExportKind.PLAIN_TEXT), "text/plain", "Share Schedule")
-            },
-            modifier = contentModifier,
-        )
-        TriageDestination.SETTINGS -> SettingsScreen(
-            state = state,
-            onAction = viewModel::dispatch,
-            onExportJsonBackup = onExportJson,
-            onImportJsonBackup = onImportJson,
-            modifier = contentModifier,
-        )
+        TriageDestination.TRIAGE ->
+            TriageTreeScreen(
+                state = state,
+                onAction = viewModel::dispatch,
+                modifier = contentModifier,
+            )
+        TriageDestination.IPM_MIXER ->
+            IpmMixerScreen(
+                state = state,
+                onAction = viewModel::dispatch,
+                modifier = contentModifier,
+            )
+        TriageDestination.MACRO_AI ->
+            MacroScannerScreen(
+                state = state,
+                onAction = viewModel::dispatch,
+                modifier = contentModifier,
+            )
+        TriageDestination.BED_LOG ->
+            BedLogScreen(
+                state = state,
+                onAction = viewModel::dispatch,
+                onShareCsv = { shareText(context, viewModel.buildExport(ExportKind.CSV), "text/csv", "Export CSV") },
+                onSharePlainText = {
+                    shareText(context, viewModel.buildExport(ExportKind.PLAIN_TEXT), "text/plain", "Share Schedule")
+                },
+                modifier = contentModifier,
+            )
+        TriageDestination.SETTINGS ->
+            SettingsScreen(
+                state = state,
+                onAction = viewModel::dispatch,
+                onExportJsonBackup = onExportJson,
+                onImportJsonBackup = onImportJson,
+                modifier = contentModifier,
+            )
     }
 }
 
-private fun shareText(context: Context, payload: String, mime: String, chooserTitle: String) {
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = mime
-        putExtra(Intent.EXTRA_TEXT, payload)
-    }
+private fun shareText(
+    context: Context,
+    payload: String,
+    mime: String,
+    chooserTitle: String,
+) {
+    val intent =
+        Intent(Intent.ACTION_SEND).apply {
+            type = mime
+            putExtra(Intent.EXTRA_TEXT, payload)
+        }
     runCatching { context.startActivity(Intent.createChooser(intent, chooserTitle)) }
 }
 
 @Composable
-private fun HerbariumTopBar(state: TriageUiState, onAction: (TriageAction) -> Unit) {
+private fun HerbariumTopBar(
+    state: TriageUiState,
+    onAction: (TriageAction) -> Unit,
+) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surface)
-            .statusBarsPadding()
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surface)
+                .statusBarsPadding()
+                .padding(horizontal = 14.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -295,23 +314,26 @@ private fun HerbariumTopBar(state: TriageUiState, onAction: (TriageAction) -> Un
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Surface(
-                color = if (state.preferences.isProEffective) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    MaterialTheme.colorScheme.secondaryContainer
-                },
+                color =
+                    if (state.preferences.isProEffective) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.secondaryContainer
+                    },
                 shape = RoundedCornerShape(10.dp),
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .clickable { onAction(TriageAction.ShowPaywall(true)) }
-                    .testTag("badge_tier_status"),
+                modifier =
+                    Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable { onAction(TriageAction.ShowPaywall(true)) }
+                        .testTag("badge_tier_status"),
             ) {
                 Text(
-                    text = if (state.preferences.isProEffective) {
-                        stringResource(R.string.tier_pro)
-                    } else {
-                        stringResource(R.string.tier_free)
-                    },
+                    text =
+                        if (state.preferences.isProEffective) {
+                            stringResource(R.string.tier_pro)
+                        } else {
+                            stringResource(R.string.tier_free)
+                        },
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                 )
@@ -335,11 +357,12 @@ private fun DecisionTreeBottomRail(
     onSelect: (TriageDestination) -> Unit,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .navigationBarsPadding()
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .navigationBarsPadding()
+                .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
         RailDestinationButton(
@@ -347,36 +370,40 @@ private fun DecisionTreeBottomRail(
             icon = Icons.Rounded.Eco,
             selected = active == TriageDestination.TRIAGE,
             onClick = { onSelect(TriageDestination.TRIAGE) },
-            modifier = Modifier
-                .weight(1f)
-                .testTag("nav_triage"),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .testTag("nav_triage"),
         )
         RailDestinationButton(
             label = stringResource(R.string.nav_ipm),
             icon = Icons.Rounded.Science,
             selected = active == TriageDestination.IPM_MIXER,
             onClick = { onSelect(TriageDestination.IPM_MIXER) },
-            modifier = Modifier
-                .weight(1f)
-                .testTag("nav_ipm"),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .testTag("nav_ipm"),
         )
         RailDestinationButton(
             label = stringResource(R.string.nav_macro),
             icon = Icons.Rounded.CameraAlt,
             selected = active == TriageDestination.MACRO_AI,
             onClick = { onSelect(TriageDestination.MACRO_AI) },
-            modifier = Modifier
-                .weight(1f)
-                .testTag("nav_macro"),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .testTag("nav_macro"),
         )
         RailDestinationButton(
             label = stringResource(R.string.nav_beds),
             icon = Icons.Rounded.Inventory2,
             selected = active == TriageDestination.BED_LOG,
             onClick = { onSelect(TriageDestination.BED_LOG) },
-            modifier = Modifier
-                .weight(1f)
-                .testTag("nav_beds"),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .testTag("nav_beds"),
         )
     }
 }
@@ -389,23 +416,26 @@ private fun RailDestinationButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val bg = if (selected) {
-        MaterialTheme.colorScheme.primaryContainer
-    } else {
-        MaterialTheme.colorScheme.surfaceContainer
-    }
-    val fg = if (selected) {
-        MaterialTheme.colorScheme.onPrimaryContainer
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
-    }
+    val bg =
+        if (selected) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        }
+    val fg =
+        if (selected) {
+            MaterialTheme.colorScheme.onPrimaryContainer
+        } else {
+            MaterialTheme.colorScheme.onSurfaceVariant
+        }
 
     Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
-            .background(bg)
-            .clickable(onClick = onClick)
-            .padding(vertical = 8.dp, horizontal = 4.dp),
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(14.dp))
+                .background(bg)
+                .clickable(onClick = onClick)
+                .padding(vertical = 8.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(imageVector = icon, contentDescription = label, tint = fg)

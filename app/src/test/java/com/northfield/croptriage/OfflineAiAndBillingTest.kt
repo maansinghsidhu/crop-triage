@@ -13,7 +13,6 @@ import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class OfflineAiAndBillingTest {
-
     @Test
     fun offlineFallbackCoversPowderyMildewBlossomRotMitesAndBlight() {
         val app = ApplicationProvider.getApplicationContext<Application>()

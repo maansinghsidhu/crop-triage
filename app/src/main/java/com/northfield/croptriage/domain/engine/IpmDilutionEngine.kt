@@ -26,11 +26,12 @@ object IpmDilutionEngine {
 
     fun calculate(request: DilutionRequest): DilutionCalculation {
         val input = request.input
-        val safeVolume = if (request.tankVolume.isFinite()) {
-            request.tankVolume.coerceIn(0.1, 500.0)
-        } else {
-            1.0
-        }
+        val safeVolume =
+            if (request.tankVolume.isFinite()) {
+                request.tankVolume.coerceIn(0.1, 500.0)
+            } else {
+                1.0
+            }
         val clampedHour = request.plannedSprayHour24.coerceIn(0, 23)
 
         val dosePrimaryDisplay: String
@@ -51,14 +52,16 @@ object IpmDilutionEngine {
         }
 
         val safeHarvestMillis = request.appliedAtMillis + input.phiDays.toLong() * MILLIS_PER_DAY
-        val pollinatorWarning = input.beeToxicityHigh &&
-            clampedHour in BEE_FORAGE_START_HOUR..BEE_FORAGE_END_HOUR
+        val pollinatorWarning =
+            input.beeToxicityHigh &&
+                clampedHour in BEE_FORAGE_START_HOUR..BEE_FORAGE_END_HOUR
 
-        val equivalentOpposite = if (request.isMetric) {
-            String.format(Locale.US, "%.2f gal", safeVolume / LITERS_PER_GAL)
-        } else {
-            String.format(Locale.US, "%.1f L", safeVolume * LITERS_PER_GAL)
-        }
+        val equivalentOpposite =
+            if (request.isMetric) {
+                String.format(Locale.US, "%.2f gal", safeVolume / LITERS_PER_GAL)
+            } else {
+                String.format(Locale.US, "%.1f L", safeVolume * LITERS_PER_GAL)
+            }
 
         val mixInstructions = "${input.surfactantMixNote} (Tank equivalent: $equivalentOpposite)"
 
@@ -76,19 +79,23 @@ object IpmDilutionEngine {
         )
     }
 
-    fun formatUsDose(totalTsp: Double): String = when {
-        totalTsp >= TSP_PER_FL_OZ * 2.0 -> {
-            val flOz = totalTsp / TSP_PER_FL_OZ
-            String.format(Locale.US, "%.2f fl oz (%.1f tsp)", flOz, totalTsp)
+    fun formatUsDose(totalTsp: Double): String =
+        when {
+            totalTsp >= TSP_PER_FL_OZ * 2.0 -> {
+                val flOz = totalTsp / TSP_PER_FL_OZ
+                String.format(Locale.US, "%.2f fl oz (%.1f tsp)", flOz, totalTsp)
+            }
+            totalTsp >= TSP_PER_TBSP -> {
+                val tbsp = totalTsp / TSP_PER_TBSP
+                String.format(Locale.US, "%.1f tbsp (%.1f tsp)", tbsp, totalTsp)
+            }
+            else -> String.format(Locale.US, "%.1f tsp", totalTsp)
         }
-        totalTsp >= TSP_PER_TBSP -> {
-            val tbsp = totalTsp / TSP_PER_TBSP
-            String.format(Locale.US, "%.1f tbsp (%.1f tsp)", tbsp, totalTsp)
-        }
-        else -> String.format(Locale.US, "%.1f tsp", totalTsp)
-    }
 
-    fun remainingPhiDays(safeHarvestMillis: Long, nowMillis: Long): Int {
+    fun remainingPhiDays(
+        safeHarvestMillis: Long,
+        nowMillis: Long,
+    ): Int {
         val diff = safeHarvestMillis - nowMillis
         if (diff <= 0L) return 0
         return max(1, ceil(diff.toDouble() / MILLIS_PER_DAY.toDouble()).toInt())

@@ -16,8 +16,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -56,10 +56,11 @@ fun IpmMixerScreen(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Column {
@@ -78,7 +79,10 @@ fun IpmMixerScreen(
 }
 
 @Composable
-private fun InputSelectorRow(selectedInputId: String, onAction: (TriageAction) -> Unit) {
+private fun InputSelectorRow(
+    selectedInputId: String,
+    onAction: (TriageAction) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(text = stringResource(R.string.ipm_select_input), style = MaterialTheme.typography.titleMedium)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -94,25 +98,32 @@ private fun InputSelectorRow(selectedInputId: String, onAction: (TriageAction) -
 }
 
 @Composable
-private fun OrganicInputChip(input: OrganicInput, selected: Boolean, onClick: () -> Unit) {
-    val bg = if (selected) {
-        MaterialTheme.colorScheme.primaryContainer
-    } else {
-        MaterialTheme.colorScheme.surfaceContainer
-    }
-    val border = if (selected) {
-        MaterialTheme.colorScheme.primary
-    } else {
-        MaterialTheme.colorScheme.outline.copy(0.45f)
-    }
+private fun OrganicInputChip(
+    input: OrganicInput,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val bg =
+        if (selected) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        }
+    val border =
+        if (selected) {
+            MaterialTheme.colorScheme.primary
+        } else {
+            MaterialTheme.colorScheme.outline.copy(0.45f)
+        }
     Surface(
         shape = RoundedCornerShape(14.dp),
         color = bg,
-        modifier = Modifier
-            .border(1.dp, border, RoundedCornerShape(14.dp))
-            .clip(RoundedCornerShape(14.dp))
-            .clickable(onClick = onClick)
-            .testTag("input_chip_${input.id}"),
+        modifier =
+            Modifier
+                .border(1.dp, border, RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(14.dp))
+                .clickable(onClick = onClick)
+                .testTag("input_chip_${input.id}"),
     ) {
         Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
             Text(text = input.name, style = MaterialTheme.typography.labelLarge)
@@ -126,7 +137,10 @@ private fun OrganicInputChip(input: OrganicInput, selected: Boolean, onClick: ()
 }
 
 @Composable
-private fun TankAndRateControls(state: TriageUiState, onAction: (TriageAction) -> Unit) {
+private fun TankAndRateControls(
+    state: TriageUiState,
+    onAction: (TriageAction) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedTextField(
             value = state.tankVolumeText,
@@ -142,9 +156,10 @@ private fun TankAndRateControls(state: TriageUiState, onAction: (TriageAction) -
             },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("input_tank_volume"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .testTag("input_tank_volume"),
         )
         Text(text = stringResource(R.string.ipm_rate_preset), style = MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -165,7 +180,10 @@ private fun TankAndRateControls(state: TriageUiState, onAction: (TriageAction) -
 }
 
 @Composable
-private fun SprayHourControl(hour: Int, onAction: (TriageAction) -> Unit) {
+private fun SprayHourControl(
+    hour: Int,
+    onAction: (TriageAction) -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             text = "${stringResource(R.string.ipm_spray_hour_label)}: $hour:00",
@@ -182,19 +200,23 @@ private fun SprayHourControl(hour: Int, onAction: (TriageAction) -> Unit) {
 }
 
 @Composable
-private fun DilutionResultCard(state: TriageUiState, onAction: (TriageAction) -> Unit) {
+private fun DilutionResultCard(
+    state: TriageUiState,
+    onAction: (TriageAction) -> Unit,
+) {
     val calc = state.dilution
     val dateFormat = remember { SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()) }
     val safeDateText = dateFormat.format(Date(calc.safeHarvestEpochMillis))
 
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.5.dp, MaterialTheme.colorScheme.primary.copy(0.5f), RoundedCornerShape(20.dp))
-            .padding(16.dp)
-            .testTag("card_dilution_result"),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(20.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .border(1.5.dp, MaterialTheme.colorScheme.primary.copy(0.5f), RoundedCornerShape(20.dp))
+                .padding(16.dp)
+                .testTag("card_dilution_result"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(
@@ -220,10 +242,11 @@ private fun DilutionResultCard(state: TriageUiState, onAction: (TriageAction) ->
         )
         Button(
             onClick = { onAction(TriageAction.LogTreatment) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .testTag("btn_save_ipm_log"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("btn_save_ipm_log"),
         ) {
             Icon(Icons.Rounded.CheckCircle, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
@@ -233,17 +256,21 @@ private fun DilutionResultCard(state: TriageUiState, onAction: (TriageAction) ->
 }
 
 @Composable
-private fun PhiHarvestRow(phiDays: Int, safeDateText: String) {
+private fun PhiHarvestRow(
+    phiDays: Int,
+    safeDateText: String,
+) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Rounded.Schedule, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text = if (phiDays == 0) {
-                    stringResource(R.string.ipm_phi_zero)
-                } else {
-                    stringResource(R.string.ipm_phi_days, phiDays)
-                },
+                text =
+                    if (phiDays == 0) {
+                        stringResource(R.string.ipm_phi_zero)
+                    } else {
+                        stringResource(R.string.ipm_phi_days, phiDays)
+                    },
                 style = MaterialTheme.typography.labelLarge,
             )
         }
@@ -257,32 +284,36 @@ private fun PhiHarvestRow(phiDays: Int, safeDateText: String) {
 
 @Composable
 private fun PollinatorWindowBanner(pollinatorWarning: Boolean) {
-    val beeBg = if (pollinatorWarning) {
-        MaterialTheme.colorScheme.secondaryContainer
-    } else {
-        MaterialTheme.colorScheme.primaryContainer
-    }
-    val beeFg = if (pollinatorWarning) {
-        MaterialTheme.colorScheme.onSecondaryContainer
-    } else {
-        MaterialTheme.colorScheme.onPrimaryContainer
-    }
+    val beeBg =
+        if (pollinatorWarning) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.primaryContainer
+        }
+    val beeFg =
+        if (pollinatorWarning) {
+            MaterialTheme.colorScheme.onSecondaryContainer
+        } else {
+            MaterialTheme.colorScheme.onPrimaryContainer
+        }
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(beeBg)
-            .padding(12.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(beeBg)
+                .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Rounded.BugReport, contentDescription = null, tint = beeFg)
         Spacer(modifier = Modifier.width(8.dp))
         Text(
-            text = if (pollinatorWarning) {
-                stringResource(R.string.ipm_pollinator_warning)
-            } else {
-                stringResource(R.string.ipm_pollinator_safe)
-            },
+            text =
+                if (pollinatorWarning) {
+                    stringResource(R.string.ipm_pollinator_warning)
+                } else {
+                    stringResource(R.string.ipm_pollinator_safe)
+                },
             style = MaterialTheme.typography.bodySmall,
             color = beeFg,
         )

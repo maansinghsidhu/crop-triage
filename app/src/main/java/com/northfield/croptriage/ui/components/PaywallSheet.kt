@@ -59,12 +59,13 @@ fun PaywallBottomSheet(
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics { testTagsAsResourceId = true }
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 12.dp)
-                .navigationBarsPadding(),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .semantics { testTagsAsResourceId = true }
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 12.dp)
+                    .navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(text = stringResource(R.string.paywall_title), style = MaterialTheme.typography.headlineMedium)
@@ -105,8 +106,9 @@ private fun PaywallPlansColumn(
 ) {
     PlanOptionCard(
         title = stringResource(R.string.paywall_plan_yearly),
-        price = billing.products[BillingProducts.PRO_YEARLY]?.formattedPrice
-            ?: stringResource(R.string.paywall_plan_yearly_price),
+        price =
+            billing.products[BillingProducts.PRO_YEARLY]?.formattedPrice
+                ?: stringResource(R.string.paywall_plan_yearly_price),
         badge = stringResource(R.string.paywall_plan_yearly_badge),
         selected = selectedProductId == BillingProducts.PRO_YEARLY,
         onClick = { onSelect(BillingProducts.PRO_YEARLY) },
@@ -114,8 +116,9 @@ private fun PaywallPlansColumn(
     )
     PlanOptionCard(
         title = stringResource(R.string.paywall_plan_monthly),
-        price = billing.products[BillingProducts.PRO_MONTHLY]?.formattedPrice
-            ?: stringResource(R.string.paywall_plan_monthly_price),
+        price =
+            billing.products[BillingProducts.PRO_MONTHLY]?.formattedPrice
+                ?: stringResource(R.string.paywall_plan_monthly_price),
         badge = null,
         selected = selectedProductId == BillingProducts.PRO_MONTHLY,
         onClick = { onSelect(BillingProducts.PRO_MONTHLY) },
@@ -123,8 +126,9 @@ private fun PaywallPlansColumn(
     )
     PlanOptionCard(
         title = stringResource(R.string.paywall_plan_lifetime),
-        price = billing.products[BillingProducts.PRO_LIFETIME]?.formattedPrice
-            ?: stringResource(R.string.paywall_plan_lifetime_price),
+        price =
+            billing.products[BillingProducts.PRO_LIFETIME]?.formattedPrice
+                ?: stringResource(R.string.paywall_plan_lifetime_price),
         badge = null,
         selected = selectedProductId == BillingProducts.PRO_LIFETIME,
         onClick = { onSelect(BillingProducts.PRO_LIFETIME) },
@@ -154,27 +158,30 @@ private fun PaywallStatusAndActions(
     }
     Button(
         onClick = onSubscribe,
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(48.dp)
-            .testTag("btn_paywall_subscribe"),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+                .testTag("btn_paywall_subscribe"),
     ) {
         Text(stringResource(R.string.paywall_btn_subscribe))
     }
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         OutlinedButton(
             onClick = onRestore,
-            modifier = Modifier
-                .height(48.dp)
-                .testTag("btn_paywall_restore"),
+            modifier =
+                Modifier
+                    .height(48.dp)
+                    .testTag("btn_paywall_restore"),
         ) {
             Text(stringResource(R.string.paywall_btn_restore))
         }
         TextButton(
             onClick = onDismiss,
-            modifier = Modifier
-                .height(48.dp)
-                .testTag("btn_paywall_close"),
+            modifier =
+                Modifier
+                    .height(48.dp)
+                    .testTag("btn_paywall_close"),
         ) {
             Text(stringResource(R.string.btn_close))
         }
@@ -204,28 +211,30 @@ private fun PlanOptionCard(
     testTag: String,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(
-                if (selected) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainer
-                },
-            )
-            .border(
-                width = if (selected) 2.dp else 1.dp,
-                color = if (selected) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.outline.copy(0.5f)
-                },
-                shape = RoundedCornerShape(14.dp),
-            )
-            .clickable(onClick = onClick)
-            .padding(14.dp)
-            .testTag(testTag),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(14.dp))
+                .background(
+                    if (selected) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainer
+                    },
+                )
+                .border(
+                    width = if (selected) 2.dp else 1.dp,
+                    color =
+                        if (selected) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.outline.copy(0.5f)
+                        },
+                    shape = RoundedCornerShape(14.dp),
+                )
+                .clickable(onClick = onClick)
+                .padding(14.dp)
+                .testTag(testTag),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

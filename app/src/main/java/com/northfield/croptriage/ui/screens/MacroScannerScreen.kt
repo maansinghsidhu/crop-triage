@@ -83,24 +83,27 @@ fun MacroScannerScreen(
     }
     var capturedBitmap by remember { mutableStateOf<Bitmap?>(null) }
 
-    val cameraLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) { hasCameraPermission = it }
+    val cameraLauncher =
+        rememberLauncherForActivityResult(
+            ActivityResultContracts.RequestPermission(),
+        ) { hasCameraPermission = it }
 
-    val pickerLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.GetContent(),
-    ) { uri: Uri? ->
-        if (uri != null) {
-            capturedBitmap = decodeBitmapFromUri(context, uri)
-            onAction(TriageAction.RunAiTriage(capturedBitmap))
+    val pickerLauncher =
+        rememberLauncherForActivityResult(
+            ActivityResultContracts.GetContent(),
+        ) { uri: Uri? ->
+            if (uri != null) {
+                capturedBitmap = decodeBitmapFromUri(context, uri)
+                onAction(TriageAction.RunAiTriage(capturedBitmap))
+            }
         }
-    }
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Column {
@@ -152,17 +155,19 @@ private fun AiTriageControls(
             onValueChange = { onAction(TriageAction.UpdateAiNotes(it)) },
             label = { Text(stringResource(R.string.macro_ai_notes_hint)) },
             singleLine = true,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("input_ai_notes"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .testTag("input_ai_notes"),
         )
         Button(
             onClick = onCaptureAnalyze,
             enabled = !state.aiAnalyzing,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .testTag("btn_capture_analyze_ai"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("btn_capture_analyze_ai"),
         ) {
             Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
@@ -171,10 +176,11 @@ private fun AiTriageControls(
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
                 onClick = onPickPhoto,
-                modifier = Modifier
-                    .weight(1f)
-                    .height(48.dp)
-                    .testTag("btn_pick_leaf_photo"),
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .testTag("btn_pick_leaf_photo"),
             ) {
                 Icon(Icons.Rounded.PhotoLibrary, contentDescription = null)
                 Spacer(modifier = Modifier.width(6.dp))
@@ -189,10 +195,11 @@ private fun AiTriageControls(
                         ),
                     )
                 },
-                modifier = Modifier
-                    .weight(1f)
-                    .height(48.dp)
-                    .testTag("btn_sample_blight"),
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .testTag("btn_sample_blight"),
             ) {
                 Text(stringResource(R.string.macro_sample_blight))
             }
@@ -203,11 +210,12 @@ private fun AiTriageControls(
 @Composable
 private fun ProAiLockedBanner(onUnlock: () -> Unit) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-            .padding(14.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
@@ -217,10 +225,11 @@ private fun ProAiLockedBanner(onUnlock: () -> Unit) {
         )
         Button(
             onClick = onUnlock,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .testTag("btn_unlock_pro_ai"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("btn_unlock_pro_ai"),
         ) {
             Text(stringResource(R.string.macro_unlock_pro))
         }
@@ -237,20 +246,22 @@ private fun MacroReticleCard(
     onZoomChange: (Float) -> Unit,
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(0.45f), RoundedCornerShape(20.dp))
-            .padding(14.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(20.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .border(1.dp, MaterialTheme.colorScheme.outline.copy(0.45f), RoundedCornerShape(20.dp))
+                .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(220.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(MaterialTheme.colorScheme.surface),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(220.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(MaterialTheme.colorScheme.surface),
             contentAlignment = Alignment.Center,
         ) {
             if (hasCameraPermission) {
@@ -292,9 +303,10 @@ private fun CameraPermissionPlaceholder(onRequestCamera: () -> Unit) {
         )
         Button(
             onClick = onRequestCamera,
-            modifier = Modifier
-                .height(48.dp)
-                .testTag("btn_grant_camera"),
+            modifier =
+                Modifier
+                    .height(48.dp)
+                    .testTag("btn_grant_camera"),
         ) {
             Text(stringResource(R.string.macro_grant_camera))
         }
@@ -315,9 +327,10 @@ private fun MacroTorchZoomControls(
     ) {
         OutlinedButton(
             onClick = onToggleTorch,
-            modifier = Modifier
-                .height(48.dp)
-                .testTag("btn_macro_torch"),
+            modifier =
+                Modifier
+                    .height(48.dp)
+                    .testTag("btn_macro_torch"),
         ) {
             Icon(
                 imageVector = if (torchOn) Icons.Rounded.FlashlightOn else Icons.Rounded.FlashlightOff,
@@ -355,15 +368,17 @@ private fun CameraXMacroViewport(
             {
                 runCatching {
                     val provider = future.get()
-                    val preview = Preview.Builder().build().also { p ->
-                        p.surfaceProvider = previewView.surfaceProvider
-                    }
+                    val preview =
+                        Preview.Builder().build().also { p ->
+                            p.surfaceProvider = previewView.surfaceProvider
+                        }
                     provider.unbindAll()
-                    boundCamera = provider.bindToLifecycle(
-                        lifecycleOwner,
-                        CameraSelector.DEFAULT_BACK_CAMERA,
-                        preview,
-                    )
+                    boundCamera =
+                        provider.bindToLifecycle(
+                            lifecycleOwner,
+                            CameraSelector.DEFAULT_BACK_CAMERA,
+                            preview,
+                        )
                 }
             },
             executor,
@@ -386,22 +401,24 @@ private fun CameraXMacroViewport(
 @Composable
 private fun AiReportCard(report: AiLesionReport) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.5.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(18.dp))
-            .padding(16.dp)
-            .testTag("card_ai_report"),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(18.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .border(1.5.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(18.dp))
+                .padding(16.dp)
+                .testTag("card_ai_report"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = RoundedCornerShape(8.dp)) {
             Text(
-                text = if (report.isOfflineFallback) {
-                    stringResource(R.string.macro_offline_fallback_badge)
-                } else {
-                    stringResource(R.string.macro_live_ai_badge)
-                },
+                text =
+                    if (report.isOfflineFallback) {
+                        stringResource(R.string.macro_offline_fallback_badge)
+                    } else {
+                        stringResource(R.string.macro_live_ai_badge)
+                    },
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -423,12 +440,16 @@ private fun AiReportCard(report: AiLesionReport) {
     }
 }
 
-private fun decodeBitmapFromUri(context: android.content.Context, uri: Uri): Bitmap? = runCatching {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-        val source = ImageDecoder.createSource(context.contentResolver, uri)
-        ImageDecoder.decodeBitmap(source)
-    } else {
-        @Suppress("DEPRECATION")
-        MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
-    }
-}.getOrNull()
+private fun decodeBitmapFromUri(
+    context: android.content.Context,
+    uri: Uri,
+): Bitmap? =
+    runCatching {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val source = ImageDecoder.createSource(context.contentResolver, uri)
+            ImageDecoder.decodeBitmap(source)
+        } else {
+            @Suppress("DEPRECATION")
+            MediaStore.Images.Media.getBitmap(context.contentResolver, uri)
+        }
+    }.getOrNull()

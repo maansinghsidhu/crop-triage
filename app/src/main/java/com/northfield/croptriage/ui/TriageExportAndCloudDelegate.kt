@@ -46,23 +46,25 @@ internal class TriageExportAndCloudDelegate(
     private val prefsRepo: UserPreferencesRepository,
     private val cloudRepo: CropCloudSyncRepository,
 ) {
-    fun buildBackupPayload(state: TriageUiState): CloudBackupPayload = CloudBackupPayload(
-        exportedAtMillis = System.currentTimeMillis(),
-        beds = state.bedSnapshots(),
-        treatments = state.treatmentSnapshots(),
-        diagnoses = state.diagnoses.map {
-            DiagnosisSnapshot(
-                it.id,
-                it.cropId,
-                it.cropName,
-                it.conditionId,
-                it.conditionName,
-                it.category,
-                it.confidencePercent,
-                it.createdAtMillis,
-            )
-        },
-    )
+    fun buildBackupPayload(state: TriageUiState): CloudBackupPayload =
+        CloudBackupPayload(
+            exportedAtMillis = System.currentTimeMillis(),
+            beds = state.bedSnapshots(),
+            treatments = state.treatmentSnapshots(),
+            diagnoses =
+                state.diagnoses.map {
+                    DiagnosisSnapshot(
+                        it.id,
+                        it.cropId,
+                        it.cropName,
+                        it.conditionId,
+                        it.conditionName,
+                        it.category,
+                        it.confidencePercent,
+                        it.createdAtMillis,
+                    )
+                },
+        )
 
     suspend fun generatePdf(state: TriageUiState): Result<File> =
         CompliancePdfExporter.exportCompliancePdf(context, state.bedSnapshots(), state.treatmentSnapshots())
@@ -99,17 +101,17 @@ internal class TriageExportAndCloudDelegate(
 
     suspend fun signOut(): CloudAuthStatus = cloudRepo.signOut()
 
-    suspend fun syncBackup(state: TriageUiState): Result<String> =
-        cloudRepo.pushBackup(buildBackupPayload(state))
+    suspend fun syncBackup(state: TriageUiState): Result<String> = cloudRepo.pushBackup(buildBackupPayload(state))
 
     fun postTestPhiAlert(state: TriageUiState): String {
-        val posted = PhiNotificationHelper.postPhiAlert(
-            context = context,
-            cropName = state.evaluation.crop.name,
-            bedName = state.beds.firstOrNull()?.name ?: "Kitchen Bed A",
-            phiDays = state.dilution.phiDays,
-            safeHarvestMillis = state.dilution.safeHarvestEpochMillis,
-        )
+        val posted =
+            PhiNotificationHelper.postPhiAlert(
+                context = context,
+                cropName = state.evaluation.crop.name,
+                bedName = state.beds.firstOrNull()?.name ?: "Kitchen Bed A",
+                phiDays = state.dilution.phiDays,
+                safeHarvestMillis = state.dilution.safeHarvestEpochMillis,
+            )
         return if (posted) {
             "PHI harvest clearance alert sent"
         } else {
@@ -118,8 +120,9 @@ internal class TriageExportAndCloudDelegate(
     }
 
     suspend fun logTreatment(current: TriageUiState): Pair<List<DiagnosisLogEntity>, String> {
-        val activeBed = current.beds.firstOrNull { it.id == current.preferences.activeBedId }
-            ?: current.beds.firstOrNull()
+        val activeBed =
+            current.beds.firstOrNull { it.id == current.preferences.activeBedId }
+                ?: current.beds.firstOrNull()
         val bedId = activeBed?.id ?: "bed_default_main"
         val bedName = activeBed?.name ?: "Kitchen Bed A"
         val now = System.currentTimeMillis()
@@ -181,7 +184,11 @@ internal class TriageExportAndCloudDelegate(
         return dao.getDiagnosesOnce() to "Logged ${calc.input.name} (${calc.phiDays}d PHI) to $bedName"
     }
 
-    suspend fun addBed(current: TriageUiState, name: String, cropName: String): String {
+    suspend fun addBed(
+        current: TriageUiState,
+        name: String,
+        cropName: String,
+    ): String {
         val cleanName = name.trim().ifBlank { "Bed ${current.beds.size + 1}" }
         val cleanCrop = cropName.trim().ifBlank { current.evaluation.crop.name }
         val newId = "bed_${UUID.randomUUID()}"

@@ -48,20 +48,22 @@ fun SettingsScreen(
     val activity = context as? Activity
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium)
         SettingsToggleRow(
             title = stringResource(R.string.settings_units_label),
-            subtitle = if (state.preferences.isMetricUnits) {
-                stringResource(R.string.settings_units_metric)
-            } else {
-                stringResource(R.string.settings_units_us)
-            },
+            subtitle =
+                if (state.preferences.isMetricUnits) {
+                    stringResource(R.string.settings_units_metric)
+                } else {
+                    stringResource(R.string.settings_units_us)
+                },
             checked = state.preferences.isMetricUnits,
             onCheckedChange = { onAction(TriageAction.SetMetricUnits(it)) },
             testTag = "switch_metric_units",
@@ -99,21 +101,23 @@ private fun CloudSyncCard(
     onAction: (TriageAction) -> Unit,
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(0.4f), RoundedCornerShape(16.dp))
-            .padding(14.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .border(1.dp, MaterialTheme.colorScheme.outline.copy(0.4f), RoundedCornerShape(16.dp))
+                .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(text = stringResource(R.string.settings_cloud_title), style = MaterialTheme.typography.titleMedium)
         Text(
-            text = if (state.cloudStatus.isSignedIn) {
-                stringResource(R.string.settings_cloud_signed_in, state.cloudStatus.email)
-            } else {
-                stringResource(R.string.settings_cloud_signed_out)
-            },
+            text =
+                if (state.cloudStatus.isSignedIn) {
+                    stringResource(R.string.settings_cloud_signed_in, state.cloudStatus.email)
+                } else {
+                    stringResource(R.string.settings_cloud_signed_out)
+                },
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -121,19 +125,21 @@ private fun CloudSyncCard(
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = { onAction(TriageAction.SyncCloud) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(48.dp)
-                        .testTag("btn_sync_cloud"),
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("btn_sync_cloud"),
                 ) {
                     Text(stringResource(R.string.settings_btn_sync_now))
                 }
                 OutlinedButton(
                     onClick = { onAction(TriageAction.SignOut) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(48.dp)
-                        .testTag("btn_sign_out"),
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .height(48.dp)
+                            .testTag("btn_sign_out"),
                 ) {
                     Text(stringResource(R.string.settings_btn_sign_out))
                 }
@@ -141,10 +147,11 @@ private fun CloudSyncCard(
         } else {
             OutlinedButton(
                 onClick = { activity?.let { onAction(TriageAction.SignInGoogle(it)) } },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp)
-                    .testTag("btn_google_signin"),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(48.dp)
+                        .testTag("btn_google_signin"),
             ) {
                 Text(stringResource(R.string.settings_btn_google_signin))
             }
@@ -153,23 +160,28 @@ private fun CloudSyncCard(
 }
 
 @Composable
-private fun BackupButtonsRow(onExportJsonBackup: () -> Unit, onImportJsonBackup: () -> Unit) {
+private fun BackupButtonsRow(
+    onExportJsonBackup: () -> Unit,
+    onImportJsonBackup: () -> Unit,
+) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
             onClick = onExportJsonBackup,
-            modifier = Modifier
-                .weight(1f)
-                .height(48.dp)
-                .testTag("btn_export_json"),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .height(48.dp)
+                    .testTag("btn_export_json"),
         ) {
             Text(stringResource(R.string.settings_export_json))
         }
         OutlinedButton(
             onClick = onImportJsonBackup,
-            modifier = Modifier
-                .weight(1f)
-                .height(48.dp)
-                .testTag("btn_import_json"),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .height(48.dp)
+                    .testTag("btn_import_json"),
         ) {
             Text(stringResource(R.string.settings_import_json))
         }
@@ -185,28 +197,31 @@ private fun SettingsFooterActions(
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedButton(
             onClick = onTestPhi,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .testTag("btn_test_phi_alert"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("btn_test_phi_alert"),
         ) {
             Text(stringResource(R.string.settings_notifications_test))
         }
         Button(
             onClick = onOpenPaywall,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .testTag("btn_open_paywall"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("btn_open_paywall"),
         ) {
             Text(stringResource(R.string.paywall_title))
         }
         OutlinedButton(
             onClick = onOpenPrivacy,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .testTag("btn_privacy_policy"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("btn_privacy_policy"),
         ) {
             Text(stringResource(R.string.settings_privacy_link))
         }
@@ -223,11 +238,12 @@ private fun SettingsToggleRow(
     testTag: String,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .padding(14.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .padding(14.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

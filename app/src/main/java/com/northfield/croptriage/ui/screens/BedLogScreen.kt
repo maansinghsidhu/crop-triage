@@ -70,9 +70,10 @@ fun BedLogScreen(
     var deleteCandidate by remember { mutableStateOf<TreatmentLogEntity?>(null) }
 
     LazyColumn(
-        modifier = modifier
-            .fillMaxSize()
-            .testTag("lazy_beds"),
+        modifier =
+            modifier
+                .fillMaxSize()
+                .testTag("lazy_beds"),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -149,9 +150,10 @@ private fun BedLogHeader(onAddClick: () -> Unit) {
         )
         OutlinedButton(
             onClick = onAddClick,
-            modifier = Modifier
-                .height(48.dp)
-                .testTag("btn_add_bed"),
+            modifier =
+                Modifier
+                    .height(48.dp)
+                    .testTag("btn_add_bed"),
         ) {
             Icon(Icons.Rounded.Add, contentDescription = null)
             Spacer(modifier = Modifier.width(4.dp))
@@ -171,24 +173,26 @@ private fun BedChipsRow(
             val selected = bed.id == activeBedId
             Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = if (selected) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainer
-                },
-                modifier = Modifier
-                    .border(
-                        1.dp,
-                        if (selected) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.outline.copy(0.45f)
-                        },
-                        RoundedCornerShape(14.dp),
-                    )
-                    .clip(RoundedCornerShape(14.dp))
-                    .clickable { onSelect(bed.id) }
-                    .testTag("bed_chip_${bed.id}"),
+                color =
+                    if (selected) {
+                        MaterialTheme.colorScheme.primaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainer
+                    },
+                modifier =
+                    Modifier
+                        .border(
+                            1.dp,
+                            if (selected) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.outline.copy(0.45f)
+                            },
+                            RoundedCornerShape(14.dp),
+                        )
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable { onSelect(bed.id) }
+                        .testTag("bed_chip_${bed.id}"),
             ) {
                 Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                     Text(text = bed.name, style = MaterialTheme.typography.labelLarge)
@@ -213,10 +217,11 @@ private fun ExportButtonsSection(
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
                 onClick = onShareCsv,
-                modifier = Modifier
-                    .weight(1f)
-                    .height(48.dp)
-                    .testTag("btn_export_csv"),
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .testTag("btn_export_csv"),
             ) {
                 Icon(Icons.Rounded.Share, contentDescription = null)
                 Spacer(modifier = Modifier.width(4.dp))
@@ -224,20 +229,22 @@ private fun ExportButtonsSection(
             }
             OutlinedButton(
                 onClick = onSharePlainText,
-                modifier = Modifier
-                    .weight(1f)
-                    .height(48.dp)
-                    .testTag("btn_export_text"),
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .height(48.dp)
+                        .testTag("btn_export_text"),
             ) {
                 Text(stringResource(R.string.beds_export_text))
             }
         }
         Button(
             onClick = onGeneratePdf,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-                .testTag("btn_export_pdf"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("btn_export_pdf"),
         ) {
             Icon(Icons.Rounded.PictureAsPdf, contentDescription = null)
             Spacer(modifier = Modifier.width(8.dp))
@@ -274,12 +281,13 @@ private fun ConfirmDeleteDialog(
 @Composable
 private fun EmptyLedgerCard(onStartTriage: () -> Unit) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .padding(20.dp)
-            .testTag("card_beds_empty"),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(18.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .padding(20.dp)
+                .testTag("card_beds_empty"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(text = stringResource(R.string.beds_empty_title), style = MaterialTheme.typography.titleMedium)
@@ -295,19 +303,23 @@ private fun EmptyLedgerCard(onStartTriage: () -> Unit) {
 }
 
 @Composable
-private fun TreatmentLogCard(log: TreatmentLogEntity, onDeleteClick: () -> Unit) {
+private fun TreatmentLogCard(
+    log: TreatmentLogEntity,
+    onDeleteClick: () -> Unit,
+) {
     val dateFormat = remember { SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()) }
     val safeDate = dateFormat.format(Date(log.safeHarvestMillis))
     val daysLeft = IpmDilutionEngine.remainingPhiDays(log.safeHarvestMillis, System.currentTimeMillis())
 
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(0.4f), RoundedCornerShape(16.dp))
-            .padding(14.dp)
-            .testTag("card_treatment_log"),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .border(1.dp, MaterialTheme.colorScheme.outline.copy(0.4f), RoundedCornerShape(16.dp))
+                .padding(14.dp)
+                .testTag("card_treatment_log"),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -324,11 +336,12 @@ private fun TreatmentLogCard(log: TreatmentLogEntity, onDeleteClick: () -> Unit)
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = if (daysLeft == 0) {
-                    stringResource(R.string.widget_clear_now)
-                } else {
-                    "${stringResource(R.string.ipm_safe_harvest_date, safeDate)} ($daysLeft d)"
-                },
+                text =
+                    if (daysLeft == 0) {
+                        stringResource(R.string.widget_clear_now)
+                    } else {
+                        "${stringResource(R.string.ipm_safe_harvest_date, safeDate)} ($daysLeft d)"
+                    },
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.secondary,
             )
@@ -341,7 +354,11 @@ private fun TreatmentLogCard(log: TreatmentLogEntity, onDeleteClick: () -> Unit)
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-private fun AddBedDialog(defaultCrop: String, onDismiss: () -> Unit, onSave: (String, String) -> Unit) {
+private fun AddBedDialog(
+    defaultCrop: String,
+    onDismiss: () -> Unit,
+    onSave: (String, String) -> Unit,
+) {
     var name by remember { mutableStateOf("") }
     var crop by remember { mutableStateOf(defaultCrop) }
 

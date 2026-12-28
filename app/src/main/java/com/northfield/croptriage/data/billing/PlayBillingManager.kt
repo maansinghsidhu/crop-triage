@@ -50,23 +50,27 @@ data class BillingUiState(
     val products: Map<String, BillingProductInfo> = defaultFallbackProducts(),
 ) {
     companion object {
-        fun defaultFallbackProducts(): Map<String, BillingProductInfo> = mapOf(
-            BillingProducts.PRO_YEARLY to BillingProductInfo(
-                productId = BillingProducts.PRO_YEARLY,
-                formattedPrice = "$24.99 / yr",
-                isSubscription = true,
-            ),
-            BillingProducts.PRO_MONTHLY to BillingProductInfo(
-                productId = BillingProducts.PRO_MONTHLY,
-                formattedPrice = "$3.99 / mo",
-                isSubscription = true,
-            ),
-            BillingProducts.PRO_LIFETIME to BillingProductInfo(
-                productId = BillingProducts.PRO_LIFETIME,
-                formattedPrice = "$49.99",
-                isSubscription = false,
-            ),
-        )
+        fun defaultFallbackProducts(): Map<String, BillingProductInfo> =
+            mapOf(
+                BillingProducts.PRO_YEARLY to
+                    BillingProductInfo(
+                        productId = BillingProducts.PRO_YEARLY,
+                        formattedPrice = "$24.99 / yr",
+                        isSubscription = true,
+                    ),
+                BillingProducts.PRO_MONTHLY to
+                    BillingProductInfo(
+                        productId = BillingProducts.PRO_MONTHLY,
+                        formattedPrice = "$3.99 / mo",
+                        isSubscription = true,
+                    ),
+                BillingProducts.PRO_LIFETIME to
+                    BillingProductInfo(
+                        productId = BillingProducts.PRO_LIFETIME,
+                        formattedPrice = "$49.99",
+                        isSubscription = false,
+                    ),
+            )
     }
 }
 
@@ -74,60 +78,65 @@ private suspend fun queryProductGroupAsync(
     client: BillingClient,
     ids: List<String>,
     productType: String,
-): List<ProductDetails> = suspendCancellableCoroutine { cont ->
-    val products = ids.map { id ->
-        QueryProductDetailsParams.Product.newBuilder()
-            .setProductId(id)
-            .setProductType(productType)
-            .build()
-    }
-    val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
-    client.queryProductDetailsAsync(params) { result, queryResult ->
-        if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-            cont.resume(queryResult.productDetailsList)
-        } else {
-            cont.resume(emptyList())
+): List<ProductDetails> =
+    suspendCancellableCoroutine { cont ->
+        val products =
+            ids.map { id ->
+                QueryProductDetailsParams.Product.newBuilder()
+                    .setProductId(id)
+                    .setProductType(productType)
+                    .build()
+            }
+        val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
+        client.queryProductDetailsAsync(params) { result, queryResult ->
+            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                cont.resume(queryResult.productDetailsList)
+            } else {
+                cont.resume(emptyList())
+            }
         }
     }
-}
 
 private suspend fun queryPurchasesGroupAsync(
     client: BillingClient,
     productType: String,
-): List<Purchase> = suspendCancellableCoroutine { cont ->
-    val params = QueryPurchasesParams.newBuilder().setProductType(productType).build()
-    client.queryPurchasesAsync(params) { result, list ->
-        if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-            cont.resume(list)
-        } else {
-            cont.resume(emptyList())
+): List<Purchase> =
+    suspendCancellableCoroutine { cont ->
+        val params = QueryPurchasesParams.newBuilder().setProductType(productType).build()
+        client.queryPurchasesAsync(params) { result, list ->
+            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                cont.resume(list)
+            } else {
+                cont.resume(emptyList())
+            }
         }
     }
-}
 
-private suspend fun acknowledgePurchaseAsync(client: BillingClient, purchaseToken: String) =
-    suspendCancellableCoroutine { cont ->
-        val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchaseToken).build()
-        client.acknowledgePurchase(params) { cont.resume(Unit) }
-    }
+private suspend fun acknowledgePurchaseAsync(
+    client: BillingClient,
+    purchaseToken: String,
+) = suspendCancellableCoroutine { cont ->
+    val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchaseToken).build()
+    client.acknowledgePurchase(params) { cont.resume(Unit) }
+}
 
 class PlayBillingManager(
     context: Context,
     private val preferencesRepository: UserPreferencesRepository,
 ) : PurchasesUpdatedListener {
-
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val stateFlow = MutableStateFlow(BillingUiState())
     val billingState: StateFlow<BillingUiState> = stateFlow.asStateFlow()
 
-    private val billingClient: BillingClient? = runCatching {
-        val pendingParams = PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()
-        BillingClient.newBuilder(context.applicationContext)
-            .setListener(this)
-            .enablePendingPurchases(pendingParams)
-            .enableAutoServiceReconnection()
-            .build()
-    }.getOrNull()
+    private val billingClient: BillingClient? =
+        runCatching {
+            val pendingParams = PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()
+            BillingClient.newBuilder(context.applicationContext)
+                .setListener(this)
+                .enablePendingPurchases(pendingParams)
+                .enableAutoServiceReconnection()
+                .build()
+        }.getOrNull()
 
     fun startConnectionAndSync() {
         val client = billingClient ?: return
@@ -139,10 +148,11 @@ class PlayBillingManager(
             object : BillingClientStateListener {
                 override fun onBillingSetupFinished(result: BillingResult) {
                     val connected = result.responseCode == BillingClient.BillingResponseCode.OK
-                    stateFlow.value = stateFlow.value.copy(
-                        isStoreConnected = connected,
-                        statusNote = if (connected) "" else result.debugMessage,
-                    )
+                    stateFlow.value =
+                        stateFlow.value.copy(
+                            isStoreConnected = connected,
+                            statusNote = if (connected) "" else result.debugMessage,
+                        )
                     if (connected) {
                         scope.launch { refreshAll(client) }
                     }
@@ -167,9 +177,10 @@ class PlayBillingManager(
     fun restorePurchases() {
         val client = billingClient
         if (client == null || !client.isReady) {
-            stateFlow.value = stateFlow.value.copy(
-                statusNote = "Google Play Billing unavailable in offline environment.",
-            )
+            stateFlow.value =
+                stateFlow.value.copy(
+                    statusNote = "Google Play Billing unavailable in offline environment.",
+                )
             startConnectionAndSync()
             return
         }
@@ -180,18 +191,23 @@ class PlayBillingManager(
         }
     }
 
-    fun launchPurchase(activity: Activity, productId: String) {
+    fun launchPurchase(
+        activity: Activity,
+        productId: String,
+    ) {
         val client = billingClient
         val info = stateFlow.value.products[productId]
         val details = info?.productDetails
         if (client == null || !client.isReady || details == null) {
-            stateFlow.value = stateFlow.value.copy(
-                statusNote = "Play Store catalog not connected on this device.",
-            )
+            stateFlow.value =
+                stateFlow.value.copy(
+                    statusNote = "Play Store catalog not connected on this device.",
+                )
             return
         }
-        val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
-            .setProductDetails(details)
+        val productParamsBuilder =
+            BillingFlowParams.ProductDetailsParams.newBuilder()
+                .setProductDetails(details)
         if (info.isSubscription) {
             val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
             if (offerToken.isNullOrBlank()) {
@@ -200,18 +216,23 @@ class PlayBillingManager(
             }
             productParamsBuilder.setOfferToken(offerToken)
         }
-        val flowParams = BillingFlowParams.newBuilder()
-            .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
-            .build()
+        val flowParams =
+            BillingFlowParams.newBuilder()
+                .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
+                .build()
         client.launchBillingFlow(activity, flowParams)
     }
 
-    override fun onPurchasesUpdated(result: BillingResult, purchases: MutableList<Purchase>?) {
+    override fun onPurchasesUpdated(
+        result: BillingResult,
+        purchases: MutableList<Purchase>?,
+    ) {
         val client = billingClient
         when (result.responseCode) {
-            BillingClient.BillingResponseCode.OK -> if (client != null) {
-                scope.launch { processPurchases(client, purchases.orEmpty()) }
-            }
+            BillingClient.BillingResponseCode.OK ->
+                if (client != null) {
+                    scope.launch { processPurchases(client, purchases.orEmpty()) }
+                }
             BillingClient.BillingResponseCode.USER_CANCELED -> {
                 stateFlow.value = stateFlow.value.copy(statusNote = "Purchase canceled.")
             }
@@ -231,14 +252,16 @@ class PlayBillingManager(
         val inApp = queryProductGroupAsync(client, BillingProducts.inAppIds, BillingClient.ProductType.INAPP)
         val merged = stateFlow.value.products.toMutableMap()
         subs.forEach { details ->
-            val price = details.subscriptionOfferDetails?.firstOrNull()
-                ?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice
-                ?: merged[details.productId]?.formattedPrice.orEmpty()
+            val price =
+                details.subscriptionOfferDetails?.firstOrNull()
+                    ?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice
+                    ?: merged[details.productId]?.formattedPrice.orEmpty()
             merged[details.productId] = BillingProductInfo(details.productId, price, true, details)
         }
         inApp.forEach { details ->
-            val price = details.oneTimePurchaseOfferDetails?.formattedPrice
-                ?: merged[details.productId]?.formattedPrice.orEmpty()
+            val price =
+                details.oneTimePurchaseOfferDetails?.formattedPrice
+                    ?: merged[details.productId]?.formattedPrice.orEmpty()
             merged[details.productId] = BillingProductInfo(details.productId, price, false, details)
         }
         stateFlow.value = stateFlow.value.copy(products = merged)
@@ -250,17 +273,21 @@ class PlayBillingManager(
         processPurchases(client, subs + inApp)
     }
 
-    private suspend fun processPurchases(client: BillingClient, purchases: List<Purchase>) {
+    private suspend fun processPurchases(
+        client: BillingClient,
+        purchases: List<Purchase>,
+    ) {
         var activePro = false
         var pending = false
         var activePlan = ""
 
         for (purchase in purchases) {
-            val matchesPro = purchase.products.any {
-                it == BillingProducts.PRO_MONTHLY ||
-                    it == BillingProducts.PRO_YEARLY ||
-                    it == BillingProducts.PRO_LIFETIME
-            }
+            val matchesPro =
+                purchase.products.any {
+                    it == BillingProducts.PRO_MONTHLY ||
+                        it == BillingProducts.PRO_YEARLY ||
+                        it == BillingProducts.PRO_LIFETIME
+                }
             if (!matchesPro) continue
 
             when (purchase.purchaseState) {
@@ -277,10 +304,11 @@ class PlayBillingManager(
         }
 
         preferencesRepository.setPlayEntitlement(activePro, activePlan, pending)
-        stateFlow.value = stateFlow.value.copy(
-            isPlayProActive = activePro,
-            isPendingPurchase = pending,
-            activePlanId = activePlan,
-        )
+        stateFlow.value =
+            stateFlow.value.copy(
+                isPlayProActive = activePro,
+                isPendingPurchase = pending,
+                activePlanId = activePlan,
+            )
     }
 }

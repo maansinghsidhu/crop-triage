@@ -15,10 +15,11 @@ object ExportSanitizer {
     const val MAX_IMPORT_DIAGNOSES = 2_000
 
     private val dangerousFormulaPrefixes = setOf('=', '+', '-', '@', '\t', '\r')
-    private val json = Json {
-        ignoreUnknownKeys = true
-        prettyPrint = true
-    }
+    private val json =
+        Json {
+            ignoreUnknownKeys = true
+            prettyPrint = true
+        }
 
     private fun startsWithFormulaPrefix(raw: String): Boolean {
         val firstRaw = raw.firstOrNull()
@@ -37,30 +38,32 @@ object ExportSanitizer {
         logs: List<TreatmentLogSnapshot>,
     ): String {
         val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-        val header = listOf(
-            "Bed",
-            "Crop",
-            "Condition",
-            "OMRI Input",
-            "Dose",
-            "PHI Days",
-            "Applied Date",
-            "Safe Harvest Date",
-        ).joinToString(",") { sanitizeCsvCell(it) }
-
-        val rows = logs.map { log ->
-            val bedName = beds.firstOrNull { it.id == log.bedId }?.name ?: log.bedName
+        val header =
             listOf(
-                bedName,
-                log.cropName,
-                log.conditionName,
-                log.inputName,
-                log.doseSummary,
-                log.phiDays.toString(),
-                dateFormat.format(Date(log.appliedAtMillis)),
-                dateFormat.format(Date(log.safeHarvestMillis)),
+                "Bed",
+                "Crop",
+                "Condition",
+                "OMRI Input",
+                "Dose",
+                "PHI Days",
+                "Applied Date",
+                "Safe Harvest Date",
             ).joinToString(",") { sanitizeCsvCell(it) }
-        }
+
+        val rows =
+            logs.map { log ->
+                val bedName = beds.firstOrNull { it.id == log.bedId }?.name ?: log.bedName
+                listOf(
+                    bedName,
+                    log.cropName,
+                    log.conditionName,
+                    log.inputName,
+                    log.doseSummary,
+                    log.phiDays.toString(),
+                    dateFormat.format(Date(log.appliedAtMillis)),
+                    dateFormat.format(Date(log.safeHarvestMillis)),
+                ).joinToString(",") { sanitizeCsvCell(it) }
+            }
         return (listOf(header) + rows).joinToString("\n")
     }
 
@@ -72,10 +75,11 @@ object ExportSanitizer {
         if (logs.isEmpty()) {
             return "CropTriage Garden Ledger: No treatments logged yet (${beds.size} active bed(s))."
         }
-        val lines = mutableListOf(
-            "CropTriage Organic IPM & PHI Schedule",
-            "=====================================",
-        )
+        val lines =
+            mutableListOf(
+                "CropTriage Organic IPM & PHI Schedule",
+                "=====================================",
+            )
         logs.forEach { log ->
             val safeDate = dateFormat.format(Date(log.safeHarvestMillis))
             lines.add(
