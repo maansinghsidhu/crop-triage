@@ -23,7 +23,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -166,7 +166,7 @@ private fun AiTriageControls(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_capture_analyze_ai"),
         ) {
             Icon(Icons.Rounded.AutoAwesome, contentDescription = null)
@@ -179,7 +179,7 @@ private fun AiTriageControls(
                 modifier =
                     Modifier
                         .weight(1f)
-                        .height(48.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("btn_pick_leaf_photo"),
             ) {
                 Icon(Icons.Rounded.PhotoLibrary, contentDescription = null)
@@ -198,7 +198,7 @@ private fun AiTriageControls(
                 modifier =
                     Modifier
                         .weight(1f)
-                        .height(48.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("btn_sample_blight"),
             ) {
                 Text(stringResource(R.string.macro_sample_blight))
@@ -228,7 +228,7 @@ private fun ProAiLockedBanner(onUnlock: () -> Unit) {
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_unlock_pro_ai"),
         ) {
             Text(stringResource(R.string.macro_unlock_pro))
@@ -259,7 +259,7 @@ private fun MacroReticleCard(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .height(220.dp)
+                    .heightIn(min = 220.dp)
                     .clip(RoundedCornerShape(14.dp))
                     .background(MaterialTheme.colorScheme.surface),
             contentAlignment = Alignment.Center,
@@ -305,7 +305,7 @@ private fun CameraPermissionPlaceholder(onRequestCamera: () -> Unit) {
             onClick = onRequestCamera,
             modifier =
                 Modifier
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_grant_camera"),
         ) {
             Text(stringResource(R.string.macro_grant_camera))
@@ -329,7 +329,7 @@ private fun MacroTorchZoomControls(
             onClick = onToggleTorch,
             modifier =
                 Modifier
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_macro_torch"),
         ) {
             Icon(

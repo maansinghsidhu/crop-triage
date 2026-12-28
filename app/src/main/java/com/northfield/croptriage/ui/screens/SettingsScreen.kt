@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -129,7 +130,7 @@ private fun CloudSyncCard(
                     modifier =
                         Modifier
                             .weight(1f)
-                            .height(48.dp)
+                            .heightIn(min = 48.dp)
                             .testTag("btn_sync_cloud"),
                 ) {
                     Text(stringResource(R.string.settings_btn_sync_now))
@@ -139,7 +140,7 @@ private fun CloudSyncCard(
                     modifier =
                         Modifier
                             .weight(1f)
-                            .height(48.dp)
+                            .heightIn(min = 48.dp)
                             .testTag("btn_sign_out"),
                 ) {
                     Text(stringResource(R.string.settings_btn_sign_out))
@@ -151,7 +152,7 @@ private fun CloudSyncCard(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .height(48.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("btn_google_signin"),
             ) {
                 Text(stringResource(R.string.settings_btn_google_signin))
@@ -171,7 +172,7 @@ private fun BackupButtonsRow(
             modifier =
                 Modifier
                     .weight(1f)
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_export_json"),
         ) {
             Text(stringResource(R.string.settings_export_json))
@@ -181,7 +182,7 @@ private fun BackupButtonsRow(
             modifier =
                 Modifier
                     .weight(1f)
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_import_json"),
         ) {
             Text(stringResource(R.string.settings_import_json))
@@ -201,7 +202,7 @@ private fun SettingsFooterActions(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_test_phi_alert"),
         ) {
             Text(stringResource(R.string.settings_notifications_test))
@@ -211,7 +212,7 @@ private fun SettingsFooterActions(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_open_paywall"),
         ) {
             Text(stringResource(R.string.paywall_title))
@@ -221,7 +222,7 @@ private fun SettingsFooterActions(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_privacy_policy"),
         ) {
             Text(stringResource(R.string.settings_privacy_link))

@@ -1,0 +1,30 @@
+appId: com.northfield.croptriage
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Symptom Triage Tree"
+- tapOn:
+    id: "nav_ipm"
+- assertVisible: "Organic IPM Mixer & PHI"
+- assertVisible:
+    id: "card_dilution_result"
+- assertVisible: "Exact Tank Dose"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_ipm_log"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "btn_save_ipm_log"
+- takeScreenshot: "02-organic-ipm-dilution-and-phi"
+- tapOn:
+    id: "nav_beds"
+- assertVisible: "Garden Bed & PHI Ledger"
+- scrollUntilVisible:
+    element:
+      id: "card_treatment_log"
+    direction: DOWN
+    timeout: 30000
+- assertVisible:
+    id: "card_treatment_log"
+- takeScreenshot: "02-bed-log-persisted"

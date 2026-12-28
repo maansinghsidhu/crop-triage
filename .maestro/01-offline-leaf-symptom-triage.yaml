@@ -1,0 +1,26 @@
+appId: com.northfield.croptriage
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Symptom Triage Tree"
+- assertVisible:
+    id: "badge_tier_status"
+- assertVisible: "Free"
+- assertVisible:
+    id: "canvas_leaf_atlas"
+- tapOn:
+    id: "zone_new_upper"
+- scrollUntilVisible:
+    element:
+      id: "pattern_BLOSSOM_ROT"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "pattern_BLOSSOM_ROT"
+- scrollUntilVisible:
+    element:
+      id: "diagnosis_title"
+    direction: DOWN
+    timeout: 30000
+- assertVisible: "Calcium (Ca) Lockout / Blossom-End Rot"
+- takeScreenshot: "01-offline-leaf-symptom-triage"
