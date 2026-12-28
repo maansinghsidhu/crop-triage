@@ -95,20 +95,22 @@ object PhiNotificationHelper {
                 .setAutoCancel(true)
                 .build()
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val status =
+        val permitted =
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
                 ContextCompat.checkSelfPermission(
                     context,
                     Manifest.permission.POST_NOTIFICATIONS,
-                )
-            if (status != PackageManager.PERMISSION_GRANTED) return false
-        }
+                ) == PackageManager.PERMISSION_GRANTED
 
         val notificationId = NOTIFICATION_ID_BASE + (cropName.hashCode() and 0xFF)
-        return try {
-            NotificationManagerCompat.from(context).notify(notificationId, notification)
-            true
-        } catch (_: SecurityException) {
+        return if (permitted) {
+            try {
+                NotificationManagerCompat.from(context).notify(notificationId, notification)
+                true
+            } catch (_: SecurityException) {
+                false
+            }
+        } else {
             false
         }
     }
