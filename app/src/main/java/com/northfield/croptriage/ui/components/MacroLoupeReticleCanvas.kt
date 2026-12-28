@@ -15,7 +15,7 @@ fun MacroLoupeReticleCanvas(
     modifier: Modifier = Modifier,
 ) {
     val ringColor = if (torchActive) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
-    val guideColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+    val guideColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.82f)
 
     Canvas(modifier = modifier) {
         val center = Offset(size.width / 2f, size.height / 2f)

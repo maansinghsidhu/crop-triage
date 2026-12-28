@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -160,7 +160,7 @@ private fun PaywallStatusAndActions(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .height(48.dp)
+                .heightIn(min = 48.dp)
                 .testTag("btn_paywall_subscribe"),
     ) {
         Text(stringResource(R.string.paywall_btn_subscribe))
@@ -170,7 +170,7 @@ private fun PaywallStatusAndActions(
             onClick = onRestore,
             modifier =
                 Modifier
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_paywall_restore"),
         ) {
             Text(stringResource(R.string.paywall_btn_restore))
@@ -179,7 +179,7 @@ private fun PaywallStatusAndActions(
             onClick = onDismiss,
             modifier =
                 Modifier
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_paywall_close"),
         ) {
             Text(stringResource(R.string.btn_close))
@@ -237,7 +237,7 @@ private fun PlanOptionCard(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column {
+        Column(modifier = Modifier.weight(1f)) {
             Text(text = title, style = MaterialTheme.typography.titleMedium)
             if (badge != null) {
                 Surface(color = MaterialTheme.colorScheme.secondary, shape = RoundedCornerShape(6.dp)) {

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
@@ -398,7 +399,7 @@ private fun DiagnosisActionButtons(onAction: (TriageAction) -> Unit) {
         modifier =
             Modifier
                 .fillMaxWidth()
-                .height(48.dp)
+                .heightIn(min = 48.dp)
                 .testTag("btn_open_ipm_mixer"),
     ) {
         Icon(Icons.Rounded.Science, contentDescription = null)
@@ -414,7 +415,7 @@ private fun DiagnosisActionButtons(onAction: (TriageAction) -> Unit) {
             modifier =
                 Modifier
                     .weight(1f)
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_log_to_bed"),
         ) {
             Icon(Icons.Rounded.CheckCircle, contentDescription = null)
@@ -427,7 +428,7 @@ private fun DiagnosisActionButtons(onAction: (TriageAction) -> Unit) {
             modifier =
                 Modifier
                     .weight(1f)
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_ai_photo_triage"),
         ) {
             Icon(Icons.Rounded.AutoAwesome, contentDescription = null)

@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -152,7 +152,7 @@ private fun BedLogHeader(onAddClick: () -> Unit) {
             onClick = onAddClick,
             modifier =
                 Modifier
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_add_bed"),
         ) {
             Icon(Icons.Rounded.Add, contentDescription = null)
@@ -220,7 +220,7 @@ private fun ExportButtonsSection(
                 modifier =
                     Modifier
                         .weight(1f)
-                        .height(48.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("btn_export_csv"),
             ) {
                 Icon(Icons.Rounded.Share, contentDescription = null)
@@ -232,7 +232,7 @@ private fun ExportButtonsSection(
                 modifier =
                     Modifier
                         .weight(1f)
-                        .height(48.dp)
+                        .heightIn(min = 48.dp)
                         .testTag("btn_export_text"),
             ) {
                 Text(stringResource(R.string.beds_export_text))
@@ -243,7 +243,7 @@ private fun ExportButtonsSection(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .testTag("btn_export_pdf"),
         ) {
             Icon(Icons.Rounded.PictureAsPdf, contentDescription = null)
@@ -296,7 +296,7 @@ private fun EmptyLedgerCard(onStartTriage: () -> Unit) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        OutlinedButton(onClick = onStartTriage, modifier = Modifier.height(48.dp)) {
+        OutlinedButton(onClick = onStartTriage, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(stringResource(R.string.nav_triage))
         }
     }

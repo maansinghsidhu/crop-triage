@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
@@ -228,8 +229,20 @@ class CropTriageViewModel
                     dao.upsertBed(defaultBed)
                     prefsRepo.setActiveBedId(defaultBed.id)
                 }
+                val savedPrefs = prefsRepo.preferencesFlow.first()
+                val cropId = savedPrefs.selectedCropId
+                val restoredEval =
+                    SymptomTriageEngine.evaluate(
+                        cropId,
+                        localFlow.value.selectedZone,
+                        localFlow.value.selectedPattern,
+                        localFlow.value.selectedClues,
+                    )
                 localFlow.value =
                     localFlow.value.copy(
+                        selectedCropId = cropId,
+                        evaluation = restoredEval,
+                        selectedInputId = restoredEval.primary.condition.recommendedInputId,
                         cloudStatus = cloudRepo.currentStatus(),
                         diagnoses = dao.getDiagnosesOnce(),
                     )

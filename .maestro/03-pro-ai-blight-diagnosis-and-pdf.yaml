@@ -1,0 +1,46 @@
+appId: com.northfield.croptriage
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Symptom Triage Tree"
+- tapOn:
+    id: "btn_top_settings"
+- assertVisible: "Field Settings & Sync"
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "switch_pro_preview"
+- assertVisible: "Pro"
+- tapOn:
+    id: "nav_macro"
+- assertVisible: "Macro Torch & AI Triage"
+- scrollUntilVisible:
+    element:
+      id: "btn_sample_blight"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "btn_sample_blight"
+- scrollUntilVisible:
+    element:
+      id: "card_ai_report"
+    direction: DOWN
+    timeout: 30000
+- assertVisible: "Early Blight (Alternaria solani)"
+- takeScreenshot: "03-pro-ai-blight-diagnosis"
+- tapOn:
+    id: "nav_beds"
+- assertVisible: "Garden Bed & PHI Ledger"
+- scrollUntilVisible:
+    element:
+      id: "btn_export_pdf"
+    direction: DOWN
+    timeout: 30000
+- tapOn:
+    id: "btn_export_pdf"
+- takeScreenshot: "03-pro-compliance-pdf-share"
+- pressKey: back
+- assertVisible: "Garden Bed & PHI Ledger"

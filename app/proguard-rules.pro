@@ -6,9 +6,27 @@
 -dontwarn kotlinx.serialization.**
 
 # kotlinx.serialization models serialized at runtime (pathology reports, AI triage JSON, cloud backups)
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class com.northfield.croptriage.domain.model.** { *; }
 -keep,includedescriptorclasses class com.northfield.croptriage.domain.model.**$$serializer { *; }
+-keep,includedescriptorclasses class com.northfield.croptriage.domain.model.**$Companion { *; }
 -keepclassmembers class com.northfield.croptriage.domain.model.** {
     *** Companion;
+}
+-keepclassmembers class * {
+    @kotlinx.serialization.Serializable <fields>;
+}
+-if @kotlinx.serialization.Serializable class **
+-keepclassmembers class <1> {
+    static <1>$Companion Companion;
+}
+-if @kotlinx.serialization.Serializable class **
+-keepclassmembers class <1>$Companion {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keepclassmembers enum com.northfield.croptriage.domain.model.** {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
 }
 
 # Room Database: keep subclass names + no-arg constructor
