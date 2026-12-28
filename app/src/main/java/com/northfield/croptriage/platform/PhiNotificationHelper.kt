@@ -95,13 +95,22 @@ object PhiNotificationHelper {
                 .setAutoCancel(true)
                 .build()
 
-        runCatching {
-            NotificationManagerCompat.from(context).notify(
-                NOTIFICATION_ID_BASE + (cropName.hashCode() and 0xFF),
-                notification,
-            )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val status =
+                ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.POST_NOTIFICATIONS,
+                )
+            if (status != PackageManager.PERMISSION_GRANTED) return false
         }
-        return true
+
+        val notificationId = NOTIFICATION_ID_BASE + (cropName.hashCode() and 0xFF)
+        return try {
+            NotificationManagerCompat.from(context).notify(notificationId, notification)
+            true
+        } catch (_: SecurityException) {
+            false
+        }
     }
 
     fun scheduleHarvestClearanceReminder(
