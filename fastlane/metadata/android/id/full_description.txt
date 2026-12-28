@@ -1,0 +1,21 @@
+CropTriage adalah panduan penyakit daun sayuran offline, pengidentifikasi hama pohon buah, dan ledger semprot kebun IPM organik yang dibuat untuk petani nyata.
+
+Berhenti menebak-nebak apakah daun menguning berarti defisiensi Nitrogen, lockout Magnesium, atau Hawar Dini—dan jangan pernah menyemprotkan fungisida yang tidak perlu pada busuk ujung bunga fisiologis.
+
+FITUR UTAMA GRATIS (100% OFFLINE, TANPA IKLAN, TANPA MASUK WAJIB):
+- Pohon Keputusan Triage Gejala untuk 42+ sayuran, buah beri, rempah, dan pohon buah yang dapat dimakan
+- Atlas Gejala Zona Daun Interaktif: pisahkan defisiensi nutrisi mobile (N, P, K, Mg) vs immobile (Ca, Fe, B) serta lesi jamur & hama
+- Peringatan Look-Alike Guard agar lockout nutrisi tidak salah diobati sebagai hawar
+- Kalkulator Campuran Tangki IPM Organik: takaran US (gal / fl oz / tbsp / tsp) & Metrik (L / mL) yang tepat untuk 12 input terdaftar OMRI
+- Tanggal aman panen Pre-Harvest Interval (PHI), widget layar beranda Harvest-Safe, dan peringatan keselamatan semprot senja penyerbuk
+- CameraX Macro Torch Reticle (lup 1x-4x + lampu senter) untuk pemeriksaan tungau & spora sisi bawah daun
+- Log perawatan bedeng kebun dengan ekspor CSV bersih dan teks biasa
+
+FITUR CROPTRIAGE PRO:
+- Triage foto multimodal Gemini 2.5 Flash yang membedakan hawar awal/akhir, embun tepung, dan busuk ujung bunga dengan rencana semprot OMRI
+- Ledger PDF Kepatuhan Kebun Pasar & Homestead yang dapat dicetak
+- Bedeng kebun & blok kebun tak terbatas dengan analisis patogen musiman multi-tahun
+- Cadangan Google Sign-In opsional & sinkronisasi Cloud Firestore multi-perangkat
+
+PRIVASI UTAMA:
+Tanpa iklan, tanpa SDK pelacakan, tanpa dinding akun wajib. Triage agronomi inti dan pelacakan PHI bekerja di mana saja—bahkan di rumah kaca terpencil atau kebun buah tanpa sinyal seluler.

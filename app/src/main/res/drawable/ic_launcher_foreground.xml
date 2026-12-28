@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Botanical leaf silhouette -->
+    <path
+        android:fillColor="#F7F5EE"
+        android:pathData="M54,24 C68,26 78,39 78,54 C78,69 67,80 54,84 C41,80 30,69 30,54 C30,39 40,26 54,24 Z" />
+    <!-- Central midrib vein -->
+    <path
+        android:strokeColor="#2E7D32"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,30 L54,82" />
+    <!-- Lateral veins -->
+    <path
+        android:strokeColor="#2E7D32"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M54,44 L66,37 M54,56 L68,48 M54,68 L64,61 M54,44 L42,37 M54,56 L40,48 M54,68 L44,61" />
+    <!-- Apothecary diagnostic reticle ring -->
+    <path
+        android:strokeColor="#B85C28"
+        android:strokeWidth="2.6"
+        android:fillColor="#00000000"
+        android:pathData="M54,41 A13,13 0 1,1 53.9,41 Z" />
+    <path
+        android:fillColor="#B85C28"
+        android:pathData="M54,51 A3,3 0 1,1 53.9,51 Z" />
+</vector>

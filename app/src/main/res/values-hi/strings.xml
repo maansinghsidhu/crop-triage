@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">बागवानी कीट, पोषक तत्व एवं आई.पी.एम. लेजर</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">पत्ती परीक्षण</string>
+    <string name="shortcut_triage_long">लक्षण परीक्षण ट्री खोलें</string>
+    <string name="shortcut_macro_short">मैक्रो टॉर्च</string>
+    <string name="shortcut_macro_long">पत्ती की निचली सतह का निरीक्षण करें</string>
+    <string name="shortcut_ipm_short">आई.पी.एम. मिक्सर</string>
+    <string name="shortcut_ipm_long">जैविक स्प्रे एवं PHI की गणना करें</string>
+    <string name="widget_title">कटाई-सुरक्षित PHI</string>
+    <string name="widget_description">कटाई पूर्व अंतराल (PHI) उलटी गिनती और शाम के स्प्रे विंडो को ट्रैक करें</string>
+    <string name="widget_clear_now">अब कटाई के लिए सुरक्षित</string>
+    <string name="widget_wait_days">सुरक्षित कटाई तक %1$d दिन शेष</string>
+    <string name="widget_no_logs">कोई सक्रिय PHI होल्ड नहीं है</string>
+    <string name="widget_dusk_window">सर्वश्रेष्ठ स्प्रे: शाम (18:00 के बाद)</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">परीक्षण ट्री</string>
+    <string name="nav_ipm">आई.पी.एम. और PHI</string>
+    <string name="nav_macro">मैक्रो और ए.आई.</string>
+    <string name="nav_beds">क्यारी लॉग</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="tier_free">निःशुल्क</string>
+    <string name="tier_pro">प्रो</string>
+    <string name="cd_open_macro">मैक्रो टॉर्च रेटिकल खोलें</string>
+    <string name="cd_open_beds">गार्डन बेड लॉग खोलें</string>
+    <string name="cd_open_settings">सेटिंग्स और सिंक खोलें</string>
+    <string name="cd_navigate_back">पीछे जाएं</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">लक्षण परीक्षण ट्री</string>
+    <string name="triage_header_subtitle">ऑफ़लाइन कवक और कीट के दबाव से मोबाइल बनाम अचल पोषक तत्वों की कमी को अलग करें</string>
+    <string name="triage_step_crop">1. फसल चुनें (42 खाने योग्य प्रजातियां)</string>
+    <string name="triage_crop_search_hint">टमाटर, सेब, केल, कद्दू फ़िल्टर करें...</string>
+    <string name="triage_step_atlas">2. पत्ती क्षेत्र और लक्षण पैटर्न पर टैप करें</string>
+    <string name="triage_zone_new">नया / ऊपरी हिस्सा</string>
+    <string name="triage_zone_old">पुराना / निचला हिस्सा</string>
+    <string name="triage_zone_underside">तना, फल और निचली सतह</string>
+    <string name="triage_zone_new_hint">अचल पोषक तत्व (Ca, Fe, B) और शीर्ष शोष</string>
+    <string name="triage_zone_old_hint">मोबाइल पोषक तत्व (N, P, K, Mg) और मिट्टी के छींटे से होने वाला ब्लाइट</string>
+    <string name="triage_zone_underside_hint">कवक बीजाणु, फफूंद, माइट्स और फल सड़न</string>
+    <string name="triage_pattern_label">देखा गया लक्षण पैटर्न</string>
+    <string name="triage_field_check_label">3. फील्ड संकेतों की पुष्टि करना</string>
+    <string name="triage_clue_wet_soil">गीली मिट्टी या भारी बारिश</string>
+    <string name="triage_clue_alkaline_soil">उच्च पीएच / कठोर पानी (&gt;7.2)</string>
+    <string name="triage_clue_underside_mites">पत्ती के नीचे धब्बे या जाले</string>
+    <string name="triage_clue_heat_drought">लू / असमान सिंचाई</string>
+
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">एकसमान पीलापन</string>
+    <string name="pattern_interveinal_chlorosis">नसों के बीच क्लोरोसिस</string>
+    <string name="pattern_purple_veins">बैंगनी पत्तियां</string>
+    <string name="pattern_scorched_margins">झुलसे हुए पत्ती के किनारे</string>
+    <string name="pattern_blossom_rot">फूल के अंत / टिप का सड़ना</string>
+    <string name="pattern_concentric_rings">संकेन्द्रित लक्ष्य छल्ले</string>
+    <string name="pattern_powdery_white">सफेद पाउडरी धूल</string>
+    <string name="pattern_underside_stipple">धब्बे और चिपचिपा शहद ओस</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">प्राथमिक मिलान</string>
+    <string name="diagnosis_confidence_label">विश्वास: %1$d%%</string>
+    <string name="diagnosis_category_mobile">मोबाइल पोषक तत्व लॉकआउट</string>
+    <string name="diagnosis_category_immobile">अचल पोषक तत्व लॉकआउट</string>
+    <string name="diagnosis_category_fungal">फंगल / ओोमीसिट रोगाणु</string>
+    <string name="diagnosis_category_pest">रस चूसने वाला कीट</string>
+    <string name="diagnosis_lookalike_title">रुप-समानता गार्ड</string>
+    <string name="diagnosis_action_title">जैविक फील्ड कार्रवाई</string>
+    <string name="diagnosis_runner_up">द्वितीय विकल्प अंतर: %1$s</string>
+    <string name="btn_open_ipm_mixer">जैविक आई.पी.एम. स्प्रे मिलाएं</string>
+    <string name="btn_log_to_bed">गार्डन बेड में लॉग करें</string>
+    <string name="btn_ai_photo_triage">ए.आई. फोटो परीक्षण</string>
+    <string name="btn_reset_triage">ट्री रीसेट करें</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">जैविक आई.पी.एम. मिक्सर एवं PHI</string>
+    <string name="ipm_subtitle">ओ.एम.आर.आई.-सूचीबद्ध कमजोर दरें, परागणक समय और कटाई सुरक्षा</string>
+    <string name="ipm_select_input">ओ.एम.आर.आई. इनपुट</string>
+    <string name="ipm_tank_volume_gal">टैंक का आकार (गैलन)</string>
+    <string name="ipm_tank_volume_l">टैंक का आकार (लीटर)</string>
+    <string name="ipm_rate_preset">गंभीरता दर</string>
+    <string name="ipm_rate_preventive">निवारक</string>
+    <string name="ipm_rate_active">सक्रिय प्रकोप</string>
+    <string name="ipm_dose_result">सटीक टैंक खुराक</string>
+    <string name="ipm_phi_days">PHI: %1$d दिन</string>
+    <string name="ipm_phi_zero">PHI: 0 दिन (कभी भी कटाई करें)</string>
+    <string name="ipm_safe_harvest_date">कटाई के लिए सुरक्षित: %1$s</string>
+    <string name="ipm_pollinator_warning">मधु मक्खी चेतावनी: शाम को (19:00+) के बाद लागू करें जब मधुमक्खियां छत्ते में लौट आएं।</string>
+    <string name="ipm_pollinator_safe">परागणक विंडो: शाम या कम बहाव वाले पर्ण अनुप्रयोग के लिए सुरक्षित।</string>
+    <string name="ipm_surfactant_note">मिश्रण क्रम और सर्फेक्टेंट</string>
+    <string name="ipm_spray_hour_label">नियोजित स्प्रे घंटा (24 घंटे)</string>
+    <string name="btn_save_ipm_log">उपचार सहेजें और PHI शुरू करें</string>
+    <string name="msg_phi_saved">उपचार लॉग किया गया और PHI उलटी गिनती सक्रिय है</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">मैक्रो टॉर्च एवं ए.आई. परीक्षण</string>
+    <string name="macro_subtitle">निचली सतह के कीट निरीक्षण + जेमिनी 2.5 फ्लैश घाव जांच</string>
+    <string name="macro_grant_camera">कैमरा रेटिकल सक्षम करें</string>
+    <string name="macro_permission_body">कैमरा एक्सेस निचली सतह पर माइट्स और बीजाणु निरीक्षण के लिए 1x-4x मैक्रो आवर्धक और टॉर्च चालू करता है। आप पत्ती की फोटो भी लोड कर सकते हैं या ऑफ़लाइन डेमो परीक्षण चला सकते हैं।</string>
+    <string name="macro_torch_on">टॉर्च चालू</string>
+    <string name="macro_torch_off">टॉर्च बंद</string>
+    <string name="macro_zoom_label">मैक्रो आवर्धक: %1$.1fx</string>
+    <string name="macro_capture_analyze">पत्ती कैप्चर करें और विश्लेषण करें</string>
+    <string name="macro_pick_photo">पत्ती की फोटो चुनें</string>
+    <string name="macro_sample_blight">ब्लाइट फोटो का नमूना (डेमो)</string>
+    <string name="macro_analyzing">जेमिनी 2.5 फ्लैश पैथोलॉजी परीक्षण चल रहा है...</string>
+    <string name="macro_ai_pro_locked">जेमिनी 2.5 फ्लैश मल्टीमॉडल फोटो परीक्षण क्रॉपट्रियाज प्रो में शामिल है।</string>
+    <string name="macro_unlock_pro">प्रो फोटो परीक्षण अनलॉक करें</string>
+    <string name="macro_offline_fallback_badge">ऑफ़लाइन निर्धारणात्मक परीक्षण पूर्वावलोकन</string>
+    <string name="macro_live_ai_badge">जेमिनी 2.5 फ्लैश लाइव परीक्षण</string>
+    <string name="macro_ai_notes_hint">वैकल्पिक फसल या लक्षण नोट (उदा., टमाटर की निचली पत्तियां)</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">गार्डन बेड एवं PHI लेजर</string>
+    <string name="beds_empty_title">अभी तक कोई उपचार लॉग नहीं किया गया</string>
+    <string name="beds_empty_body">प्री-हार् हार्वेस्ट अंतराल और मौसमी बिस्तर के स्वास्थ्य को ट्रैक करने के लिए लक्षण परीक्षण चलाएं या जैविक स्प्रे मिलाएं।</string>
+    <string name="beds_add_bed">गार्डन बेड जोड़ें</string>
+    <string name="beds_pro_limit_msg">निःशुल्क टियर में 1 सक्रिय बेड शामिल है। असीमित बागवानी ब्लॉकों और बहु-बेड विश्लेषण के लिए प्रो में अपग्रेड करें।</string>
+    <string name="beds_new_name_hint">बेड या ब्लॉक का नाम (उदा., उठा हुआ बेड B - टमाटर)</string>
+    <string name="beds_crop_hint">प्राथमिक फसल (उदा., रोमा टमाटर)</string>
+    <string name="beds_export_csv">CSV निर्यात करें</string>
+    <string name="beds_export_text">सादा पाठ साझा करें</string>
+    <string name="beds_export_pdf">अनुपालन PDF (प्रो)</string>
+    <string name="beds_analytics_title">मौसमी रोगज़नक़ का दबाव (प्रो)</string>
+    <string name="analytics_mobile">मोबाइल: %1$d</string>
+    <string name="analytics_immobile">अचल: %1$d</string>
+    <string name="analytics_fungal">फंगल: %1$d</string>
+    <string name="analytics_pest">कीट: %1$d</string>
+    <string name="beds_delete_confirm_title">उपचार रिकॉर्ड हटाएं?</string>
+    <string name="beds_delete_confirm_body">यह आपके गार्डन लॉग से स्थायी रूप से %1$s को हटा देता है।</string>
+    <string name="btn_confirm">पुष्टि करें</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_delete">हटाएं</string>
+    <string name="btn_save">सहेजें</string>
+    <string name="btn_close">बंद करें</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">फील्ड सेटिंग्स एवं सिंक</string>
+    <string name="settings_units_label">माप इकाइयां</string>
+    <string name="settings_units_us">US कस्टमरी (gal / fl oz / tsp)</string>
+    <string name="settings_units_metric">मीट्रिक (L / mL)</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_dynamic_color_sub">डिवाइस वॉलपेपर के साथ थीम मिलाएं (बंद करने से हर्बेरियम पैलेट सुरक्षित रहता है)</string>
+    <string name="settings_notifications_test">PHI परीक्षण चेतावनी भेजें</string>
+    <string name="settings_cloud_title">मल्टी-डिवाइस क्लाउड सिंक (प्रो)</string>
+    <string name="settings_cloud_signed_out" formatted="false">साइन इन नहीं हैं। मुख्य परीक्षण और लॉग 100% ऑफ़लाइन रहते हैं।</string>
+    <string name="settings_cloud_signed_in">%1$s के रूप में साइन इन हैं</string>
+    <string name="settings_btn_google_signin">गूगल के साथ साइन इन करें</string>
+    <string name="settings_btn_sync_now">बेड और लॉग अभी सिंक करें</string>
+    <string name="settings_btn_sign_out">साइन आउट करें</string>
+    <string name="settings_import_json">JSON बैकअप आयात करें</string>
+    <string name="settings_export_json">JSON बैकअप निर्यात करें</string>
+    <string name="settings_pro_preview_title">प्रो पूर्वावलोकन (ऑफ़लाइन QA)</string>
+    <string name="settings_pro_preview_sub">प्रो ए.आई. परीक्षण, PDF लॉग और बहु-बेड विश्लेषण का अस्थायी रूप से पूर्वावलोकन करें</string>
+    <string name="settings_privacy_link">गोपनीयता नीति</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro</string>
+    <string name="paywall_subtitle">वाणिज्यिक-ग्रेड जैविक कृषि विज्ञान एवं बागवानी अनुपालन</string>
+    <string name="paywall_feature_ai">जेमिनी 2.5 फ्लैश मल्टीमॉडल पत्ती, तना और फल घाव विश्लेषक</string>
+    <string name="paywall_feature_pdf">मुद्रित होमस्टे और मार्केट-गार्डन आई.पी.एम. अनुपालन PDF</string>
+    <string name="paywall_feature_beds">असीमित गार्डन बेड, बागवानी ब्लॉक और बहु-वर्षीय मौसमी रोगज़नक़ विश्लेषण</string>
+    <string name="paywall_feature_sync">एन्क्रिप्टेड गूगल साइन-इन बैकअप और मल्टी-डिवाइस क्लाउड Firestore सिंक</string>
+    <string name="paywall_plan_yearly">वार्षिक योजना</string>
+    <string name="paywall_plan_yearly_price">$24.99 / वर्ष</string>
+    <string name="paywall_plan_yearly_badge">सर्वोत्तम मूल्य</string>
+    <string name="paywall_plan_monthly">मासिक योजना</string>
+    <string name="paywall_plan_monthly_price">$3.99 / माह</string>
+    <string name="paywall_plan_lifetime">आजीवन अनलॉक</string>
+    <string name="paywall_plan_lifetime_price">$49.99 एक बार</string>
+    <string name="paywall_btn_subscribe">Google Play के साथ जारी रखें</string>
+    <string name="paywall_btn_restore">खरीद पुनर्स्थापित करें</string>
+    <string name="paywall_pending_notice">लंबित खरीद का पता चला। भुगतान पूरा होने के बाद एक्सेस अपने आप अनलॉक हो जाती है।</string>
+    <string name="paywall_billing_offline">प्ले-प्रमाणित उपकरणों पर Google Play Billing तैयार है। ऑफ़लाइन QA के लिए सेटिंग्स में प्रो पूर्वावलोकन का उपयोग करें।</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">कटाई-सुरक्षित PHI चेतावनियां</string>
+    <string name="notif_channel_phi_desc">जब फसलें जैविक प्री-हार््वेस्ट अंतराल को स्पष्ट करती हैं तो उलटी गिनती अनुस्मारक</string>
+    <string name="notif_phi_title">कटाई निकासी अपडेट</string>
+    <string name="notif_phi_body">%2$s में %1$s %4$s को अपना %3$d-दिन का PHI साफ़ करता है।</string>
+</resources>

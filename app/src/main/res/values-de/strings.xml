@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">Garten-Schädlinge, Nährstoffe &amp; IPM-Buch</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">Blatt-Triage</string>
+    <string name="shortcut_triage_long">Symptom-Triagebaum öffnen</string>
+    <string name="shortcut_macro_short">Makro-Taschenlampe</string>
+    <string name="shortcut_macro_long">Blattunterseite untersuchen</string>
+    <string name="shortcut_ipm_short">IPM-Mischer</string>
+    <string name="shortcut_ipm_long">Bio-Spritzmittel &amp; Wartezeit berechnen</string>
+    <string name="widget_title">Erntefreie Wartezeit (PHI)</string>
+    <string name="widget_description">Wartezeit-Countdown und Abend-Spritzfenster verfolgen</string>
+    <string name="widget_clear_now">Jetzt erntereif</string>
+    <string name="widget_wait_days">%1$d T. bis zur Ernte</string>
+    <string name="widget_no_logs">Keine aktiven Wartezeiten</string>
+    <string name="widget_dusk_window">Beste Spritzzeit: Abend (nach 18:00)</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">Triage-Baum</string>
+    <string name="nav_ipm">IPM &amp; Wartezeit</string>
+    <string name="nav_macro">Makro &amp; KI</string>
+    <string name="nav_beds">Beet-Logbuch</string>
+    <string name="nav_settings">Einstellungen</string>
+    <string name="tier_free">Kostenlos</string>
+    <string name="tier_pro">Pro</string>
+    <string name="cd_open_macro">Makro-Fadenkreuz öffnen</string>
+    <string name="cd_open_beds">Gartenbeet-Logbuch öffnen</string>
+    <string name="cd_open_settings">Einstellungen und Sync öffnen</string>
+    <string name="cd_navigate_back">Zurück</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">Symptom-Triagebaum</string>
+    <string name="triage_header_subtitle">Mobile vs. immobile Blockaden von Pilzen &amp; Schädlingen offline trennen</string>
+    <string name="triage_step_crop">1. Kultur wählen (42 essbare Arten)</string>
+    <string name="triage_crop_search_hint">Tomate, Apfel, Grünkohl, Kürbis filtern...</string>
+    <string name="triage_step_atlas">2. Blattzone &amp; Symptommuster tippen</string>
+    <string name="triage_zone_new">Neues / oberes Kronendach</string>
+    <string name="triage_zone_old">Altes / unteres Kronendach</string>
+    <string name="triage_zone_underside">Stängel, Frucht &amp; Unterseite</string>
+    <string name="triage_zone_new_hint">Immobile Nährstoffe (Ca, Fe, B) &amp; Triebsterben</string>
+    <string name="triage_zone_old_hint">Mobile Nährstoffe (N, P, K, Mg) &amp; Bodenspritzer-Fäule</string>
+    <string name="triage_zone_underside_hint">Pilzsporen, Mehltau, Milben &amp; Fruchtfäule</string>
+    <string name="triage_pattern_label">Beobachtetes Symptommuster</string>
+    <string name="triage_field_check_label">3. Feldbedingungen bestätigen</string>
+    <string name="triage_clue_wet_soil">Durchnässte Erde oder starker Regen</string>
+    <string name="triage_clue_alkaline_soil">Hoher pH-Wert / hartes Wasser (&gt;7,2)</string>
+    <string name="triage_clue_underside_mites">Punkte oder Gespinste unter Blatt</string>
+    <string name="triage_clue_heat_drought">Hitzewelle / ungleichmäßige Bewässerung</string>
+
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">Gleichmäßige Vergilbung</string>
+    <string name="pattern_interveinal_chlorosis">Interveinale Chlorose</string>
+    <string name="pattern_purple_veins">Purpurne Blätter</string>
+    <string name="pattern_scorched_margins">Verbrannte Blattränder</string>
+    <string name="pattern_blossom_rot">Blütenend- / Spitzenfäule</string>
+    <string name="pattern_concentric_rings">Konzentrische Zielringe</string>
+    <string name="pattern_powdery_white">Weißer mehliger Staub</string>
+    <string name="pattern_underside_stipple">Saugstellen &amp; klebriger Honigtau</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">Primäre Übereinstimmung</string>
+    <string name="diagnosis_confidence_label">Konfidenz: %1$d%%</string>
+    <string name="diagnosis_category_mobile">Mobile Nährstoffsperre</string>
+    <string name="diagnosis_category_immobile">Immobile Nährstoffsperre</string>
+    <string name="diagnosis_category_fungal">Pilz- / Oomyzeten-Erreger</string>
+    <string name="diagnosis_category_pest">Saftsaugender Schädling</string>
+    <string name="diagnosis_lookalike_title">Verwechslungsschutz</string>
+    <string name="diagnosis_action_title">Biologische Feldmaßnahme</string>
+    <string name="diagnosis_runner_up">Zweitbeste Differenzierung: %1$s</string>
+    <string name="btn_open_ipm_mixer">Bio-IPM-Spritzmittel mischen</string>
+    <string name="btn_log_to_bed">Ins Gartenbeet eintragen</string>
+    <string name="btn_ai_photo_triage">KI-Foto-Triage</string>
+    <string name="btn_reset_triage">Baum zurücksetzen</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">Bio-IPM-Mischer &amp; Wartezeit</string>
+    <string name="ipm_subtitle">OMRI-gelistete Verdünnung, Bestäuber-Zeiten &amp; Erntesicherheit</string>
+    <string name="ipm_select_input">OMRI-Mittel</string>
+    <string name="ipm_tank_volume_gal">Tankgröße (Gallonen)</string>
+    <string name="ipm_tank_volume_l">Tankgröße (Liter)</string>
+    <string name="ipm_rate_preset">Befallsrate</string>
+    <string name="ipm_rate_preventive">Präventiv</string>
+    <string name="ipm_rate_active">Aktiver Ausbruch</string>
+    <string name="ipm_dose_result">Exakte Tankdosis</string>
+    <string name="ipm_phi_days">Wartezeit: %1$d Tage</string>
+    <string name="ipm_phi_zero">Wartezeit: 0 Tage (jederzeit ernten)</string>
+    <string name="ipm_safe_harvest_date">Erntefrei ab: %1$s</string>
+    <string name="ipm_pollinator_warning">Bienenwarnung: Nach Einbruch der Dämmerung (19:00+) spritzen, wenn Bienen im Stock sind.</string>
+    <string name="ipm_pollinator_safe">Bestäuberfenster: Sicher für Abend- oder abdriftarme Blattanwendung.</string>
+    <string name="ipm_surfactant_note">Mischreihenfolge &amp; Netzmittel</string>
+    <string name="ipm_spray_hour_label">Geplante Spritzstunde (24h)</string>
+    <string name="btn_save_ipm_log">Behandlung speichern &amp; Wartezeit starten</string>
+    <string name="msg_phi_saved">Behandlung protokolliert und Wartezeit-Countdown aktiv</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">Makro-Taschenlampe &amp; KI-Triage</string>
+    <string name="macro_subtitle">Unterseiten-Schädlingsinspektion + Gemini 2.5 Flash Läsionscheck</string>
+    <string name="macro_grant_camera">Kameraglas aktivieren</string>
+    <string name="macro_permission_body">Der Kamerazugriff aktiviert die 1x-4x-Makrolupe und Taschenlampe zur Milben- und Sporenprüfung an Blattunterseiten. Sie können auch ein Blattfoto laden oder eine Offline-Demo-Triage starten.</string>
+    <string name="macro_torch_on">Licht an</string>
+    <string name="macro_torch_off">Licht aus</string>
+    <string name="macro_zoom_label">Makrolupe: %1$.1fx</string>
+    <string name="macro_capture_analyze">Blatt aufnehmen &amp; analysieren</string>
+    <string name="macro_pick_photo">Blattfoto wählen</string>
+    <string name="macro_sample_blight">Beispiel-Fäulefoto (Demo)</string>
+    <string name="macro_analyzing">Gemini 2.5 Flash Pathologie-Triage läuft...</string>
+    <string name="macro_ai_pro_locked">Die multimodale Gemini 2.5 Flash Foto-Triage ist in CropTriage Pro enthalten.</string>
+    <string name="macro_unlock_pro">Pro-Foto-Triage freischalten</string>
+    <string name="macro_offline_fallback_badge">Offline-Triage-Vorschau</string>
+    <string name="macro_live_ai_badge">Gemini 2.5 Flash Live-Triage</string>
+    <string name="macro_ai_notes_hint">Optionale Kultur- oder Symptomnotiz (z. B. untere Tomatenblätter)</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">Gartenbeet &amp; Wartezeit-Buch</string>
+    <string name="beds_empty_title">Noch keine Behandlungen protokolliert</string>
+    <string name="beds_empty_body">Führen Sie eine Symptom-Triage durch oder mischen Sie ein Bio-Spritzmittel, um Vorernte-Wartezeiten und Beetgesundheit zu verfolgen.</string>
+    <string name="beds_add_bed">Gartenbeet hinzufügen</string>
+    <string name="beds_pro_limit_msg">Die kostenlose Version enthält 1 aktives Beet. Upgrade auf Pro für unbegrenzte Obstgartenblöcke und Mehrbeet-Analysen.</string>
+    <string name="beds_new_name_hint">Beet- oder Blockname (z. B. Hochbeet B - Tomaten)</string>
+    <string name="beds_crop_hint">Hauptkultur (z. B. Roma-Tomate)</string>
+    <string name="beds_export_csv">CSV exportieren</string>
+    <string name="beds_export_text">Als Text teilen</string>
+    <string name="beds_export_pdf">Konformitäts-PDF (Pro)</string>
+    <string name="beds_analytics_title">Saisonaler Erregerdruck (Pro)</string>
+    <string name="analytics_mobile">Mobil: %1$d</string>
+    <string name="analytics_immobile">Immobil: %1$d</string>
+    <string name="analytics_fungal">Pilz: %1$d</string>
+    <string name="analytics_pest">Schädling: %1$d</string>
+    <string name="beds_delete_confirm_title">Behandlungseintrag löschen?</string>
+    <string name="beds_delete_confirm_body">Dies entfernt %1$s dauerhaft aus Ihrem Gartenprotokoll.</string>
+    <string name="btn_confirm">Bestätigen</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="btn_delete">Löschen</string>
+    <string name="btn_save">Speichern</string>
+    <string name="btn_close">Schließen</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">Feldeinstellungen &amp; Sync</string>
+    <string name="settings_units_label">Maßeinheiten</string>
+    <string name="settings_units_us">US-Einheiten (gal / fl oz / tsp)</string>
+    <string name="settings_units_metric">Metrisch (L / mL)</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_dynamic_color_sub">Thema an Hintergrundbild anpassen (aus behält Herbarium-Palette)</string>
+    <string name="settings_notifications_test">Test-Benachrichtigung senden</string>
+    <string name="settings_cloud_title">Multi-Device Cloud-Sync (Pro)</string>
+    <string name="settings_cloud_signed_out" formatted="false">Nicht angemeldet. Kern-Triage &amp; Protokolle bleiben 100% offline.</string>
+    <string name="settings_cloud_signed_in">Angemeldet als %1$s</string>
+    <string name="settings_btn_google_signin">Mit Google anmelden</string>
+    <string name="settings_btn_sync_now">Beete &amp; Logs jetzt synchronisieren</string>
+    <string name="settings_btn_sign_out">Abmelden</string>
+    <string name="settings_import_json">JSON-Backup importieren</string>
+    <string name="settings_export_json">JSON-Backup exportieren</string>
+    <string name="settings_pro_preview_title">Pro-Vorschau (Offline-QA)</string>
+    <string name="settings_pro_preview_sub">Pro-KI-Triage, PDF-Log &amp; Mehrbeet-Analysen temporär testen</string>
+    <string name="settings_privacy_link">Datenschutzrichtlinie</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro</string>
+    <string name="paywall_subtitle">Kommerzielle Bio-Agronomie &amp; Obstgarten-Konformität</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash multimodaler Blatt-, Stängel- &amp; Fruchtläsions-Analysator</string>
+    <string name="paywall_feature_pdf">Druckbares Hof- &amp; Marktgarten-IPM-Konformitäts-PDF</string>
+    <string name="paywall_feature_beds">Unbegrenzte Gartenbeete, Obstgartenblöcke &amp; mehrjährige Erregeranalysen</string>
+    <string name="paywall_feature_sync">Verschlüsseltes Google-Login-Backup &amp; Multi-Device Firestore-Sync</string>
+    <string name="paywall_plan_yearly">Jahresabo</string>
+    <string name="paywall_plan_yearly_price">24,99 $ / Jahr</string>
+    <string name="paywall_plan_yearly_badge">Bester Wert</string>
+    <string name="paywall_plan_monthly">Monatsabo</string>
+    <string name="paywall_plan_monthly_price">3,99 $ / Monat</string>
+    <string name="paywall_plan_lifetime">Unbegrenzter Lebenszeit-Zugang</string>
+    <string name="paywall_plan_lifetime_price">49,99 $ einmalig</string>
+    <string name="paywall_btn_subscribe">Mit Google Play fortfahren</string>
+    <string name="paywall_btn_restore">Käufe wiederherstellen</string>
+    <string name="paywall_pending_notice">Ausstehender Kauf erkannt. Der Zugriff wird automatisch freigeschaltet, sobald die Zahlung abgeschlossen ist.</string>
+    <string name="paywall_billing_offline">Google Play Billing ist auf Play-zertifizierten Geräten bereit. Nutzen Sie die Pro-Vorschau in den Einstellungen für Offline-QA.</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">Erntefreie Wartezeit-Hinweise</string>
+    <string name="notif_channel_phi_desc">Countdown-Erinnerungen, wenn Kulturen die bio-Vorgaben erreichen</string>
+    <string name="notif_phi_title">Erntefreigabe-Update</string>
+    <string name="notif_phi_body">%1$s in %2$s schließt die %3$d-tägige Wartezeit am %4$s ab.</string>
+</resources>

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">Registro de plagas, nutrientes y MIP en huertos</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">Triage de hoja</string>
+    <string name="shortcut_triage_long">Abrir árbol de triage de síntomas</string>
+    <string name="shortcut_macro_short">Linterna macro</string>
+    <string name="shortcut_macro_long">Inspeccionar envés de hoja</string>
+    <string name="shortcut_ipm_short">Mezclador MIP</string>
+    <string name="shortcut_ipm_long">Calcular spray orgánico y AP</string>
+    <string name="widget_title">AP seguro para cosecha</string>
+    <string name="widget_description">Seguimiento de intervalo de seguridad y ventana de aplicación nocturna</string>
+    <string name="widget_clear_now">Listo para cosechar ahora</string>
+    <string name="widget_wait_days">%1$d d hasta cosecha segura</string>
+    <string name="widget_no_logs">Sin periodos de espera activos</string>
+    <string name="widget_dusk_window">Mejor aplicación: Anochecer (después de las 18:00)</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">Árbol Triage</string>
+    <string name="nav_ipm">MIP y AP</string>
+    <string name="nav_macro">Macro e IA</string>
+    <string name="nav_beds">Registro de Bancales</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="tier_free">Gratis</string>
+    <string name="tier_pro">Pro</string>
+    <string name="cd_open_macro">Abrir retícula de linterna macro</string>
+    <string name="cd_open_beds">Abrir registro de bancales del huerto</string>
+    <string name="cd_open_settings">Abrir ajustes y sincronización</string>
+    <string name="cd_navigate_back">Regresar</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">Árbol de triage de síntomas</string>
+    <string name="triage_header_subtitle">Distinga bloqueos móviles e inmóviles de presión fúngica y de plagas sin conexión</string>
+    <string name="triage_step_crop">1. Seleccionar cultivo (42 especies comestibles)</string>
+    <string name="triage_crop_search_hint">Filtrar tomate, manzana, col rizada, calabaza...</string>
+    <string name="triage_step_atlas">2. Tocar zona foliar y patrón de síntomas</string>
+    <string name="triage_zone_new">Dosel nuevo / superior</string>
+    <string name="triage_zone_old">Dosel viejo / inferior</string>
+    <string name="triage_zone_underside">Tallo, fruto y envés</string>
+    <string name="triage_zone_new_hint">Nutrientes inmóviles (Ca, Fe, B) y necrosis apical</string>
+    <string name="triage_zone_old_hint">Nutrientes móviles (N, P, K, Mg) y tizón por salpicadura</string>
+    <string name="triage_zone_underside_hint">Esporas fúngicas, oídio, ácaros y pudrición de frutos</string>
+    <string name="triage_pattern_label">Patrón de síntomas observado</string>
+    <string name="triage_field_check_label">3. Confirmando indicios de campo</string>
+    <string name="triage_clue_wet_soil">Suelo encharcado o lluvia intensa</string>
+    <string name="triage_clue_alkaline_soil">pH alto / agua dura (&gt;7,2)</string>
+    <string name="triage_clue_underside_mites">Puntos o telarañas bajo la hoja</string>
+    <string name="triage_clue_heat_drought">Ola de calor / riego irregular</string>
+
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">Amarillamiento uniforme</string>
+    <string name="pattern_interveinal_chlorosis">Clorosis intervenal</string>
+    <string name="pattern_purple_veins">Hojas violáceas</string>
+    <string name="pattern_scorched_margins">Márgenes de hoja quemados</string>
+    <string name="pattern_blossom_rot">Pudrición apical / necrosis de puntas</string>
+    <string name="pattern_concentric_rings">Anillos concéntricos de blanco</string>
+    <string name="pattern_powdery_white">Polvillo blanco</string>
+    <string name="pattern_underside_stipple">Mizado y melaza pegajosa</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">Coincidencia principal</string>
+    <string name="diagnosis_confidence_label">Confianza: %1$d%%</string>
+    <string name="diagnosis_category_mobile">Bloqueo de nutrientes móviles</string>
+    <string name="diagnosis_category_immobile">Bloqueo de nutrientes inmóviles</string>
+    <string name="diagnosis_category_fungal">Patógeno fúngico / oomiceto</string>
+    <string name="diagnosis_category_pest">Plaga succionadora</string>
+    <string name="diagnosis_lookalike_title">Protección contra confusiones</string>
+    <string name="diagnosis_action_title">Acción de campo orgánica</string>
+    <string name="diagnosis_runner_up">Diferencial secundario: %1$s</string>
+    <string name="btn_open_ipm_mixer">Mezclar spray MIP orgánico</string>
+    <string name="btn_log_to_bed">Registrar en bancal</string>
+    <string name="btn_ai_photo_triage">Triage fotográfico con IA</string>
+    <string name="btn_reset_triage">Reiniciar árbol</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">Mezclador MIP orgánico y AP</string>
+    <string name="ipm_subtitle">Tasas de dilución listas para OMRI, horario de polinizadores y seguridad de cosecha</string>
+    <string name="ipm_select_input">Insumo OMRI</string>
+    <string name="ipm_tank_volume_gal">Tamaño del tanque (galones)</string>
+    <string name="ipm_tank_volume_l">Tamaño del tanque (litros)</string>
+    <string name="ipm_rate_preset">Tasa de severidad</string>
+    <string name="ipm_rate_preventive">Preventivo</string>
+    <string name="ipm_rate_active">Brote activo</string>
+    <string name="ipm_dose_result">Dosis exacta para el tanque</string>
+    <string name="ipm_phi_days">AP: %1$d días</string>
+    <string name="ipm_phi_zero">AP: 0 días (Cosecha inmediata)</string>
+    <string name="ipm_safe_harvest_date">Cosecha segura: %1$s</string>
+    <string name="ipm_pollinator_warning">Aviso de abejas: Aplicar después del anochecer (19:00+) cuando regresen a las colmenas.</string>
+    <string name="ipm_pollinator_safe">Ventana de polinizadores: Seguro para aplicación nocturna o foliar de baja deriva.</string>
+    <string name="ipm_surfactant_note">Orden de mezcla y tensioactivo</string>
+    <string name="ipm_spray_hour_label">Hora de aplicación planeada (24h)</string>
+    <string name="btn_save_ipm_log">Guardar tratamiento e iniciar AP</string>
+    <string name="msg_phi_saved">Tratamiento registrado y cuenta regresiva de AP activa</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">Linterna macro y triage por IA</string>
+    <string name="macro_subtitle">Inspección de plagas en envés + revisión de lesiones con Gemini 2.5 Flash</string>
+    <string name="macro_grant_camera">Habilitar retícula de cámara</string>
+    <string name="macro_permission_body">El acceso a la cámara activa la lupa macro 1x-4x y la linterna para inspeccionar ácaros y esporas en el envés de las hojas. También puedes cargar una foto o usar el triage de prueba sin conexión.</string>
+    <string name="macro_torch_on">Linterna encendida</string>
+    <string name="macro_torch_off">Linterna apagada</string>
+    <string name="macro_zoom_label">Lupa macro: %1$.1fx</string>
+    <string name="macro_capture_analyze">Capturar y analizar hoja</string>
+    <string name="macro_pick_photo">Elegir foto de hoja</string>
+    <string name="macro_sample_blight">Foto de muestra de tizón (Demostración)</string>
+    <string name="macro_analyzing">Ejecutando triage patológico con Gemini 2.5 Flash...</string>
+    <string name="macro_ai_pro_locked">El triage fotográfico multimodal con Gemini 2.5 Flash está incluido en CropTriage Pro.</string>
+    <string name="macro_unlock_pro">Desbloquear triage fotográfico Pro</string>
+    <string name="macro_offline_fallback_badge">Vista previa de triage determinista sin conexión</string>
+    <string name="macro_live_ai_badge">Triage en vivo con Gemini 2.5 Flash</string>
+    <string name="macro_ai_notes_hint">Nota opcional de cultivo o síntomas (ej. hojas inferiores de tomate)</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">Bancal y registro de AP</string>
+    <string name="beds_empty_title">Aún no hay tratamientos registrados</string>
+    <string name="beds_empty_body">Realiza un triage de síntomas o mezcla un spray orgánico para comenzar a rastrear los intervalos de seguridad y la salud del huerto.</string>
+    <string name="beds_add_bed">Añadir bancal</string>
+    <string name="beds_pro_limit_msg">El nivel gratuito incluye 1 bancal activo. Actualiza a Pro para bloques de huerto ilimitados y análisis múltiples.</string>
+    <string name="beds_new_name_hint">Nombre de bancal o bloque (ej. Bancal elevado B - Tomates)</string>
+    <string name="beds_crop_hint">Cultivo principal (ej. Tomate Roma)</string>
+    <string name="beds_export_csv">Exportar CSV</string>
+    <string name="beds_export_text">Compartir texto plano</string>
+    <string name="beds_export_pdf">PDF de cumplimiento (Pro)</string>
+    <string name="beds_analytics_title">Presión estacional de patógenos (Pro)</string>
+    <string name="analytics_mobile">Móvil: %1$d</string>
+    <string name="analytics_immobile">Inmóvil: %1$d</string>
+    <string name="analytics_fungal">Fúngico: %1$d</string>
+    <string name="analytics_pest">Plaga: %1$d</string>
+    <string name="beds_delete_confirm_title">¿Eliminar registro de tratamiento?</string>
+    <string name="beds_delete_confirm_body">Esto elimina permanentemente %1$s de tu registro de huerto.</string>
+    <string name="btn_confirm">Confirmar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_delete">Eliminar</string>
+    <string name="btn_save">Guardar</string>
+    <string name="btn_close">Cerrar</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">Ajustes de campo y sincronización</string>
+    <string name="settings_units_label">Unidades de medida</string>
+    <string name="settings_units_us">EE. UU. (gal / fl oz / cdta)</string>
+    <string name="settings_units_metric">Métrico (L / mL)</string>
+    <string name="settings_dynamic_color">Color dinámico Material You</string>
+    <string name="settings_dynamic_color_sub">Combinar tema con fondo de pantalla (desactivado conserva la paleta del herbario)</string>
+    <string name="settings_notifications_test">Enviar alerta de prueba de AP</string>
+    <string name="settings_cloud_title">Sincronización en la nube (Pro)</string>
+    <string name="settings_cloud_signed_out" formatted="false">No has iniciado sesión. El triage esencial y los registros permanecen 100% sin conexión.</string>
+    <string name="settings_cloud_signed_in">Sesión iniciada como %1$s</string>
+    <string name="settings_btn_google_signin">Iniciar sesión con Google</string>
+    <string name="settings_btn_sync_now">Sincronizar bancales y registros ahora</string>
+    <string name="settings_btn_sign_out">Cerrar sesión</string>
+    <string name="settings_import_json">Importar copia de seguridad JSON</string>
+    <string name="settings_export_json">Exportar copia de seguridad JSON</string>
+    <string name="settings_pro_preview_title">Vista previa Pro (QA sin conexión)</string>
+    <string name="settings_pro_preview_sub">Probar temporalmente el triage con IA Pro, PDF y análisis de bancales</string>
+    <string name="settings_privacy_link">Política de privacidad</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro</string>
+    <string name="paywall_subtitle">Agronomía orgánica de nivel comercial y cumplimiento de huertos</string>
+    <string name="paywall_feature_ai">Analizador multimodal de lesiones en hojas, tallos y frutos con Gemini 2.5 Flash</string>
+    <string name="paywall_feature_pdf">PDF imprimible de cumplimiento MIP para granjas y huertos familiares</string>
+    <string name="paywall_feature_beds">Bancales ilimitados, bloques de huerto y análisis plurianuales de patógenos</string>
+    <string name="paywall_feature_sync">Copia de seguridad cifrada con Google y sincronización en Cloud Firestore</string>
+    <string name="paywall_plan_yearly">Plan anual</string>
+    <string name="paywall_plan_yearly_price">24,99 $ / año</string>
+    <string name="paywall_plan_yearly_badge">Mejor valor</string>
+    <string name="paywall_plan_monthly">Plan mensual</string>
+    <string name="paywall_plan_monthly_price">3,99 $ / mes</string>
+    <string name="paywall_plan_lifetime">Desbloqueo vitalicio</string>
+    <string name="paywall_plan_lifetime_price">49,99 $ único</string>
+    <string name="paywall_btn_subscribe">Continuar con Google Play</string>
+    <string name="paywall_btn_restore">Restaurar compras</string>
+    <string name="paywall_pending_notice">Compra pendiente detectada. El acceso se desbloquea al completarse el pago.</string>
+    <string name="paywall_billing_offline">Google Play Billing está listo en dispositivos certificados. Usa la vista previa Pro en Ajustes para QA sin conexión.</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">Alertas de AP seguras para cosecha</string>
+    <string name="notif_channel_phi_desc">Recordatorios de cuenta regresiva cuando los cultivos superan el intervalo de seguridad</string>
+    <string name="notif_phi_title">Actualización de autorización de cosecha</string>
+    <string name="notif_phi_body">%1$s en %2$s cumple su AP de %3$d días el %4$s.</string>
+</resources>

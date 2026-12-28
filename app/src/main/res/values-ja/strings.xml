@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">ガーデン害虫・栄養失調 &amp; IPM台帳</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">葉のトリアージ</string>
+    <string name="shortcut_triage_long">症状トリアージツリーを開く</string>
+    <string name="shortcut_macro_short">マクロライト</string>
+    <string name="shortcut_macro_long">葉の裏側を検査する</string>
+    <string name="shortcut_ipm_short">IPMミキサー</string>
+    <string name="shortcut_ipm_long">有機散布・PHIを計算</string>
+    <string name="widget_title">収穫安全PHI</string>
+    <string name="widget_description">収穫前待機期間（PHI）のカウントダウンと夕方散布ウィンドウを追跡</string>
+    <string name="widget_clear_now">今すぐ収穫安全</string>
+    <string name="widget_wait_days">安全な収穫まであと %1$d 日</string>
+    <string name="widget_no_logs">有効なPHI制限なし</string>
+    <string name="widget_dusk_window">推奨散布: 夕方（18時以降）</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">トリアージツリー</string>
+    <string name="nav_ipm">IPM &amp; PHI</string>
+    <string name="nav_macro">マクロ &amp; AI</string>
+    <string name="nav_beds">栽培ベッドログ</string>
+    <string name="nav_settings">設定</string>
+    <string name="tier_free">無料版</string>
+    <string name="tier_pro">プロ版</string>
+    <string name="cd_open_macro">マクロライトレティクルを開く</string>
+    <string name="cd_open_beds">栽培ベッドログを開く</string>
+    <string name="cd_open_settings">設定と同期を開く</string>
+    <string name="cd_navigate_back">戻る</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">症状トリアージツリー</string>
+    <string name="triage_header_subtitle">オフラインで真菌・害虫被害と移動性/非移動性栄養障害を判別</string>
+    <string name="triage_step_crop">1. 作物の選択（42種の食用作物）</string>
+    <string name="triage_crop_search_hint">トマト、リンゴ、ケール、カボチャを検索...</string>
+    <string name="triage_step_atlas">2. 葉の部位と症状パターンをタップ</string>
+    <string name="triage_zone_new">新葉 / 上部キャノピー</string>
+    <string name="triage_zone_old">老葉 / 下部キャノピー</string>
+    <string name="triage_zone_underside">茎、果実 &amp; 葉の裏面</string>
+    <string name="triage_zone_new_hint">非移動性栄養素（Ca, Fe, B）&amp; 枯れ込み</string>
+    <string name="triage_zone_old_hint">移動性栄養素（N, P, K, Mg）&amp; 泥はね病害</string>
+    <string name="triage_zone_underside_hint">真菌胞子、うどんこ病、ダニ &amp; 果実腐敗</string>
+    <string name="triage_pattern_label">観察された症状パターン</string>
+    <string name="triage_field_check_label">3. 現場の手がかりを確認</string>
+    <string name="triage_clue_wet_soil">過湿土壌または大雨</string>
+    <string name="triage_clue_alkaline_soil">高pH / 硬水（&gt;7.2）</string>
+    <string name="triage_clue_underside_mites">葉裏の斑点またはクモの巣</string>
+    <string name="triage_clue_heat_drought">熱波 / 不規則な水やり</string>
+
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">全体的な黄変</string>
+    <string name="pattern_interveinal_chlorosis">葉脈間クロロシス</string>
+    <string name="pattern_purple_veins">紫色の葉脈・葉</string>
+    <string name="pattern_scorched_margins">葉縁の褐変・枯れ</string>
+    <string name="pattern_blossom_rot">尻腐れ病 / 先端腐敗</string>
+    <string name="pattern_concentric_rings">同心円状の斑点</string>
+    <string name="pattern_powdery_white">白い粉状の付着物</string>
+    <string name="pattern_underside_stipple">カスリ状斑点 &amp; べたつく甘露</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">第一候補</string>
+    <string name="diagnosis_confidence_label">確信度: %1$d%%</string>
+    <string name="diagnosis_category_mobile">移動性栄養障害</string>
+    <string name="diagnosis_category_immobile">非移動性栄養障害</string>
+    <string name="diagnosis_category_fungal">真菌 / 卵菌病原体</string>
+    <string name="diagnosis_category_pest">吸汁性害虫</string>
+    <string name="diagnosis_lookalike_title">似た症状のガード</string>
+    <string name="diagnosis_action_title">有機栽培の現場対応</string>
+    <string name="diagnosis_runner_up">第二候補の鑑別: %1$s</string>
+    <string name="btn_open_ipm_mixer">有機IPM散布液を調合</string>
+    <string name="btn_log_to_bed">栽培ベッドに記録</string>
+    <string name="btn_ai_photo_triage">AIフォトトリアージ</string>
+    <string name="btn_reset_triage">ツリーをリセット</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">有機IPMミキサー &amp; PHI</string>
+    <string name="ipm_subtitle">OMRI登録資材の希釈率、送粉者への配慮時間 &amp; 収穫安全管理</string>
+    <string name="ipm_select_input">OMRI登録資材</string>
+    <string name="ipm_tank_volume_gal">タンク容量（ガロン）</string>
+    <string name="ipm_tank_volume_l">タンク容量（リットル）</string>
+    <string name="ipm_rate_preset">発生度・希釈率</string>
+    <string name="ipm_rate_preventive">予防散布</string>
+    <string name="ipm_rate_active">発生初期・積極防除</string>
+    <string name="ipm_dose_result">正確なタンク投入量</string>
+    <string name="ipm_phi_days">PHI（収穫前待機）: %1$d 日</string>
+    <string name="ipm_phi_zero">PHI: 0日（いつでも収穫可能）</string>
+    <string name="ipm_safe_harvest_date">収穫安全日: %1$s</string>
+    <string name="ipm_pollinator_warning">ミツバチ注意: ミツバチが巣箱に戻った日没後（19時以降）に散布してください。</string>
+    <string name="ipm_pollinator_safe">送粉者セーフウィンドウ: 夕方または低飛散の葉面散布に安全です。</string>
+    <string name="ipm_surfactant_note">混合順序 &amp; 展着剤</string>
+    <string name="ipm_spray_hour_label">予定散布時刻（24時間表記）</string>
+    <string name="btn_save_ipm_log">処理を保存してPHIを開始</string>
+    <string name="msg_phi_saved">処理を記録し、PHIカウントダウンを開始しました</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">マクロライト &amp; AIトリアージ</string>
+    <string name="macro_subtitle">葉裏の害虫検査 + Gemini 2.5 Flash 病変チェック</string>
+    <string name="macro_grant_camera">カメラレティクルを有効化</string>
+    <string name="macro_permission_body">カメラアクセスにより、1倍〜4倍のマクロルーペとフラッシュライトが有効になり、葉裏のダニや胞子の検査ができます。葉の写真の読み込みやオフラインデモトリアージも可能です。</string>
+    <string name="macro_torch_on">ライト点灯</string>
+    <string name="macro_torch_off">ライト消灯</string>
+    <string name="macro_zoom_label">マクロルーペ: %1$.1f倍</string>
+    <string name="macro_capture_analyze">葉を撮影して分析</string>
+    <string name="macro_pick_photo">葉の写真を選択</string>
+    <string name="macro_sample_blight">病斑写真サンプル（デモ）</string>
+    <string name="macro_analyzing">Gemini 2.5 Flash 病理トリアージを実行中...</string>
+    <string name="macro_ai_pro_locked">Gemini 2.5 Flash マルチモーダル写真トリアージはCropTriage Proに含まれています。</string>
+    <string name="macro_unlock_pro">プロ版の写真トリアージを解除</string>
+    <string name="macro_offline_fallback_badge">オフライン確定型トリアージプレビュー</string>
+    <string name="macro_live_ai_badge">Gemini 2.5 Flash ライブトリアージ</string>
+    <string name="macro_ai_notes_hint">任意の作物または症状のメモ（例：トマトの下葉）</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">栽培ベッド &amp; PHI台帳</string>
+    <string name="beds_empty_title">処理記録がまだありません</string>
+    <string name="beds_empty_body">症状トリアージを実行するか、有機散布液を調合して、収穫前待機期間（PHI）や季節ごとのベッド健康管理の追跡を始めましょう。</string>
+    <string name="beds_add_bed">栽培ベッドを追加</string>
+    <string name="beds_pro_limit_msg">無料版では1つのアクティブベッドを管理できます。無制限の果樹園ブロックや複数ベッドの分析にはProへアップグレードしてください。</string>
+    <string name="beds_new_name_hint">ベッドまたはブロック名（例：レイズドベッドB - トマト）</string>
+    <string name="beds_crop_hint">主要作物（例：ローマトマト）</string>
+    <string name="beds_export_csv">CSVエクスポート</string>
+    <string name="beds_export_text">テキスト共有</string>
+    <string name="beds_export_pdf">コンプライアンスPDF（Pro）</string>
+    <string name="beds_analytics_title">季節別病原体プレッシャー（Pro）</string>
+    <string name="analytics_mobile">移動性: %1$d</string>
+    <string name="analytics_immobile">非移動性: %1$d</string>
+    <string name="analytics_fungal">真菌: %1$d</string>
+    <string name="analytics_pest">害虫: %1$d</string>
+    <string name="beds_delete_confirm_title">処理記録を削除しますか？</string>
+    <string name="beds_delete_confirm_body">%1$s がガーデンログから完全に削除されます。</string>
+    <string name="btn_confirm">確認</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_delete">削除</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_close">閉じる</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">フィールド設定 &amp; 同期</string>
+    <string name="settings_units_label">測定単位</string>
+    <string name="settings_units_us">ヤード・ポンド法（gal / fl oz / tsp）</string>
+    <string name="settings_units_metric">メートル法（L / mL）</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_sub">デバイスの壁紙に合わせてテーマを調整（オフでハーバリウムパレットを維持）</string>
+    <string name="settings_notifications_test">PHIテスト通知を送信</string>
+    <string name="settings_cloud_title">マルチデバイスクラウド同期（Pro）</string>
+    <string name="settings_cloud_signed_out" formatted="false">サインインしていません。コアトリアージとログは100%オフラインで動作します。</string>
+    <string name="settings_cloud_signed_in">%1$s としてサインイン中</string>
+    <string name="settings_btn_google_signin">Googleでサインイン</string>
+    <string name="settings_btn_sync_now">今すぐベッドとログを同期</string>
+    <string name="settings_btn_sign_out">サインアウト</string>
+    <string name="settings_import_json">JSONバックアップをインポート</string>
+    <string name="settings_export_json">JSONバックアップをエクスポート</string>
+    <string name="settings_pro_preview_title">プロ版プレビュー（オフラインQA）</string>
+    <string name="settings_pro_preview_sub">Pro AIトリアージ、PDFログ、複数ベッド分析を一時的にプレビュー</string>
+    <string name="settings_privacy_link">プライバシーポリシー</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro</string>
+    <string name="paywall_subtitle">商用グレードの有機農学 &amp; 果樹園コンプライアンス</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash マルチモーダル葉・茎・果実病変アナライザー</string>
+    <string name="paywall_feature_pdf">印刷可能なホームステッド &amp; 市场ガーデンIPMコンプライアンスPDF</string>
+    <string name="paywall_feature_beds">無制限の栽培ベッド・果樹園ブロック &amp; 多年次病原体分析</string>
+    <string name="paywall_feature_sync">暗号化されたGoogleサインインバックアップ &amp; マルチデバイスFirestore同期</string>
+    <string name="paywall_plan_yearly">年間プラン</string>
+    <string name="paywall_plan_yearly_price">24.99ドル / 年</string>
+    <string name="paywall_plan_yearly_badge">一番お得</string>
+    <string name="paywall_plan_monthly">月間プラン</string>
+    <string name="paywall_plan_monthly_price">3.99ドル / 月</string>
+    <string name="paywall_plan_lifetime">買い切り版</string>
+    <string name="paywall_plan_lifetime_price">49.99ドル 一回限り</string>
+    <string name="paywall_btn_subscribe">Google Playで続行</string>
+    <string name="paywall_btn_restore">購入を復元</string>
+    <string name="paywall_pending_notice">保留中の購入が検出されました。決済完了後、自動的にアクセスが解除されます。</string>
+    <string name="paywall_billing_offline">Google Play BillingはPlay認定デバイスで準備完了しています。オフラインQAには設定のプロ版プレビューをご利用ください。</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">収穫安全PHI通知</string>
+    <string name="notif_channel_phi_desc">作物が有機栽培の収穫前待機期間（PHI）をクリアした際のカウントダウンリマインダー</string>
+    <string name="notif_phi_title">収穫クリアランス更新</string>
+    <string name="notif_phi_body">%2$s の %1$s は、%4$s に %3$d 日のPHI期間をクリアします。</string>
+</resources>

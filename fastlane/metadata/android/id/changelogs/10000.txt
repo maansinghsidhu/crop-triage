@@ -1,0 +1,1 @@
+Rilis awal v1.0.0 dengan lokalisasi bahasa Indonesia: Pohon Keputusan Triage Gejala Offline, Matriks Nutrisi Zona Daun Interaktif, Kalkulator Campuran Tangki IPM Organik OMRI dengan hitung mundur PHI, CameraX Macro Torch, dan Penganalisis Lesi Gemini 2.5 Flash.

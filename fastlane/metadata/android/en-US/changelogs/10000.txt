@@ -1,0 +1,1 @@
+Initial release v1.0.0: Offline Symptom Triage Decision Tree across 42 crops, Interactive Leaf-Zone Nutrient Matrix, OMRI Organic IPM Tank-Mix Calculator with PHI countdowns, CameraX Macro Torch Reticle, Harvest-Safe Widget, and Pro Gemini 2.5 Flash Lesion Analyzer.

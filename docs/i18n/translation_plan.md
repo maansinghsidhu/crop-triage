@@ -1,0 +1,1 @@
+Translating CropTriage into German, Italian, and Turkish.

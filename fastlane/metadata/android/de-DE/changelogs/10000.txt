@@ -1,0 +1,1 @@
+Erstanfang v1.0.0: Offline-Symptom-Triagebaum für 42 Kulturen, interaktive Nährstoffmatrix, OMRI-Bio-IPM-Rechner mit Wartezeiten, Makro-Taschenlampe, Erntefrei-Widget und Pro Gemini 2.5 Flash Läsionsanalysator.

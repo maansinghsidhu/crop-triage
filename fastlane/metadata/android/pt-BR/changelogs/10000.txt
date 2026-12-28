@@ -1,0 +1,1 @@
+Lançamento inicial v1.0.0: Árvore de decisão de sintomas offline para 42 culturas, matriz de nutrientes por zona foliar, calculadora de calda OMRI com contagem de carência, retícula macro com lanterna no CameraX, widget de colheita segura e analisador Pro com Gemini 2.5 Flash.

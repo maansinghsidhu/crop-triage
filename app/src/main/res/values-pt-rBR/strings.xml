@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">Livro-razão de pragas, nutrientes e MIP em hortas</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">Triagem de Folha</string>
+    <string name="shortcut_triage_long">Abrir árvore de triagem de sintomas</string>
+    <string name="shortcut_macro_short">Lanterna Macro</string>
+    <string name="shortcut_macro_long">Inspecionar a parte inferior da folha</string>
+    <string name="shortcut_ipm_short">Misturador MIP</string>
+    <string name="shortcut_ipm_long">Calcular calda orgânica e IP</string>
+    <string name="widget_title">IP Seguro para Colheita</string>
+    <string name="widget_description">Acompanhe a contagem regressiva de carência e janela de aplicação ao entardecer</string>
+    <string name="widget_clear_now">Pronto para colher agora</string>
+    <string name="widget_wait_days">%1$d d até colheita segura</string>
+    <string name="widget_no_logs">Sem períodos de carência ativos</string>
+    <string name="widget_dusk_window">Melhor aplicação: Entardecer (após 18:00)</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">Árvore de Triagem</string>
+    <string name="nav_ipm">MIP &amp; IP</string>
+    <string name="nav_macro">Macro &amp; IA</string>
+    <string name="nav_beds">Registro de Canteiros</string>
+    <string name="nav_settings">Configurações</string>
+    <string name="tier_free">Grátis</string>
+    <string name="tier_pro">Pro</string>
+    <string name="cd_open_macro">Abrir retícula da lanterna macro</string>
+    <string name="cd_open_beds">Abrir registro de canteiros da horta</string>
+    <string name="cd_open_settings">Abrir configurações e sincronização</string>
+    <string name="cd_navigate_back">Voltar</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">Árbol de triagem de sintomas</string>
+    <string name="triage_header_subtitle">Distinga bloqueios móveis e imóveis de pressão fúngica e pragas offline</string>
+    <string name="triage_step_crop">1. Selecionar Cultura (42 Espécies Comestíveis)</string>
+    <string name="triage_crop_search_hint">Filtrar tomate, maçã, couve, abóbora...</string>
+    <string name="triage_step_atlas">2. Toque na Zona Foliar e Padrão de Sintomas</string>
+    <string name="triage_zone_new">Dossel Novo / Superior</string>
+    <string name="triage_zone_old">Dossel Antigo / Inferior</string>
+    <string name="triage_zone_underside">Caule, Fruto e Parte Inferior</string>
+    <string name="triage_zone_new_hint">Nutrientes imóveis (Ca, Fe, B) e morte apical</string>
+    <string name="triage_zone_old_hint">Nutrientes móveis (N, P, K, Mg) e míldio por respingo de solo</string>
+    <string name="triage_zone_underside_hint">Esporos fúngicos, oídio, ácaros e podridão de frutos</string>
+    <string name="triage_pattern_label">Padrão de Sintoma Observado</string>
+    <string name="triage_field_check_label">3. Confirmando Pistas de Campo</string>
+    <string name="triage_clue_wet_soil">Solo encharcado ou chuva forte</string>
+    <string name="triage_clue_alkaline_soil">pH alto / água dura (&gt;7.2)</string>
+    <string name="triage_clue_underside_mites">Pontinhos ou teias sob a folha</string>
+    <string name="triage_clue_heat_drought">Onda de calor / rega irregular</string>
+
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">Amarelamento Uniforme</string>
+    <string name="pattern_interveinal_chlorosis">Clorose Intervenal</string>
+    <string name="pattern_purple_veins">Folhas Avermelhadas / Roxas</string>
+    <string name="pattern_scorched_margins">Margens das Folhas Queimadas</string>
+    <string name="pattern_blossom_rot">Podridão Apical / Necrose de Pontas</string>
+    <string name="pattern_concentric_rings">Anéis Alvo Concêntricos</string>
+    <string name="pattern_powdery_white">Poeira Esbranquiçada</string>
+    <string name="pattern_underside_stipple">Pontilhado e Melada Pegajosa</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">Correspondência Principal</string>
+    <string name="diagnosis_confidence_label">Confiança: %1$d%%</string>
+    <string name="diagnosis_category_mobile">Bloqueio de Nutrientes Móveis</string>
+    <string name="diagnosis_category_immobile">Bloqueio de Nutrientes Imóveis</string>
+    <string name="diagnosis_category_fungal">Patógeno Fúngico / Oomiceto</string>
+    <string name="diagnosis_category_pest">Praga Sugadora</string>
+    <string name="diagnosis_lookalike_title">Proteção Contra Confusões</string>
+    <string name="diagnosis_action_title">Ação de Campo Orgânica</string>
+    <string name="diagnosis_runner_up">Diferencial Secundário: %1$s</string>
+    <string name="btn_open_ipm_mixer">Misturar Calda MIP Orgânica</string>
+    <string name="btn_log_to_bed">Registrar no Canteiro</string>
+    <string name="btn_ai_photo_triage">Triagem por Foto com IA</string>
+    <string name="btn_reset_triage">Reiniciar Árvore</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">Misturador MIP Orgânico &amp; IP</string>
+    <string name="ipm_subtitle">Taxas de diluição OMRI, horário de polinizadores e segurança de colheita</string>
+    <string name="ipm_select_input">Insumo OMRI</string>
+    <string name="ipm_tank_volume_gal">Tamanho do Tanque (Galões)</string>
+    <string name="ipm_tank_volume_l">Tamanho do Tanque (Litros)</string>
+    <string name="ipm_rate_preset">Taxa de Severidade</string>
+    <string name="ipm_rate_preventive">Preventivo</string>
+    <string name="ipm_rate_active">Surto Ativo</string>
+    <string name="ipm_dose_result">Dose Exata para o Tanque</string>
+    <string name="ipm_phi_days">IP: %1$d dias</string>
+    <string name="ipm_phi_zero">IP: 0 dias (Colheita Imediata)</string>
+    <string name="ipm_safe_harvest_date">Seguro para Colher: %1$s</string>
+    <string name="ipm_pollinator_warning">Aviso de Abelhas: Aplicar após o entardecer (19:00+) quando retornarem às colmeias.</string>
+    <string name="ipm_pollinator_safe">Janela de Polinizadores: Seguro para aplicação noturna ou foliar de baixa deriva.</string>
+    <string name="ipm_surfactant_note">Ordem de Mistura &amp; Surfactante</string>
+    <string name="ipm_spray_hour_label">Horário Planejado de Aplicação (24h)</string>
+    <string name="btn_save_ipm_log">Salvar Tratamento &amp; Iniciar IP</string>
+    <string name="msg_phi_saved">Tratamento registrado e contagem de IP ativa</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">Lanterna Macro &amp; Triagem IA</string>
+    <string name="macro_subtitle">Inspeção de pragas na parte inferior + análise de lesões com Gemini 2.5 Flash</string>
+    <string name="macro_grant_camera">Ativar Retícula da Câmera</string>
+    <string name="macro_permission_body">O acesso à câmera ativa a lupa macro de 1x-4x e a lanterna para inspecionar ácaros e esporos na parte inferior das folhas. Você também pode carregar uma foto ou rodar triagem de demonstração offline.</string>
+    <string name="macro_torch_on">Lanterna Ligada</string>
+    <string name="macro_torch_off">Lanterna Desligada</string>
+    <string name="macro_zoom_label">Lupa Macro: %1$.1fx</string>
+    <string name="macro_capture_analyze">Capturar &amp; Analisar Folha</string>
+    <string name="macro_pick_photo">Escolher Foto da Folha</string>
+    <string name="macro_sample_blight">Foto de Amostra de Míldio (Demo)</string>
+    <string name="macro_analyzing">Executando triagem patológica com Gemini 2.5 Flash...</string>
+    <string name="macro_ai_pro_locked">A triagem fotográfica multimodal com Gemini 2.5 Flash está inclusa no CropTriage Pro.</string>
+    <string name="macro_unlock_pro">Desbloquear Triagem Pro por Foto</string>
+    <string name="macro_offline_fallback_badge">Prévia de Triagem Determinista Offline</string>
+    <string name="macro_live_ai_badge">Triagem ao Vivo com Gemini 2.5 Flash</string>
+    <string name="macro_ai_notes_hint">Nota opcional de cultivo ou sintoma (ex: folhas inferiores de tomate)</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">Canteiro &amp; Livro-razão de IP</string>
+    <string name="beds_empty_title">Nenhum tratamento registrado ainda</string>
+    <string name="beds_empty_body">Realize uma triagem de sintomas ou misture uma calda orgânica para começar a rastrear os intervalos de carência e a saúde do pomar.</string>
+    <string name="beds_add_bed">Adicionar Canteiro</string>
+    <string name="beds_pro_limit_msg">O plano gratuito inclui 1 canteiro ativo. Atualize para o Pro para blocos de pomar ilimitados e análises avançadas.</string>
+    <string name="beds_new_name_hint">Nome do canteiro ou bloco (ex: Canteiro Elevado B - Tomates)</string>
+    <string name="beds_crop_hint">Cultura principal (ex: Tomate Roma)</string>
+    <string name="beds_export_csv">Exportar CSV</string>
+    <string name="beds_export_text">Compartilhar Texto Simples</string>
+    <string name="beds_export_pdf">PDF de Conformidade (Pro)</string>
+    <string name="beds_analytics_title">Pressão Sazonal de Patógenos (Pro)</string>
+    <string name="analytics_mobile">Móvel: %1$d</string>
+    <string name="analytics_immobile">Imóvel: %1$d</string>
+    <string name="analytics_fungal">Fúngico: %1$d</string>
+    <string name="analytics_pest">Praga: %1$d</string>
+    <string name="beds_delete_confirm_title">Excluir registro de tratamento?</string>
+    <string name="beds_delete_confirm_body">Isso remove permanentemente %1$s do seu registro de horta.</string>
+    <string name="btn_confirm">Confirmar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_delete">Excluir</string>
+    <string name="btn_save">Salvar</string>
+    <string name="btn_close">Fechar</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">Configurações de Campo &amp; Sincronização</string>
+    <string name="settings_units_label">Unidades de Medida</string>
+    <string name="settings_units_us">EUA Customizado (gal / fl oz / colher chá)</string>
+    <string name="settings_units_metric">Métrico (L / mL)</string>
+    <string name="settings_dynamic_color">Cor Dinâmica Material You</string>
+    <string name="settings_dynamic_color_sub">Mesclar tema com o papel de parede (desativado preserva a paleta Herbário)</string>
+    <string name="settings_notifications_test">Enviar Alerta de Teste de IP</string>
+    <string name="settings_cloud_title">Sincronização em Nuvem (Pro)</string>
+    <string name="settings_cloud_signed_out" formatted="false">Desconectado. A triagem essencial e os registros permanecem 100% offline.</string>
+    <string name="settings_cloud_signed_in">Conectado como %1$s</string>
+    <string name="settings_btn_google_signin">Entrar com o Google</string>
+    <string name="settings_btn_sync_now">Sincronizar Canteiros &amp; Registros Agora</string>
+    <string name="settings_btn_sign_out">Sair</string>
+    <string name="settings_import_json">Importar Backup JSON</string>
+    <string name="settings_export_json">Exportar Backup JSON</string>
+    <string name="settings_pro_preview_title">Prévia Pro (QA Offline)</string>
+    <string name="settings_pro_preview_sub">Testar temporariamente triagem IA Pro, PDF e análises de canteiros</string>
+    <string name="settings_privacy_link">Política de Privacidade</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro</string>
+    <string name="paywall_subtitle">Agronomia orgânica de nível comercial e conformidade de pomar</string>
+    <string name="paywall_feature_ai">Analisador multimodal de lesões em folhas, caules e frutos com Gemini 2.5 Flash</string>
+    <string name="paywall_feature_pdf">PDF imprimível de conformidade MIP para quintais e hortas comerciais</string>
+    <string name="paywall_feature_beds">Canteiros ilimitados, blocos de pomar e análises plurianuais de patógenos</string>
+    <string name="paywall_feature_sync">Backup criptografado do Google e sincronização multudispositivo no Cloud Firestore</string>
+    <string name="paywall_plan_yearly">Plano Anual</string>
+    <string name="paywall_plan_yearly_price">R$ 129,99 / ano</string>
+    <string name="paywall_plan_yearly_badge">Melhor Valor</string>
+    <string name="paywall_plan_monthly">Plano Mensal</string>
+    <string name="paywall_plan_monthly_price">R$ 19,99 / mês</string>
+    <string name="paywall_plan_lifetime">Acesso Vitalício</string>
+    <string name="paywall_plan_lifetime_price">R$ 249,99 único</string>
+    <string name="paywall_btn_subscribe">Continuar com o Google Play</string>
+    <string name="paywall_btn_restore">Restaurar Compras</string>
+    <string name="paywall_pending_notice">Compra pendente detectada. O acesso é liberado assim que o pagamento for confirmado.</string>
+    <string name="paywall_billing_offline">O Google Play Billing está pronto em dispositivos certificados. Use a Prévia Pro nas Configurações para QA offline.</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">Alertas de IP Seguros para Colheita</string>
+    <string name="notif_channel_phi_desc">Lembretes de contagem regressiva quando as culturas ultrapassam o intervalo de segurança</string>
+    <string name="notif_phi_title">Atualização de Liberação de Colheita</string>
+    <string name="notif_phi_body">%1$s em %2$s completa seu IP de %3$d dias em %4$s.</string>
+</resources>

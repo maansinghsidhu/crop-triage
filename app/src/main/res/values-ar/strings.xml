@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">سجل آفات الحديقة والعناصر الغذائية والإدارة المتكاملة</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">تشخيص الأوراق</string>
+    <string name="shortcut_triage_long">فتح شجرة تشخيص الأعراض</string>
+    <string name="shortcut_macro_short">مصباح ماكرو</string>
+    <string name="shortcut_macro_long">فحص الجانب السفلي للورقة</string>
+    <string name="shortcut_ipm_short">خلاط الإدارة المتكاملة</string>
+    <string name="shortcut_ipm_long">حساب الرش العضوي وفترة الأمان (PHI)</string>
+    <string name="widget_title">فترة أمان الحصاد (PHI)</string>
+    <string name="widget_description">تتبع العد التنازلي لفترة ما قبل الحصاد ونافذة الرش عند الغسق</string>
+    <string name="widget_clear_now">آمن للحصاد الآن</string>
+    <string name="widget_wait_days">%1$d يوم حتى الحصاد الآمن</string>
+    <string name="widget_no_logs">لا توجد قيود PHI نشطة</string>
+    <string name="widget_dusk_window">أفضل وقت للرش: الغسق (بعد الساعة 18:00)</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">شجرة التشخيص</string>
+    <string name="nav_ipm">الإدارة المتكاملة والـ PHI</string>
+    <string name="nav_macro">الماكرو والذكاء الاصطناعي</string>
+    <string name="nav_beds">سجل الأحواض</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="tier_free">مجاني</string>
+    <string name="tier_pro">احترافي</string>
+    <string name="cd_open_macro">فتح مؤشر مصباح الماكرو</string>
+    <string name="cd_open_beds">فتح سجل أحواض الحديقة</string>
+    <string name="cd_open_settings">فتح الإعدادات والمزامنة</string>
+    <string name="cd_navigate_back">الرجوع للخلف</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">شجرة تشخيص الأعراض</string>
+    <string name="triage_header_subtitle">فصل نقص العناصر المتحركة مقابل غير المتحركة عن ضغط الفطريات والآفات بدون إنترنت</string>
+    <string name="triage_step_crop">1. اختر المحصول (42 نوعاً صالحاً للأكل)</string>
+    <string name="triage_crop_search_hint">تصفية الطماطم، التفاح، اللفت، الكوسا...</string>
+    <string name="triage_step_atlas">2. اضغط على منطقة الورقة ونمط الأعراض</string>
+    <string name="triage_zone_new">جديد / مظلة علوية</string>
+    <string name="triage_zone_old">قديم / مظلة سفلية</string>
+    <string name="triage_zone_underside">الساق، الثمرة والجانب السفلي</string>
+    <string name="triage_zone_new_hint">العناصر غير المتحركة (Ca, Fe, B) وموت القمم</string>
+    <string name="triage_zone_old_hint">العناصر المتحركة (N, P, K, Mg) ولفحة تناثر التربة</string>
+    <string name="triage_zone_underside_hint">جراثيم الفطريات، البياض، العث وعفن الثمار</string>
+    <string name="triage_pattern_label">نمط الأعراض الملاحظ</string>
+    <string name="triage_field_check_label">3. تأكيد أدلة الحقل</string>
+    <string name="triage_clue_wet_soil">تربة رطبة أو أمطار غزيرة</string>
+    <string name="triage_clue_alkaline_soil">درجة حموضة عالية / ماء عسر (&gt;7.2)</string>
+    <string name="triage_clue_underside_mites">بقع أو شبكات تحت الورقة</string>
+    <string name="triage_clue_heat_drought">موجة حر / ري غير منتظم</string>
+
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">اصفرار موحد</string>
+    <string name="pattern_interveinal_chlorosis">اصفرار بين العروق</string>
+    <string name="pattern_purple_veins">أوراق أرجوانية</string>
+    <string name="pattern_scorched_margins">هوامش أوراق محترقة</string>
+    <string name="pattern_blossom_rot">تعفن نهاية الزهرة / القمة</string>
+    <string name="pattern_concentric_rings">حلقات هدف مركزية</string>
+    <string name="pattern_powdery_white">مسحوق أبيض دقيقي</string>
+    <string name="pattern_underside_stipple">تنقيط وإفرازات عسلية لزجة</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">التطابق الأساسي</string>
+    <string name="diagnosis_confidence_label">الثقة: %1$d%%</string>
+    <string name="diagnosis_category_mobile">نقص عنصر متحرك</string>
+    <string name="diagnosis_category_immobile">نقص عنصر غير متحرك</string>
+    <string name="diagnosis_category_fungal">ممرض فطري / بيوضي</string>
+    <string name="diagnosis_category_pest">آفة ماصة للنسغ</string>
+    <string name="diagnosis_lookalike_title">حارس التشابه</string>
+    <string name="diagnosis_action_title">الإجراء الحقلي العضوي</string>
+    <string name="diagnosis_runner_up">التشخيص البديل القريب: %1$s</string>
+    <string name="btn_open_ipm_mixer">خلط رش الإدارة المتكاملة العضوي</string>
+    <string name="btn_log_to_bed">تسجيل في حوض الحديقة</string>
+    <string name="btn_ai_photo_triage">تشخيص الصور بالذكاء الاصطناعي</string>
+    <string name="btn_reset_triage">إعادة تعيين الشجرة</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">خلاط الإدارة المتكاملة وفترة PHI</string>
+    <string name="ipm_subtitle">معدلات تخفيف معتمدة من OMRI، توقيت الملقحات وسلامة الحصاد</string>
+    <string name="ipm_select_input">مدخل OMRI</string>
+    <string name="ipm_tank_volume_gal">حجم الخزان (جالون)</string>
+    <string name="ipm_tank_volume_l">حجم الخزان (لتر)</string>
+    <string name="ipm_rate_preset">معدل الشدة</string>
+    <string name="ipm_rate_preventive">وقائي</string>
+    <string name="ipm_rate_active">تفشي نشط</string>
+    <string name="ipm_dose_result">جرعة الخزان الدقيقة</string>
+    <string name="ipm_phi_days">فترة الأمان (PHI): %1$d أيام</string>
+    <string name="ipm_phi_zero">فترة الأمان (PHI): 0 أيام (حصاد في أي وقت)</string>
+    <string name="ipm_safe_harvest_date">آمن للحصاد: %1$s</string>
+    <string name="ipm_pollinator_warning">تحذير النحل: يُرش بعد الغسق (19:00+) عندما يعود النحل إلى الخلايا.</string>
+    <string name="ipm_pollinator_safe">نافذة الملقحات: آمن للتطبيق المسائي أو قليل الانحراف على الأوراق.</string>
+    <string name="ipm_surfactant_note">ترتيب الخلط والمواد السطحية</string>
+    <string name="ipm_spray_hour_label">ساعة الرش المخططة (24 ساعة)</string>
+    <string name="btn_save_ipm_log">حفظ العلاج وبدء فترة PHI</string>
+    <string name="msg_phi_saved">تم تسجيل العلاج وبدء العد التنازلي لفترة PHI</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">مصباح الماكرو وتشخيص الذكاء الاصطناعي</string>
+    <string name="macro_subtitle">فحص آفات الجانب السفلي + فحص الآفات بـ Gemini 2.5 Flash</string>
+    <string name="macro_grant_camera">تمكين مؤشر الكاميرا</string>
+    <string name="macro_permission_body">يؤدي الوصول إلى الكاميرا إلى تشغيل مكبر الماكرو (1x-4x) والمصباح اليدوي لفحص العث والجراثيم في الجانب السفلي للأوراق. يمكنك أيضاً تحميل صورة ورقة أو تشغيل تشخيص تجريبي بدون إنترنت.</string>
+    <string name="macro_torch_on">تشغيل المصباح</string>
+    <string name="macro_torch_off">إيقاف المصباح</string>
+    <string name="macro_zoom_label">مكبر الماكرو: %1$.1fx</string>
+    <string name="macro_capture_analyze">التقاط وتحليل الورقة</string>
+    <string name="macro_pick_photo">اختر صورة ورقة</string>
+    <string name="macro_sample_blight">عينة صورة لفحة (تجريبي)</string>
+    <string name="macro_analyzing">جاري تشغيل تحليل الأمراض النباتية بـ Gemini 2.5 Flash...</string>
+    <string name="macro_ai_pro_locked">تشخيص الصور المتعدد الوسائط بـ Gemini 2.5 Flash مشمول في CropTriage Pro.</string>
+    <string name="macro_unlock_pro">فتح تشخيص الصور الاحترافي</string>
+    <string name="macro_offline_fallback_badge">معاينة التشخيص الحتمي بدون إنترنت</string>
+    <string name="macro_live_ai_badge">تشخيص مباشر بـ Gemini 2.5 Flash</string>
+    <string name="macro_ai_notes_hint">ملاحظة اختيارية للمحصول أو الأعراض (مثل: أوراق الطماطم السفلية)</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">سجل أحواض الحديقة وفترة PHI</string>
+    <string name="beds_empty_title">لم يتم تسجيل أي علاجات بعد</string>
+    <string name="beds_empty_body">قم بتشغيل تشخيص الأعراض أو خلط رش عضوي لبدء تتبع فترات ما قبل الحصاد وصحة الأحواض الموسمية.</string>
+    <string name="beds_add_bed">إضافة حوض حديقة</string>
+    <string name="beds_pro_limit_msg">يتضمن الإصدار المجاني حوضاً نشطاً واحداً. التقييم إلى الاحترافي للحصول على أحواض بلا حدود وتحليلات متقدمة.</string>
+    <string name="beds_new_name_hint">اسم الحوض أو القطعة (مثل: الحوض المرتفع B - طماطم)</string>
+    <string name="beds_crop_hint">المحصول الأساسي (مثل: طماطم روما)</string>
+    <string name="beds_export_csv">تصدير CSV</string>
+    <string name="beds_export_text">مشاركة نص عادي</string>
+    <string name="beds_export_pdf">PDF الامتثال (احترافي)</string>
+    <string name="beds_analytics_title">ضغط مسببات الأمراض الموسمية (احترافي)</string>
+    <string name="analytics_mobile">متحرك: %1$d</string>
+    <string name="analytics_immobile">غير متحرك: %1$d</string>
+    <string name="analytics_fungal">فطري: %1$d</string>
+    <string name="analytics_pest">آفة: %1$d</string>
+    <string name="beds_delete_confirm_title">حذف سجل العلاج؟</string>
+    <string name="beds_delete_confirm_body">سيؤدي هذا إلى إزالة %1$s نهائياً من سجل حديقتك.</string>
+    <string name="btn_confirm">تأكيد</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="btn_delete">حذف</string>
+    <string name="btn_save">حفظ</string>
+    <string name="btn_close">إغلاق</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">إعدادات الحقل والمزامنة</string>
+    <string name="settings_units_label">وحدات القياس</string>
+    <string name="settings_units_us">أمريكية معتادة (غالون / أوقية / ملعقة)</string>
+    <string name="settings_units_metric">مترية (لتر / مللتر)</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية (Material You)</string>
+    <string name="settings_dynamic_color_sub">مطابقة المظهر مع خلفية الجهاز (الإيقاف يحافظ على لوحة ألوان Herbarium)</string>
+    <string name="settings_notifications_test">إرسال تنبيه تجريبي لـ PHI</string>
+    <string name="settings_cloud_title">مزامنة السحابة لأجهزة متعددة (احترافي)</string>
+    <string name="settings_cloud_signed_out" formatted="false">غير مسجل الدخول. يظل التشخيص الأساسي والسجلات بدون إنترنت 100%.</string>
+    <string name="settings_cloud_signed_in">مسجل الدخول باسم %1$s</string>
+    <string name="settings_btn_google_signin">تسجيل الدخول بواسطة جوجل</string>
+    <string name="settings_btn_sync_now">مزامنة الأحواض والسجلات الآن</string>
+    <string name="settings_btn_sign_out">تسجيل الخروج</string>
+    <string name="settings_import_json">استيراد نسخة احتياطية JSON</string>
+    <string name="settings_export_json">تصدير نسخة احتياطية JSON</string>
+    <string name="settings_pro_preview_title">معاينة الإصدار الاحترافي (QA بدون إنترنت)</string>
+    <string name="settings_pro_preview_sub">معاينة مؤقتة لتشخيص الذكاء الاصطناعي، سجل PDF وتحليلات الأحواض</string>
+    <string name="settings_privacy_link">سياسة الخصوصية</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro</string>
+    <string name="paywall_subtitle">علم زراعة عضوي بمستوى تجاري وامتثال البساتين</string>
+    <string name="paywall_feature_ai">محلل متطور متعدد الوسائط للأوراق والساق والثمار بـ Gemini 2.5 Flash</string>
+    <string name="paywall_feature_pdf">PDF مطبوع لامتثال الإدارة المتكاملة للمزارع والحدائق المنزلية</string>
+    <string name="paywall_feature_beds">أحواض حديقة بلا حدود وبساتين وتحليلات متعددة السنوات لمسببات الأمراض</string>
+    <string name="paywall_feature_sync">نسخ احتياطي مشفر بتسجيل دخول جوجل ومزامنة Cloud Firestore</string>
+    <string name="paywall_plan_yearly">الخطة السنوية</string>
+    <string name="paywall_plan_yearly_price">$24.99 / سنة</string>
+    <string name="paywall_plan_yearly_badge">الأفضل قيمة</string>
+    <string name="paywall_plan_monthly">الخطة الشهرية</string>
+    <string name="paywall_plan_monthly_price">$3.99 / شهر</string>
+    <string name="paywall_plan_lifetime">فتح دائم</string>
+    <string name="paywall_plan_lifetime_price">$49.99 لمرة واحدة</string>
+    <string name="paywall_btn_subscribe">المتابعة عبر Google Play</string>
+    <string name="paywall_btn_restore">استعادة المشتريات</string>
+    <string name="paywall_pending_notice">تم اكتشاف عملية شراء معلقة. يتم فتح الوصول تلقائياً بمجرد إتمام الدفع.</string>
+    <string name="paywall_billing_offline">فوترة Google Play جاهزة على الأجهزة المعتمدة. استخدم معاينة الاحترافي في الإعدادات للاختبار بدون إنترنت.</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">تنبيهات فترة الأمان لحصاد آمن</string>
+    <string name="notif_channel_phi_desc">تذكيرات العد التنازلي عندما تتخطى المحاصيل فترات الأمان العضوية قبل الحصاد</string>
+    <string name="notif_phi_title">تحديث تصريح الحصاد</string>
+    <string name="notif_phi_body">يستكمل %1$s في %2$s فترة الأمان البالغة %3$d أيام في %4$s.</string>
+</resources>

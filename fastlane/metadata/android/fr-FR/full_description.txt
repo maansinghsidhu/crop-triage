@@ -1,0 +1,21 @@
+CropTriage est le guide des maladies foliaires, l'identifiant des ravageurs du verger et le registre de pulvérisation biologique PBI conçu pour les vrais jardiniers.
+
+Arrêtez de deviner si des feuilles jaunes signifient une carence en Azote, un blocage de Magnésium ou le mildiou — et n'appliquez jamais de fongicides inutiles face à la pourriture apicale physiologique.
+
+PRINCIPALES FONCTIONNALITÉS GRATUITES (100 % HORS LIGNE, SANS PUB, SANS COMPTE OBLIGATOIRE) :
+- Arbre de décision des symptômes pour plus de 42 légumes, baies, herbes et arbres fruitiers comestibles.
+- Atlas interactif des symptômes par zone foliaire : séparez les carences en nutriments mobiles (N, P, K, Mg) des immobiles (Ca, Fe, B) et des lésions fongiques ou parasitaires.
+- Avertissements anti-confusion pour éviter de traiter un blocage nutritionnel comme une maladie cryptogamique.
+- Calculatrice de bouillie PBI biologique : dosages exacts en unités US (gal / fl oz / c. à café) et Métrique (L / mL) pour 12 intrants homologués OMRI.
+- Dates de récolte sécurisées par Délai Avant Récolte (DAR), widget d'écran d'accueil et alertes de protection des pollinisateurs au crépuscule.
+- Réticule et torche macro CameraX (loupe 1x-4x) pour vérifier la présence d'acariens et de spores sous les feuilles.
+- Journal de traitement des carrés de potager avec export propre en CSV et texte brut.
+
+FONCTIONNALITÉS CROPTRIAGE PRO :
+- Triage photo multimodal par Gemini 2.5 Flash distinguant mildiou précoce/tardif, oïdium et pourriture apicale avec plans de traitement OMRI.
+- PDF imprimable de conformité PBI pour vergers et jardins familiaux.
+- Carrés et blocs de verger illimités avec analyses pluriannuelles de la pression des pathogènes.
+- Sauvegarde facultative Google et synchronisation multi-appareil Cloud Firestore.
+
+CONFIDENTIALITÉ AVANT TOUT :
+Zéro publicité, zéro SDK de suivi, zéro obligation de création de compte. Le triage agronomique principal et le suivi du DAR fonctionnent partout, même dans les serres isolées ou les vergers sans réseau cellulaire.

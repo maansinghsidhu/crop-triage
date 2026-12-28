@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CropTriage</string>
+    <string name="app_tagline">가든 해충, 영양 결핍 &amp; IPM 대장</string>
+
+    <!-- App Shortcuts & Widget -->
+    <string name="shortcut_triage_short">잎 진단</string>
+    <string name="shortcut_triage_long">증상 진단 트리 열기</string>
+    <string name="shortcut_macro_short">접사 조명</string>
+    <string name="shortcut_macro_long">잎 뒷면 검사</string>
+    <string name="shortcut_ipm_short">IPM 믹서</string>
+    <string name="shortcut_ipm_long">유기농 살포 및 PHI 계산</string>
+    <string name="widget_title">수확 안전 PHI</string>
+    <string name="widget_description">수확 전 대기 기간(PHI) 카운트다운 및 저녁 살포 시간대 추적</string>
+    <string name="widget_clear_now">지금 수확 안전</string>
+    <string name="widget_wait_days">안전한 수확까지 %1$d일 남음</string>
+    <string name="widget_no_logs">활성 PHI 제한 없음</string>
+    <string name="widget_dusk_window">권장 살포: 저녁 (18시 이후)</string>
+
+    <!-- Top Navigation / Action Rail -->
+    <string name="nav_triage">진단 트리</string>
+    <string name="nav_ipm">IPM &amp; PHI</string>
+    <string name="nav_macro">접사 &amp; AI</string>
+    <string name="nav_beds">베드 로그</string>
+    <string name="nav_settings">설정</string>
+    <string name="tier_free">무료</string>
+    <string name="tier_pro">프로</string>
+    <string name="cd_open_macro">접사 조명 레티클 열기</string>
+    <string name="cd_open_beds">가든 베드 로그 열기</string>
+    <string name="cd_open_settings">설정 및 동기화 열기</string>
+    <string name="cd_navigate_back">뒤로 가기</string>
+
+    <!-- Symptom Triage Decision Tree -->
+    <string name="triage_header_title">증상 진단 트리</string>
+    <string name="triage_header_subtitle">오프라인에서 곰팡이·해충 피해와 이동성/비이동성 영양 장애 판별</string>
+    <string name="triage_step_crop">1. 작물 선택 (42종 식용 작물)</string>
+    <string name="triage_crop_search_hint">토마토, 사과, 케일, 호박 검색...</string>
+    <string name="triage_step_atlas">2. 잎 부위 및 증상 패턴 탭</string>
+    <string name="triage_zone_new">신엽 / 상단 캐노피</string>
+    <string name="triage_zone_old">노엽 / 하단 캐노피</string>
+    <string name="triage_zone_underside">줄기, 과실 &amp; 잎 뒷면</string>
+    <string name="triage_zone_new_hint">비이동성 영양소 (Ca, Fe, B) 및 생장점 고사</string>
+    <string name="triage_zone_old_hint">이동성 영양소 (N, P, K, Mg) 및 흙 튀김 역병</string>
+    <string name="triage_zone_underside_hint">곰팡이 포자, 흰가루병, 응애 &amp; 과실 부패</string>
+    <string name="triage_pattern_label">관찰된 증상 패턴</string>
+    <string name="triage_field_check_label">3. 현장 단서 확인</string>
+    <string name="triage_clue_wet_soil">과습한 토양 또는 폭우</string>
+    <string name="triage_clue_alkaline_soil">높은 pH / 경수 (&gt;7.2)</string>
+    <string name="triage_clue_underside_mites">잎 뒷면의 반점 또는 거미줄</string>
+    <string name="triage_clue_heat_drought">폭염 / 불규칙한 관수</string>
+
+    <!-- Pattern Names -->
+    <string name="pattern_uniform_yellow">전체적인 황백화</string>
+    <string name="pattern_interveinal_chlorosis">엽맥간 클로로시스</string>
+    <string name="pattern_purple_veins">자주색 엽맥 및 잎</string>
+    <string name="pattern_scorched_margins">잎 가장자리 갈색 焦げ</string>
+    <string name="pattern_blossom_rot">배꼽썩이병 / 끝마름병</string>
+    <string name="pattern_concentric_rings">동심원 표적 무늬</string>
+    <string name="pattern_powdery_white">흰색 가루 부착물</string>
+    <string name="pattern_underside_stipple">모래알 무늬 &amp; 끈적한 감로</string>
+
+    <!-- Diagnosis Result Card -->
+    <string name="diagnosis_primary_badge">1순위 일치</string>
+    <string name="diagnosis_confidence_label">신뢰도: %1$d%%</string>
+    <string name="diagnosis_category_mobile">이동성 영양 결핍</string>
+    <string name="diagnosis_category_immobile">비이동성 영양 결핍</string>
+    <string name="diagnosis_category_fungal">곰팡이 / 난균류 병원체</string>
+    <string name="diagnosis_category_pest">흡즙성 해충</string>
+    <string name="diagnosis_lookalike_title">유사 증상 가드</string>
+    <string name="diagnosis_action_title">유기농 현장 조치</string>
+    <string name="diagnosis_runner_up">2순위 감별: %1$s</string>
+    <string name="btn_open_ipm_mixer">유기농 IPM 살포액 조제</string>
+    <string name="btn_log_to_bed">가든 베드에 기록</string>
+    <string name="btn_ai_photo_triage">AI 사진 진단</string>
+    <string name="btn_reset_triage">진단 트리 초기화</string>
+
+    <!-- IPM Dilution & PHI Calculator -->
+    <string name="ipm_title">유기농 IPM 믹서 &amp; PHI</string>
+    <string name="ipm_subtitle">OMRI 등록 자재 희석률, 수분매개체 시간대 &amp; 수확 안전 관리</string>
+    <string name="ipm_select_input">OMRI 등록 자재</string>
+    <string name="ipm_tank_volume_gal">탱크 용량 (갤런)</string>
+    <string name="ipm_tank_volume_l">탱크 용량 (리터)</string>
+    <string name="ipm_rate_preset">발생 심각도</string>
+    <string name="ipm_rate_preventive">예방 살포</string>
+    <string name="ipm_rate_active">발생 초기 / 적극 방제</string>
+    <string name="ipm_dose_result">정확한 탱크 투입량</string>
+    <string name="ipm_phi_days">PHI (수확전대기): %1$d일</string>
+    <string name="ipm_phi_zero">PHI: 0일 (언제든 수확 가능)</string>
+    <string name="ipm_safe_harvest_date">수확 안전일: %1$s</string>
+    <string name="ipm_pollinator_warning">꿀벌 주의: 꿀벌이 벌통으로 돌아간 해질녘(19시 이후)에 살포하세요.</string>
+    <string name="ipm_pollinator_safe">수분매개체 세이프 윈도우: 저녁 또는 저비산 엽면 살포에 안전합니다.</string>
+    <string name="ipm_surfactant_note">혼합 순서 및 전착제</string>
+    <string name="ipm_spray_hour_label">예정 살포 시각 (24시간)</string>
+    <string name="btn_save_ipm_log">처리 저장 및 PHI 시작</string>
+    <string name="msg_phi_saved">처리가 기록되고 PHI 카운트다운이 활성화되었습니다</string>
+
+    <!-- CameraX Macro Torch Reticle & AI Triage -->
+    <string name="macro_title">접사 조명 &amp; AI 진단</string>
+    <string name="macro_subtitle">잎 뒷면 해충 검사 + Gemini 2.5 Flash 병반 체크</string>
+    <string name="macro_grant_camera">카메라 레티클 활성화</string>
+    <string name="macro_permission_body">카메라 권한을 통해 1x-4x 매크로 돋보기와 손전등이 켜져 잎 뒷면의 응애와 포자를 검사할 수 있습니다. 잎 사진을 불러오거나 오프라인 데모 진단을 실행할 수도 있습니다.</string>
+    <string name="macro_torch_on">조명 켜기</string>
+    <string name="macro_torch_off">조명 끄기</string>
+    <string name="macro_zoom_label">매크로 돋보기: %1$.1fx</string>
+    <string name="macro_capture_analyze">잎 촬영 및 분석</string>
+    <string name="macro_pick_photo">잎 사진 선택</string>
+    <string name="macro_sample_blight">병반 사진 샘플 (데모)</string>
+    <string name="macro_analyzing">Gemini 2.5 Flash 병리 진단 실행 중...</string>
+    <string name="macro_ai_pro_locked">Gemini 2.5 Flash 멀티모달 사진 진단은 CropTriage Pro에 포함되어 있습니다.</string>
+    <string name="macro_unlock_pro">프로 사진 진단 잠금 해제</string>
+    <string name="macro_offline_fallback_badge">오프라인 확정형 진단 미리보기</string>
+    <string name="macro_live_ai_badge">Gemini 2.5 Flash 라이브 진단</string>
+    <string name="macro_ai_notes_hint">선택 사항 작물 또는 증상 메모 (예: 토마토 하부 잎)</string>
+
+    <!-- Garden Bed Log & Analytics -->
+    <string name="beds_title">가든 베드 &amp; PHI 대장</string>
+    <string name="beds_empty_title">아직 기록된 처리가 없습니다</string>
+    <string name="beds_empty_body">증상 진단을 실행하거나 유기농 살포액을 조제하여 수확 전 대기 기간(PHI) 및 계절별 베드 건강 관리를 추적해보세요.</string>
+    <string name="beds_add_bed">가든 베드 추가</string>
+    <string name="beds_pro_limit_msg">무료 버전은 1개의 활성 베드를 지원합니다. 무제한 과수원 구역 및 다중 베드 분석을 위해 Pro로 업그레이드하세요.</string>
+    <string name="beds_new_name_hint">베드 또는 블록 이름 (예: 레이즈드 베드 B - 토마토)</string>
+    <string name="beds_crop_hint">주요 작물 (예: 로마 토마토)</string>
+    <string name="beds_export_csv">CSV 내보내기</string>
+    <string name="beds_export_text">일반 텍스트 공유</string>
+    <string name="beds_export_pdf">규정 준수 PDF (Pro)</string>
+    <string name="beds_analytics_title">계절별 병원체 압박 (Pro)</string>
+    <string name="analytics_mobile">이동성: %1$d</string>
+    <string name="analytics_immobile">비이동성: %1$d</string>
+    <string name="analytics_fungal">곰팡이: %1$d</string>
+    <string name="analytics_pest">해충: %1$d</string>
+    <string name="beds_delete_confirm_title">처리 기록을 삭제하시겠습니까?</string>
+    <string name="beds_delete_confirm_body">가든 로그에서 %1$s이(가) 영구적으로 삭제됩니다.</string>
+    <string name="btn_confirm">확인</string>
+    <string name="btn_cancel">취소</string>
+    <string name="btn_delete">삭제</string>
+    <string name="btn_save">저장</string>
+    <string name="btn_close">닫기</string>
+
+    <!-- Settings, Cloud Sync & Play Billing Paywall -->
+    <string name="settings_title">필드 설정 &amp; 동기화</string>
+    <string name="settings_units_label">측정 단위</string>
+    <string name="settings_units_us">미국 단위 (gal / fl oz / tsp)</string>
+    <string name="settings_units_metric">미터법 (L / mL)</string>
+    <string name="settings_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="settings_dynamic_color_sub">기기 배경화면에 맞춰 테마 조화 (끄면 허바리움 팔레트 유지)</string>
+    <string name="settings_notifications_test">PHI 테스트 알림 보내기</string>
+    <string name="settings_cloud_title">다중 기기 클라우드 동기화 (Pro)</string>
+    <string name="settings_cloud_signed_out" formatted="false">로그아웃 상태. 핵심 진단 및 로그는 100% 오프라인으로 작동합니다.</string>
+    <string name="settings_cloud_signed_in">%1$s(으)로 로그인됨</string>
+    <string name="settings_btn_google_signin">Google로 로그인</string>
+    <string name="settings_btn_sync_now">지금 베드 및 로그 동기화</string>
+    <string name="settings_btn_sign_out">로그아웃</string>
+    <string name="settings_import_json">JSON 백업 가져오기</string>
+    <string name="settings_export_json">JSON 백업 내보내기</string>
+    <string name="settings_pro_preview_title">프로 미리보기 (오프라인 QA)</string>
+    <string name="settings_pro_preview_sub">Pro AI 진단, PDF 로그 및 다중 베드 분석을 일시적으로 미리보기</string>
+    <string name="settings_privacy_link">개인정보 처리방침</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">CropTriage Pro</string>
+    <string name="paywall_subtitle">상업용 등급의 유기농 농업 &amp; 과수원 규정 준수</string>
+    <string name="paywall_feature_ai">Gemini 2.5 Flash 멀티모달 잎, 줄기 및 과실 병반 분석기</string>
+    <string name="paywall_feature_pdf">인쇄 가능한 홈스테드 &amp; 마켓 가든 IPM 규정 준수 PDF</string>
+    <string name="paywall_feature_beds">무제한 가든 베드, 과수원 구역 및 다년도 병원체 분석</string>
+    <string name="paywall_feature_sync">암호화된 Google 로그인 백업 &amp; 다중 기기 Firestore 동기화</string>
+    <string name="paywall_plan_yearly">연간 플랜</string>
+    <string name="paywall_plan_yearly_price">$24.99 / 연</string>
+    <string name="paywall_plan_yearly_badge">최고 가성비</string>
+    <string name="paywall_plan_monthly">월간 플랜</string>
+    <string name="paywall_plan_monthly_price">$3.99 / 월</string>
+    <string name="paywall_plan_lifetime">평생 소장</string>
+    <string name="paywall_plan_lifetime_price">$49.99 (일회성)</string>
+    <string name="paywall_btn_subscribe">Google Play로 계속하기</string>
+    <string name="paywall_btn_restore">구매 복원</string>
+    <string name="paywall_pending_notice">대기 중인 결제가 감지되었습니다. 결제가 완료되면 액세스 권한이 자동으로 해제됩니다.</string>
+    <string name="paywall_billing_offline">Google Play Billing은 Play 인증 기기에서 준비되어 있습니다. 오프라인 QA를 위해 설정에서 프로 미리보기를 사용하세요.</string>
+
+    <!-- Notification channel -->
+    <string name="notif_channel_phi_name">수확 안전 PHI 알림</string>
+    <string name="notif_channel_phi_desc">작물이 유기농 수확 전 대기 기간(PHI)을 충족했을 때의 카운트다운 알림</string>
+    <string name="notif_phi_title">수확 허용 업데이트</string>
+    <string name="notif_phi_body">%2$s의 %1$s이(가) %4$s에 %3$d일간의 PHI를 클리어합니다.</string>
+</resources>
